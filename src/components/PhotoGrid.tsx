@@ -1,4 +1,4 @@
-import { Fragment } from 'preact';
+import { Fragment, type ComponentChildren } from 'preact';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'preact/hooks';
 import { useStore } from '@nanostores/preact';
 import { PHOTO_FILTERS, displayName, getJson, isPhotoFilter, photoUrl, type Photo, type PhotoFilter, type Taxon } from '../lib/shared';
@@ -32,7 +32,8 @@ function writeFilter(f: Filter) {
 }
 
 /** Alle bildene av én art, best stemte først, med uendelig rulling og filter for alder/kjønn. */
-export default function PhotoGrid({ taxon }: { taxon: Taxon }) {
+/** children: the species page's status pills, at the left of the filters */
+export default function PhotoGrid({ taxon, children }: { taxon: Taxon; children?: ComponentChildren }) {
   const slidesRef = useRef<Slide[]>([]); // live array: the lightbox reads it while open
   const seen = useRef(new Set<string>()); // photo ids in slidesRef, to drop repeats across pages
   const [, rerender] = useReducer((n: number) => n + 1, 0);
@@ -142,27 +143,31 @@ export default function PhotoGrid({ taxon }: { taxon: Taxon }) {
 
   return (
     <>
-      {/* Alle | Voksen Ungfugl | Hann Hunn: the small pill from the front page, scrolls sideways if too wide */}
-      <div class={filterStyles.filters}>
-        <div class={seg.group} role="group" aria-label="Vis bilder av">
-          <button class={seg.option} type="button" aria-pressed={filter === null} onClick={() => choose(null)}>
-            Alle
-          </button>
-          {FILTER_KEYS.map((key, i) => (
-            <Fragment key={key}>
-              {(i === 0 || PHOTO_FILTERS[key].kind !== PHOTO_FILTERS[FILTER_KEYS[i - 1]].kind) && (
-                <span class={seg.sep} aria-hidden="true" />
-              )}
-              <button
-                class={seg.option}
-                type="button"
-                aria-pressed={filter === key}
-                onClick={() => choose(filter === key ? null : key)}
-              >
-                {PHOTO_FILTERS[key].label}
-              </button>
-            </Fragment>
-          ))}
+      {/* The status pills at the left, then Alle | Voksen Ungfugl | Hann Hunn at the right: the small
+          pill from the front page, scrolls sideways if too wide */}
+      <div class={filterStyles.bar}>
+        {children}
+        <div class={filterStyles.filters}>
+          <div class={seg.group} role="group" aria-label="Vis bilder av">
+            <button class={seg.option} type="button" aria-pressed={filter === null} onClick={() => choose(null)}>
+              Alle
+            </button>
+            {FILTER_KEYS.map((key, i) => (
+              <Fragment key={key}>
+                {(i === 0 || PHOTO_FILTERS[key].kind !== PHOTO_FILTERS[FILTER_KEYS[i - 1]].kind) && (
+                  <span class={seg.sep} aria-hidden="true" />
+                )}
+                <button
+                  class={seg.option}
+                  type="button"
+                  aria-pressed={filter === key}
+                  onClick={() => choose(filter === key ? null : key)}
+                >
+                  {PHOTO_FILTERS[key].label}
+                </button>
+              </Fragment>
+            ))}
+          </div>
         </div>
       </div>
 

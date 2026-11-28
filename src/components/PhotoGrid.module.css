@@ -1,9 +1,28 @@
-/* The filter above the photos on a bird page (the pill is Segmented.module.css). One row that
-   scrolls sideways on screens too narrow for it, edge to edge. */
+/* The row above the photos on a bird page: the status pills (RedList.astro, passed in as children)
+   at the left, the filter at the right; the filter drops to its own line when they don't fit. */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) var(--space-lg);
+  margin-bottom: var(--space-sm);
+}
+
+/* Above the filter's padding, which reaches over them by the gutter, so their tooltips still show.
+   Astro wraps them in <astro-slot> (display: contents). */
+.bar > :global(astro-slot) > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* The filter (the pill is Segmented.module.css). Its own line scrolls sideways on screens too narrow
+   for it, edge to edge: the max width is the row plus the gutters, so it wraps instead of shrinking. */
 .filters {
   display: flex;
+  flex: 1 0 auto;
+  max-width: calc(100% + 2 * var(--gutter));
   overflow-x: auto;
-  margin: 0 calc(-1 * var(--gutter)) var(--space-sm);
+  margin: 0 calc(-1 * var(--gutter));
   padding: var(--space-3xs) var(--gutter); /* room for the focus outline */
   scrollbar-width: none;
 }
@@ -12,8 +31,11 @@
   display: none;
 }
 
+/* Right-aligned with an auto margin, not justify-content: flex-end, which would push the start
+   out of reach when the row scrolls (an auto margin drops to 0 when there's no room). */
 .filters > * {
   flex: none;
+  margin-left: auto;
 }
 
 .empty {

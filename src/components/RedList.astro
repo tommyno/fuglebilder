@@ -1,5 +1,5 @@
 ---
-// Status pills on a species page, at the right of the name: introduced in Norway, Norway's red list, then IUCN's
+// Status pills on a species page, left of the photo filters: introduced in Norway, Norway's red list, then IUCN's
 // worldwide one. Shows nothing when iNaturalist has none of them.
 import type { RedList } from '../lib/species.server';
 
@@ -51,7 +51,6 @@ const items = [
   .redlist {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
     gap: var(--space-xs);
     margin: 0;
     padding: 0;
