@@ -6,7 +6,7 @@ import type PhotoSwipe from 'photoswipe';
 import type { SlideData } from 'photoswipe';
 import { displayName, licenseLabel, licenseUrl, photoUrl, sourceUrl, type Photo } from './shared';
 import { HEART_PATH, SHARE_PATH } from '../components/icons';
-import { $favorites, isFavorite, toggleFavorite, type SlideTaxon } from './favorites';
+import { FAVORITES_EVENT, isFavorite, toggleFavorite, type SlideTaxon } from './favorites';
 
 export interface Slide {
   photo: Photo;
@@ -168,8 +168,8 @@ export async function openLightbox({ slides, index, shareUrl, loadMore, onChange
           btn.setAttribute('aria-pressed', String(on));
         };
         p.on('change', update);
-        const unlisten = $favorites.listen(update);
-        p.on('destroy', unlisten);
+        addEventListener(FAVORITES_EVENT, update);
+        p.on('destroy', () => removeEventListener(FAVORITES_EVENT, update));
         update();
       },
       onClick: (_e, _btn, p) => {

@@ -1,8 +1,7 @@
 import { Fragment, type ComponentChildren } from 'preact';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'preact/hooks';
-import { useStore } from '@nanostores/preact';
 import { PHOTO_FILTERS, displayName, getJson, isPhotoFilter, photoUrl, type Photo, type PhotoFilter, type Taxon } from '../lib/shared';
-import { $favorites } from '../lib/favorites';
+import { useFavorites } from '../lib/favorites';
 import { initialPhotoIndex, openLightbox, type Slide } from '../lib/lightbox';
 import { HeartIcon } from './icons';
 import { Thumb } from './Thumb';
@@ -47,7 +46,7 @@ export default function PhotoGrid({ taxon, children }: { taxon: Taxon; children?
   const hasMore = useRef(true);
   const sentinel = useRef<HTMLDivElement>(null);
   const tiles = useRef<HTMLUListElement>(null);
-  const favorites = useStore($favorites);
+  const favorites = useFavorites();
   const favSet = useMemo(() => new Set(favorites.map((f) => f.p)), [favorites]);
 
   const loadMore = useCallback((): Promise<void> => {

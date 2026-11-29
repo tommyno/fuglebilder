@@ -38,7 +38,7 @@ Use pnpm, never npm or yarn (version pinned in `packageManager`). Deploys: GitHu
 | `src/lib/thumbs.ts` | Thumb's fade-in, for every grid image (islands too: `Thumb` is a plain `<img>`). Plain HTML grids (front page Sett i Norge, `/familier`, family pages) aren't islands: hydrating them only for the fade put the whole list in the page twice |
 | `src/components/Button.module.css` | Shared button look for `<a>` and `<button>`, in `.astro` and Preact alike: `.button` plus `.ghost` or `.primary`. Don't restyle buttons locally |
 | `src/components/RedList.astro` | Small status pills left of the photo filters (passed into `PhotoGrid` as children): introduced in Norway, Norway's red list, IUCN's, extinct. The header stays compact: family name above the species name, the Latin name links to Store norske leksikon |
-| `src/lib/favorites.ts` | nanostores favorites persisted to localStorage, shared between islands |
+| `src/lib/favorites.ts` | Favorites in localStorage, read fresh on every use. A `favorites` event on `window` updates the grid when the lightbox (not a Preact component) changes them. No store library and no sync between tabs: one list doesn't need it |
 | `scripts/build-index.mjs` | Writes `data/species.json`, `data/slug-clashes.json` and `data/families.json` |
 
 ## Data

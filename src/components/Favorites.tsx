@@ -1,6 +1,5 @@
-import { useStore } from '@nanostores/preact';
 import { birdPath, photoUrl } from '../lib/shared';
-import { $favorites } from '../lib/favorites';
+import { useFavorites } from '../lib/favorites';
 import { openLightbox } from '../lib/lightbox';
 import { HeartIcon } from './icons';
 import { Thumb } from './Thumb';
@@ -10,7 +9,7 @@ import button from './Button.module.css';
 
 /** «Mine fugler»: lagrede bilder, nyeste først. */
 export default function Favorites() {
-  const favorites = useStore($favorites);
+  const favorites = useFavorites();
 
   if (favorites.length === 0) {
     return (
