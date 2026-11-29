@@ -206,7 +206,7 @@ console.log(`${families.length} families (${withoutFamily} species without a fam
 records.sort((a, b) => b[2] - a[2]); // most observed first
 await mkdir(new URL('../data/', import.meta.url), { recursive: true });
 await writeFile(new URL('../data/species.json', import.meta.url), JSON.stringify(records));
-// Bird URLs are /fugl/<name>; species sharing a name need the Latin one appended.
+// Bird URLs are /fugler/<name>; species sharing a name need the Latin one appended.
 const clashes = slugClashes(records.map((r) => ({ id: r[0], name: r[4][0] ?? r[1] })));
 await writeFile(new URL('../data/slug-clashes.json', import.meta.url), JSON.stringify(clashes));
 await writeFile(new URL('../data/families.json', import.meta.url), JSON.stringify(families));

@@ -51,7 +51,7 @@ const bySlug = new Map(species.map((s) => [birdSlug(s), s]));
 
 export const getSpecies = (id: number) => byId.get(id);
 
-/** The species at /fugl/<slug>. */
+/** The species at /fugler/<slug>. */
 export const getSpeciesBySlug = (slug: string) => bySlug.get(slug);
 
 // ---------------------------------------------------------------- normalizing

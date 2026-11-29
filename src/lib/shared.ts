@@ -80,8 +80,8 @@ export function taxonSlug(t: Taxon, clashes: Set<number>): string {
 /** "svarttrost"; Latin name when there is no Norwegian one, or appended when the Norwegian one is taken. */
 export const birdSlug = (t: Taxon) => taxonSlug(t, CLASHES);
 
-/** /fugl/svarttrost */
-export const birdPath = (t: Taxon) => `/fugl/${birdSlug(t)}`;
+/** /fugler/svarttrost */
+export const birdPath = (t: Taxon) => `/fugler/${birdSlug(t)}`;
 
 /** Fetch JSON from our own API; rejects on HTTP errors. */
 export async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {

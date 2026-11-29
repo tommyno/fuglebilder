@@ -11,4 +11,10 @@ export default defineConfig({
   // Those are rendered on the first request, then cached by Vercel (ISR) for a day.
   adapter: vercel({ isr: { expiration: 60 * 60 * 24 } }),
   integrations: [preact()],
+  redirects: {
+    // Bird pages were at /fugl/<name> first; keeps shared and indexed links working
+    '/fugl/[slug]': '/fugler/[slug]',
+    // The front page is the bird list. Temporary, so /fugler can become a page later
+    '/fugler': { status: 302, destination: '/' },
+  },
 });
