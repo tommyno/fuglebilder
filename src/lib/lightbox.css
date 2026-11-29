@@ -45,6 +45,26 @@
   pointer-events: auto;
 }
 
+/* Short message under the buttons, e.g. "Lenken er kopiert" */
+.pswp__bp-message {
+  position: absolute;
+  top: calc(var(--control-lg) + env(safe-area-inset-top));
+  left: var(--space-md);
+  right: var(--space-md);
+  z-index: 10; /* above the photo, like PhotoSwipe's own buttons */
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+  font-family: var(--font);
+}
+
+.pswp__bp-message span {
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  color: var(--color-charcoal);
+}
+
 /* The large image fades in over the thumbnail placeholder once loaded (see lightbox.ts) */
 .pswp__img:not(.pswp__img--placeholder) {
   opacity: 0;
@@ -67,18 +87,25 @@
   height: var(--control-lg);
 }
 
-.pswp__button--bp-heart {
+.pswp__button--bp-heart,
+.pswp__button--bp-share {
   display: grid;
   place-items: center;
 }
 
-.pswp__button--bp-heart svg {
+.pswp__button--bp-heart svg,
+.pswp__button--bp-share svg {
   width: var(--icon-lg);
   height: var(--icon-lg);
   fill: transparent;
   stroke: var(--color-white);
   stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   filter: var(--shadow-icon);
+}
+
+.pswp__button--bp-heart svg {
   transition: transform var(--duration-fast);
 }
 

@@ -5,7 +5,7 @@ import './lightbox.css';
 import type PhotoSwipe from 'photoswipe';
 import type { SlideData } from 'photoswipe';
 import { displayName, licenseLabel, licenseUrl, photoUrl, sourceUrl, type Photo } from './shared';
-import { HEART_PATH } from '../components/icons';
+import { HEART_PATH, SHARE_PATH } from '../components/icons';
 import { $favorites, isFavorite, toggleFavorite, type SlideTaxon } from './favorites';
 
 export interface Slide {
@@ -17,6 +17,8 @@ export interface LightboxOptions {
   /** Live array: the grid may push more slides while the view is open. */
   slides: Slide[];
   index: number;
+  /** The link the share button sends for the photo being shown. */
+  shareUrl: (slide: Slide) => string;
   /** Called near the end so the grid can load more photos. */
   loadMore?: () => Promise<void>;
   /** Index changes, so the grid can scroll along. */
@@ -64,7 +66,26 @@ function renderCaption(box: HTMLElement, s: Slide) {
   box.append(credit);
 }
 
-const HEART = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART_PATH}"/></svg>`;
+const icon = (path: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+
+/** Opens the system's share sheet, or copies the link where there is none. Returns a message to show, if any. */
+async function shareLink(title: string, url: string): Promise<string | null> {
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title, url });
+      return null;
+    } catch (e) {
+      // Closed without sharing, or already open. Anything else: copy the link instead.
+      if (e instanceof DOMException && (e.name === 'AbortError' || e.name === 'InvalidStateError')) return null;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url); // no clipboard on plain http (except localhost)
+    return 'Lenken er kopiert';
+  } catch {
+    return 'Klarte ikke å kopiere lenken';
+  }
+}
 
 const photoParam = () => new URL(location.href).searchParams.get('photo');
 
@@ -82,7 +103,7 @@ export function initialPhotoIndex(): number | null {
   return Number.isInteger(n) && n >= 0 ? n : null;
 }
 
-export async function openLightbox({ slides, index, loadMore, onChange }: LightboxOptions): Promise<PhotoSwipe> {
+export async function openLightbox({ slides, index, shareUrl, loadMore, onChange }: LightboxOptions): Promise<PhotoSwipe> {
   const { default: PhotoSwipe } = await import('photoswipe');
 
   const pswp = new PhotoSwipe({
@@ -138,7 +159,7 @@ export async function openLightbox({ slides, index, loadMore, onChange }: Lightb
       order: 8,
       isButton: true,
       title: 'Lagre i Mine fugler',
-      html: HEART,
+      html: icon(HEART_PATH),
       onInit: (btn, p) => {
         const update = () => {
           const s = slides[p.currIndex];
@@ -156,7 +177,38 @@ export async function openLightbox({ slides, index, loadMore, onChange }: Lightb
         if (s) toggleFavorite(s.photo, s.taxon);
       },
     });
+    pswp.ui!.registerElement({
+      name: 'bp-share',
+      order: 9,
+      isButton: true,
+      title: 'Del',
+      html: icon(SHARE_PATH),
+      onClick: async (_e, _btn, p) => {
+        const s = slides[p.currIndex];
+        const message = s && (await shareLink(displayName(s.taxon), shareUrl(s)));
+        if (message) showMessage(message);
+      },
+    });
+    pswp.ui!.registerElement({
+      name: 'bp-message',
+      appendTo: 'root',
+      order: 10,
+      onInit: (box) => {
+        box.setAttribute('role', 'status'); // read out by screen readers
+        messageBox = box;
+      },
+    });
   });
+
+  // A short message under the buttons ("Lenken er kopiert"), gone after a moment
+  let messageBox: HTMLElement | undefined;
+  let messageTimer = 0;
+  const showMessage = (text: string) => {
+    clearTimeout(messageTimer);
+    messageBox?.replaceChildren(el('span', undefined, text));
+    messageTimer = window.setTimeout(() => messageBox?.replaceChildren(), 2500);
+  };
+  pswp.on('destroy', () => clearTimeout(messageTimer));
 
   // Load more photos as the end gets near, then tell PhotoSwipe about them.
   let loading = false;

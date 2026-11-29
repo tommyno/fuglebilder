@@ -102,6 +102,7 @@ export default function PhotoGrid({ taxon, children }: { taxon: Taxon; children?
       openLightbox({
         slides: slidesRef.current,
         index,
+        shareUrl: () => location.href, // ?photo=n (and ?vis=) opens this photo
         loadMore,
         onChange: (i) => tiles.current?.children[i]?.scrollIntoView({ block: 'nearest' }),
       }),

@@ -26,7 +26,13 @@ export default function Favorites() {
   }
 
   // Øyeblikksbilde: å fjerne et hjerte i fullskjerm skal ikke flytte bildene
-  const open = (index: number) => openLightbox({ slides: favorites.map((f) => ({ photo: f, taxon: f.taxon })), index });
+  const open = (index: number) =>
+    openLightbox({
+      slides: favorites.map((f) => ({ photo: f, taxon: f.taxon })),
+      index,
+      // The favorites are only on this device, so share the bird's page instead
+      shareUrl: (s) => new URL(birdPath(s.taxon), location.origin).href,
+    });
 
   return (
     <ul class={styles.grid}>
