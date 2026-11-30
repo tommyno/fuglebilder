@@ -13,6 +13,8 @@ export interface Family {
   sci: string;
   /** preferred Norwegian name, null when iNat has none */
   name: string | null;
+  /** Norwegian names, preferred first */
+  names: string[];
   slug: string;
   /** living species with a photo, A–Å */
   species: Species[];
@@ -27,7 +29,7 @@ export const isExtinctFamily = (f: Pick<Family, 'species'>) => !f.species.length
 
 // A–Å, wholly extinct families last
 const sorted = (raw as RawFamily[])
-  .flatMap(([id, sci, names, ids]) => {
+  .flatMap(([id, sci, rawNames, ids]) => {
     // Species without a photo would be empty tiles; those left out of the index have no page
     const all = ids
       .map(getSpecies)
@@ -35,8 +37,8 @@ const sorted = (raw as RawFamily[])
       .sort(byName);
     if (!all.length) return [];
     const species = all.filter((s) => !s.extinct);
-    const name = names[0] ? capitalize(names[0]) : null;
-    return [{ id, sci, name, species, norwegian: species.filter(isNorwegian), extinct: all.filter((s) => s.extinct) }];
+    const names = rawNames.map(capitalize);
+    return [{ id, sci, name: names[0] ?? null, names, species, norwegian: species.filter(isNorwegian), extinct: all.filter((s) => s.extinct) }];
   })
   .sort((a, b) => Number(isExtinctFamily(a)) - Number(isExtinctFamily(b)) || byName(a, b));
 

@@ -27,7 +27,8 @@ Use pnpm, never npm or yarn. Every push to `main` goes live on Vercel; PRs get p
 | `src/pages/api/` | Search, photos and random birds |
 | `src/components/BrowseNav.astro` | Area and Familier switches; its comments explain how the Norge/Verden views work |
 | `src/components/Button.module.css`, `Segmented.module.css` | Shared buttons and choice pills. Don't restyle them locally |
-| `src/lib/species.server.ts`, `families.server.ts` | Load `data/`; search, random pool, Norwegian list |
+| `src/lib/species.server.ts`, `families.server.ts` | Load `data/`; random pool, Norwegian list |
+| `src/lib/search.server.ts` | Search and its ranking, species and families |
 | `src/lib/lightbox.ts` | PhotoSwipe full view |
 | `scripts/build-index.mjs` | Writes `data/`; its comments have the record format and iNat's red-list quirks |
 

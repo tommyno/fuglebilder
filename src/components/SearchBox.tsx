@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { birdPath, displayName, getJson, photoUrl } from '../lib/shared';
-import type { SearchResult as Result } from '../lib/species.server';
+import type { SearchResult as Result } from '../lib/search.server';
 import { BirdIcon, SearchIcon } from './icons';
 import styles from './SearchBox.module.css';
 
@@ -11,6 +11,8 @@ const cacheKey = (q: string) =>
     .replace(/[/\\?#.%]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+
+const resultPath = (r: Result) => r.family ?? birdPath(r);
 
 export default function SearchBox() {
   const [q, setQ] = useState('');
@@ -65,7 +67,7 @@ export default function SearchBox() {
     } else if (e.key === 'Enter') {
       e.preventDefault();
       const r = results[active] ?? results[0];
-      if (r) location.href = birdPath(r);
+      if (r) location.href = resultPath(r);
     } else if (e.key === 'Escape') {
       setOpen(false);
     }
@@ -78,7 +80,7 @@ export default function SearchBox() {
     ? ''
     : results.length === 0
       ? `Fant ingen fugler for «${searched}»`
-      : `${results.length} ${results.length === 1 ? 'fugl' : 'fugler'} funnet`;
+      : `${results.length} treff`;
 
   return (
     <div class={styles.root} ref={rootRef}>
@@ -133,7 +135,7 @@ export default function SearchBox() {
                 aria-selected={i === active}
                 tabIndex={-1}
                 class={`${styles.option} ${i === active ? styles.active : ''}`}
-                href={birdPath(r)}
+                href={resultPath(r)}
                 onPointerEnter={() => setActive(i)}
               >
                 {r.photo ? (
@@ -144,7 +146,10 @@ export default function SearchBox() {
                   </span>
                 )}
                 <span class={styles.text}>
-                  <span class={styles.primary}>{displayName(r)}</span>
+                  <span class={styles.primary}>
+                    {displayName(r)}
+                    {r.family && <> <span class={styles.tag}>Familie</span></>}
+                  </span>
                   <span class={styles.secondary}>
                     {r.alias && <>også kalt {r.alias} · </>}
                     <i>{r.sci}</i>
