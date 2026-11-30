@@ -17,8 +17,9 @@
 
   /* ---- Colour: one variable per colour, named after what it looks like.
      Page background --color-lichen-light, header --color-green, cards and inputs --color-white,
-     text --color-charcoal, secondary text --color-gray, accent --color-green, the chosen option
-     and the Latin name on a bird page --color-moss, hearts --color-red. */
+     text --color-charcoal, secondary text --color-gray, accent (the chosen option and
+     the Latin name on a bird page too) --color-green, hearts --color-red. Only one green hue: a warm
+     moss accent clashed with the cold header. */
   --color-white: #ffffff;
   --color-black: #000000;
   --color-black-10: rgb(0 0 0 / 0.1); /* hairlines and empty photo tiles */
@@ -32,7 +33,6 @@
   --color-lichen-darker: #c8d1bb; /* the darkest point of the loading pulse */
   --color-green: #2b4a3d;
   --color-green-dark: #1d342b;
-  --color-moss: #536429;
   --color-red: #d8412e; /* rowan berries; any darker and the hearts fade into brown photos */
 
   /* Red-list categories (species page): IUCN's own colours, so they read the way people

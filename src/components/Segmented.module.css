@@ -1,6 +1,6 @@
 /* One control made of a few choices side by side: Sett i Norge | Hele verden and the photo
    filters on a bird page. A lichen box holding the choices; the chosen one is filled with
-   moss. */
+   the header's green. */
 
 .group {
   display: inline-flex;
@@ -40,7 +40,7 @@
 }
 
 .option[aria-pressed='true'] {
-  background: var(--color-moss);
+  background: var(--color-green);
   color: var(--color-white);
 }
 

@@ -15,7 +15,7 @@
 /* The chosen area, same condition as in global.css */
 :global(:root:not([data-view='verden'], :has(#verden:target))) .area[data-option='norge'],
 :global(:root:is([data-view='verden'], :has(#verden:target))) .area[data-option='verden'] {
-  background: var(--color-moss);
+  background: var(--color-green);
   color: var(--color-white);
 }
 
