@@ -37,7 +37,7 @@ const familyHref = family && familyPath(family) + (isNorwegian(species) ? '' : '
   search
 >
   <!-- Compact: Tilbake and the family in one row, then the name and Latin name (to Store norske
-       leksikon); then the status pills left of the photo filters, and the photos -->
+       leksikon, which needs a Norwegian name); then the status pills left of the photo filters, and the photos -->
   <header class="head">
     <!-- The way back, and the family beside it -->
     <div class="top">
@@ -49,12 +49,14 @@ const familyHref = family && familyPath(family) + (isNorwegian(species) ? '' : '
         </a>
       )}
     </div>
-    <h1 class:list={["page-title", "name", { latin: !species.name }]}>{title}</h1>
-    {species.name && (
-      <p class="sci">
+    <h1 class="page-title name">{title}</h1>
+    <p class="sci">
+      {species.name ? (
         <a href={snlUrl(species.name)} target="_blank" rel="noopener" title="Les om fuglen i Store norske leksikon">{species.sci}</a>
-      </p>
-    )}
+      ) : (
+        species.sci
+      )}
+    </p>
     {others.length > 0 && <p class="aka">Også kalt {others.join(', ')}</p>}
   </header>
   <PhotoGrid client:load taxon={taxon}>
@@ -79,9 +81,6 @@ const familyHref = family && familyPath(family) + (isNorwegian(species) ? '' : '
   /* The species name stays bigger than other page titles */
   .name {
     font-size: var(--text-display);
-  }
-  .latin {
-    font-style: italic;
   }
   .sci {
     margin: var(--space-2xs) 0 0;

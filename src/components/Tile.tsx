@@ -13,7 +13,7 @@ export const TileLabel = ({ taxon, sub }: { taxon: Pick<Taxon, 'sci' | 'name'>; 
     {sub ? (
       <span class={styles.labelSub}>{sub}</span>
     ) : (
-      taxon.name && <span class={`${styles.labelSub} ${styles.labelSci}`}>{taxon.sci}</span>
+      <span class={`${styles.labelSub} ${styles.labelSci}`}>{taxon.sci}</span>
     )}
   </span>
 );

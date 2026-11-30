@@ -38,8 +38,8 @@ const cover = coverSpecies(family, family.norwegian.length > 0);
 >
   <header class="head">
     <BackLink />
-    <h1 class:list={['page-title', { latin: !family.name }]}>{title}</h1>
-    {family.name && <p class="sci">{family.sci}</p>}
+    <h1 class="page-title">{title}</h1>
+    <p class="sci">{family.sci}</p>
   </header>
   {
     split ? (
@@ -64,9 +64,6 @@ const cover = coverSpecies(family, family.norwegian.length > 0);
 <style>
   .head {
     margin: var(--space-sm) 0 var(--space-lg);
-  }
-  .latin {
-    font-style: italic;
   }
   .sci {
     margin: var(--space-2xs) 0 0;

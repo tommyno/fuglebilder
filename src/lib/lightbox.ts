@@ -59,7 +59,7 @@ function link(href: string, text: string) {
 function renderCaption(box: HTMLElement, s: Slide) {
   box.replaceChildren();
   box.append(el('div', 'bp-name', displayName(s.taxon)));
-  if (s.taxon.name) box.append(el('div', 'bp-sci', s.taxon.sci));
+  box.append(el('div', 'bp-sci', s.taxon.sci));
   const credit = el('div', 'bp-credit');
   credit.append(`Foto: ${s.photo.by} · `, link(licenseUrl(s.photo.lic), licenseLabel(s.photo.lic)), ' · ');
   credit.append(link(sourceUrl(s.photo), 'iNaturalist'));

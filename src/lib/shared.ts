@@ -60,7 +60,7 @@ export function photoUrl(photo: string, size: PhotoSize): string {
   return `${PHOTO_BASE}/${photo.slice(0, dot)}/${size}.${photo.slice(dot + 1)}`;
 }
 
-/** The Norwegian name, or the Latin one when there is none. */
+/** The Norwegian name, or the Latin one when there is none. The Latin name is shown under it either way. */
 export const displayName = (t: Pick<Taxon, 'sci' | 'name'>) => t.name ?? t.sci;
 
 const collator = new Intl.Collator('nb');

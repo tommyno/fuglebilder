@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { birdPath, getJson, photoUrl } from '../lib/shared';
+import { birdPath, displayName, getJson, photoUrl } from '../lib/shared';
 import type { SearchResult as Result } from '../lib/species.server';
 import { BirdIcon, SearchIcon } from './icons';
 import styles from './SearchBox.module.css';
@@ -144,10 +144,10 @@ export default function SearchBox() {
                   </span>
                 )}
                 <span class={styles.text}>
-                  <span class={styles.primary}>{r.name ?? <i>{r.sci}</i>}</span>
+                  <span class={styles.primary}>{displayName(r)}</span>
                   <span class={styles.secondary}>
                     {r.alias && <>også kalt {r.alias} · </>}
-                    {r.name && <i>{r.sci}</i>}
+                    <i>{r.sci}</i>
                   </span>
                 </span>
               </a>
