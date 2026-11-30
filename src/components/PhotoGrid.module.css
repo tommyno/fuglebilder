@@ -37,6 +37,13 @@
   flex: none;
 }
 
+/* The whole row on phones, for the pill to fill (.fit in Segmented.module.css, same breakpoint) */
+@media (max-width: 25rem) {
+  .filters {
+    width: calc(100% + 2 * var(--gutter));
+  }
+}
+
 .empty {
   margin: var(--space-xs) 0;
   padding: var(--space-2xl) var(--space-lg);

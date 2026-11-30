@@ -148,7 +148,7 @@ export default function PhotoGrid({ taxon, children }: { taxon: Taxon; children?
       <div class={filterStyles.bar}>
         {children}
         <div class={filterStyles.filters}>
-          <div class={seg.group} role="group" aria-label="Vis bilder av">
+          <div class={`${seg.group} ${seg.fit}`} role="group" aria-label="Vis bilder av">
             <button class={seg.option} type="button" aria-pressed={filter === null} onClick={() => choose(null)}>
               Alle
             </button>

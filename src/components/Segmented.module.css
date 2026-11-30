@@ -6,7 +6,6 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-3xs);
-  max-width: 100%;
   padding: var(--space-3xs);
   border-radius: var(--radius-full);
   background: var(--color-sand);
@@ -52,4 +51,21 @@
   height: var(--icon-sm);
   margin: 0 var(--space-2xs);
   background: var(--color-black-10);
+}
+
+/* Added to .group when there are many choices (the photo filters): on phones it fills the row with
+   just enough spacing to fit at 320px, and the choices share any room left over. In rem, so it
+   also helps with large text. */
+@media (max-width: 25rem) {
+  .fit {
+    gap: 0;
+    min-width: 100%;
+  }
+  .fit .option {
+    flex: 1 0 auto;
+    padding: 0 var(--space-xs);
+  }
+  .fit .sep {
+    margin: 0;
+  }
 }
