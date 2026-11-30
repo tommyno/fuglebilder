@@ -1,6 +1,6 @@
 ---
 // Top of the front page and /familier, one row: Sett i Norge | Hele verden (a small segmented
-// pill), and at the right a Familier switch (on at /familier, off at /). The switch is a link
+// pill), and next to it a Familier switch (on at /familier, off at /). The switch is a link
 // to the other page, so it works without JavaScript and Back turns it off again.
 // A family page has the pill alone (no tab), under its title.
 //
@@ -47,11 +47,11 @@ const target = on ? '/' : '/familier';
         data-on={on ? 'true' : undefined}
         href={area === 'verden' ? `${target}#verden` : target}
       >
-        Familier
-        {on && <span class="visually-hidden"> (på)</span>}
         <span class={styles.track} aria-hidden="true">
           <span class={styles.knob} />
         </span>
+        Familier
+        {on && <span class="visually-hidden"> (på)</span>}
       </a>
     ))
   }
