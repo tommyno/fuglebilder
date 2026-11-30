@@ -116,10 +116,26 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
      from the CSS when it's over 10px tall. Clipping the colour to text that isn't there keeps the
      strip itself invisible. On top of everything, so it also counts over the full view. Must be in
      the HTML, not added by a script: iPadOS can keep the blur after a frame without it.
+     Also for Safari on phones, where the status bar is otherwise the page's background colour.
+     Black in the full view works on iPhone, but stays green on iPad: after the first tap or scroll,
+     iPadOS keeps the colour until the next page load (WebKit's canSampleTopFixedContainerEdge). A
+     strip without a colour gets the body's background-color, but didn't follow it to black either.
+     Hence the max-width: Safari on iPad keeps its light toolbar, with no green stuck over the full view.
      @supports: only iOS and iPadOS know that property.
      https://github.com/rexdotsh/ios-pwa-top-blur */
   @supports (-webkit-touch-callout: none) {
-    @media (display-mode: standalone) {
+    /* Below the footer, behind Safari's address bar, iOS shows the body's background-color. So the
+       body is the footer's green and main is light. Phones only: on wide screens main doesn't fill
+       the width, and the green would show beside it. */
+    @media (max-width: 480px) {
+      body {
+        background: var(--color-green-dark);
+      }
+      main {
+        background: var(--color-lichen-light);
+      }
+    }
+    @media (display-mode: standalone), (max-width: 480px) {
       .status-bar {
         position: fixed;
         inset: 0 0 auto;
@@ -128,6 +144,9 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
         background-color: var(--color-green);
         background-clip: text;
         pointer-events: none;
+      }
+      :global(html:has(.pswp--open)) .status-bar {
+        background-color: var(--color-black);
       }
     }
   }
