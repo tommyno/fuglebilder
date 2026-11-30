@@ -70,8 +70,8 @@
 
   /* ---- Type */
   /* The fonts are set up in astro.config.mjs. Serif for headings, bird names and (in italics)
-     Latin names, sans for the rest and for both names on photo tiles. Only weights 400
-     (also in italics) and 500 of the sans are loaded. */
+     Latin names, sans for the rest and for the names on photo tiles and in search results.
+     Only weights 400 (also in italics) and 500 of the sans are loaded. */
   --font: var(--font-alegreya-sans);
   --font-serif: var(--font-alegreya);
 
