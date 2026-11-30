@@ -18,7 +18,7 @@
   /* ---- Colour: one variable per colour, named after what it looks like.
      Page background --color-lichen-light, header --color-green, cards and inputs --color-white,
      text --color-charcoal, secondary text --color-gray, accent --color-green, the chosen option
-     and the Latin name on a bird page --color-heather, hearts --color-red. */
+     and the Latin name on a bird page --color-moss, hearts --color-red. */
   --color-white: #ffffff;
   --color-black: #000000;
   --color-black-10: rgb(0 0 0 / 0.1); /* hairlines and empty photo tiles */
@@ -32,7 +32,7 @@
   --color-lichen-darker: #b7c5b2; /* the darkest point of the loading pulse */
   --color-green: #2b4a3d;
   --color-green-dark: #1d342b;
-  --color-heather: #69446a;
+  --color-moss: #536429;
   --color-red: #e0245e;
 
   /* Red-list categories (species page): IUCN's own colours, so they read the way people
