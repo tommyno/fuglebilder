@@ -79,7 +79,7 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
         </div>
         <a class:list={[button.button, button.ghost, "mybirds"]} href="/mine-fugler">
           <HeartIcon />
-          Mine fugler
+          <span>Mine fugler</span>
         </a>
       </div>
     </header>
@@ -115,7 +115,7 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-md);
+    gap: var(--space-2xs);
     max-width: var(--max);
     margin: 0 auto;
     padding: max(var(--space-sm), env(safe-area-inset-top)) var(--gutter) var(--space-sm);
@@ -134,10 +134,17 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
     letter-spacing: var(--tracking-tight);
     text-decoration: none;
   }
-  /* No room for the arrow and all the text on the narrowest phones: just the logo, the name still read aloud */
-  @media (max-width: 374px) {
-    /* ~, not +: Astro puts BackLink's script in between */
-    :global([data-back]) ~ .brand span {
+  /* Pulled right so the text itself, not its tap area, lines up with the page (like BackLink) */
+  .mybirds {
+    flex: none;
+    margin-right: calc(-1 * var(--space-sm));
+    padding: 0 var(--space-sm);
+    white-space: nowrap;
+  }
+  /* No room for the arrow and all the text on the narrowest phones (or with large text, hence rem):
+     just the heart, its text still read aloud. "Fuglebilder" always stays. */
+  @media (max-width: 22.4rem) {
+    .start:has(:global([data-back])) + .mybirds span {
       position: absolute;
       width: 1px;
       height: 1px;
