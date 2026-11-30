@@ -28,6 +28,7 @@
   --color-sand-light: #fbfbf9;
   --color-sand: #efede8;
   --color-sand-dark: #e3e0d9;
+  --color-sand-darker: #d7d3ca; /* the darkest point of the loading pulse */
   --color-green: #23795a;
   --color-green-dark: #1f4a3a;
   --color-red: #e0245e;
