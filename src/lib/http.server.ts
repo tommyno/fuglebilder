@@ -1,6 +1,7 @@
 // Server only: JSON response helpers.
 
-const CACHE = 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800';
+// s-maxage is 30 days, like the ISR expiration in astro.config.mjs. Browsers keep it an hour.
+const CACHE = 'public, max-age=3600, s-maxage=2592000, stale-while-revalidate=604800';
 
 export function json(data: unknown, init: { status?: number; cache?: boolean } = {}): Response {
   const { status = 200, cache = status === 200 } = init;

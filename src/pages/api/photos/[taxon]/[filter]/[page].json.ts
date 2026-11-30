@@ -77,8 +77,15 @@ function toPhoto(p: INatPhoto | undefined, by: string, obs?: number): Photo | nu
   return { p: `${m[1]}.${m[2]}`, w: dims.width, h: dims.height, by, lic: p!.license_code!, obs }; // JSON drops obs when undefined
 }
 
+// After a 429 (too many requests), leave iNat alone for a minute.
+// Kept in memory, so each Vercel instance pauses on its own.
+const PAUSE_MS = 60_000;
+let pausedUntil = 0;
+
 async function getJson<T>(url: string): Promise<T> {
+  if (Date.now() < pausedUntil) throw new Error('Waiting after a 429 from iNaturalist');
   const res = await fetch(url, { headers: UA });
+  if (res.status === 429) pausedUntil = Date.now() + PAUSE_MS;
   if (!res.ok) throw new Error(`iNaturalist responded ${res.status} for ${url}`);
   return res.json() as Promise<T>;
 }
@@ -94,19 +101,15 @@ const observations = (taxon: number, page: number, term?: readonly [number, numb
 /** Another page after this one? iNat stops at MAX_PAGE. */
 const morePages = (page: number, total: number) => page < MAX_PAGE && page * PER_PAGE < total;
 
+/** Errors aren't caught here: a page 1 without these photos would be cached for 30 days. */
 async function curatedPhotos(taxon: number): Promise<Photo[]> {
-  try {
-    const data = await getJson<{ results: { taxon_photos?: { photo: INatPhoto }[] }[] }>(`${API}/taxa/${taxon}`);
-    const out: Photo[] = [];
-    for (const { photo } of data.results[0]?.taxon_photos ?? []) {
-      const p = toPhoto(photo, photo.attribution_name || 'ukjent');
-      if (p) out.push(p);
-    }
-    return out;
-  } catch (err) {
-    console.error(err);
-    return []; // the sightings are enough on their own
+  const data = await getJson<{ results: { taxon_photos?: { photo: INatPhoto }[] }[] }>(`${API}/taxa/${taxon}`);
+  const out: Photo[] = [];
+  for (const { photo } of data.results[0]?.taxon_photos ?? []) {
+    const p = toPhoto(photo, photo.attribution_name || 'ukjent');
+    if (p) out.push(p);
   }
+  return out;
 }
 
 /** `alive`: "only" keeps just sightings annotated Alive, "skip" leaves them out. */

@@ -10,8 +10,9 @@ export default defineConfig({
   // One address per page: Vercel redirects /om/ to /om
   trailingSlash: 'never',
   // Pages are static unless they say `export const prerender = false`.
-  // Those are rendered on the first request, then cached by Vercel (ISR) for a day.
-  adapter: vercel({ isr: { expiration: 60 * 60 * 24 } }),
+  // Those are rendered on the first request, then cached by Vercel (ISR) for 30 days.
+  // Every deploy starts a new cache, and Vercel drops pages nobody has opened for 31 days.
+  adapter: vercel({ isr: { expiration: 60 * 60 * 24 * 30 } }),
   integrations: [preact()],
   redirects: {
     // Bird pages were at /fugl/<name> first; keeps shared and indexed links working

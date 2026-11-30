@@ -21,7 +21,7 @@ Use pnpm, never npm or yarn. Every push to `main` goes live on Vercel; PRs get p
 | Path | What |
 |---|---|
 | `src/pages/index.astro` | Front page, static: birds seen in Norway, or 24 random ones (`#verden`) |
-| `src/pages/fugler/[slug].astro` | Species photo grid, on demand + ISR (24 h) |
+| `src/pages/fugler/[slug].astro` | Species photo grid, on demand + ISR (30 days, new cache every deploy) |
 | `src/pages/familier/` | All families, and one family's species. Static |
 | `src/pages/mine-fugler.astro` | Favorites, rendered on the client from localStorage |
 | `src/pages/api/` | Search, photos and random birds |
