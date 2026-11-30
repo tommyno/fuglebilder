@@ -74,6 +74,7 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
     </script>
   </head>
   <body>
+    <div class="status-bar" aria-hidden="true"></div>
     <header class="top" id="top">
       <div class="inner">
         <div class="start">
@@ -102,12 +103,33 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
 
 <style>
   /* Footer at the bottom of the window even when the page is short. Not in global.css
-     because it relies on this layout's three children. */
+     because it relies on this layout's own elements. */
   body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     min-height: 100dvh;
+  }
+  /* Home screen app on iPad/iPhone: iOS blurs the top of the page unless something opaque is fixed
+     there (theme-color doesn't help). It then colours the status bar with that element's
+     background-color. It looks 4px down, for something at least 90% wide, and only reads the colour
+     from the CSS when it's over 10px tall. Clipping the colour to text that isn't there keeps the
+     strip itself invisible. On top of everything, so it also counts over the full view. Must be in
+     the HTML, not added by a script: iPadOS can keep the blur after a frame without it.
+     @supports: only iOS and iPadOS know that property.
+     https://github.com/rexdotsh/ios-pwa-top-blur */
+  @supports (-webkit-touch-callout: none) {
+    @media (display-mode: standalone) {
+      .status-bar {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 2147483647;
+        height: 12px;
+        background-color: var(--color-green);
+        background-clip: text;
+        pointer-events: none;
+      }
+    }
   }
   .top {
     --ghost-hover: color-mix(in srgb, var(--color-green), var(--color-black) 15%);
