@@ -5,7 +5,7 @@
  *
  * Can't be used here (CSS variables don't work there), so keep them in sync by hand:
  *   - the header's colour: <meta name="theme-color"> in src/layouts/Base.astro and theme_color in
- *     public/manifest.webmanifest  → --color-sand-pale
+ *     public/manifest.webmanifest  → --color-green
  *   - the page's colour: <meta name="theme-color"> in public/offline.html (it has no header) and
  *     background_color in public/manifest.webmanifest  → --color-sand-light
  *   - the colours in public/offline.html and the logo (Logo.astro / favicon.svg)
@@ -16,7 +16,7 @@
   color-scheme: light;
 
   /* ---- Colour: one variable per colour, named after what it looks like.
-     Page background --color-sand-light, header --color-sand-pale, cards and inputs --color-white,
+     Page background --color-sand-light, header --color-green, cards and inputs --color-white,
      text --color-charcoal, secondary text --color-gray, accent --color-green, hearts --color-red. */
   --color-white: #ffffff;
   --color-black: #000000;
@@ -26,7 +26,6 @@
   /* text input outlines: at least 3:1 against white and sand-light (WCAG 1.4.11) */
   --color-gray-light: #8c8d91;
   --color-sand-light: #fbfbf9;
-  --color-sand-pale: #f5f3ef;
   --color-sand: #efede8;
   --color-sand-dark: #e3e0d9;
   --color-green: #23795a;
