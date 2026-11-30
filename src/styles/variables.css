@@ -82,9 +82,9 @@
   --text-lg: 1.25rem;
   --text-xl: clamp(1.5rem, 1.2rem + 1.5vw, 1.7rem); /* small enough for the logo text to fit beside Mine fugler on phones */
   --text-title: clamp(2rem, 1.6rem + 1.5vw, 2.5rem); /* page titles: 32px on phones, 40px on desktop */
-  /* The species name on its photo page: 32px on phones, 60px on desktop. At 32px only about 10 of
-     over 10 000 names have a word too long for a 375px screen (at 42px, over 500). */
-  --text-display: clamp(2rem, 1.2rem + 3.4vw, 3.75rem);
+  /* The species name on its photo page: 38px on phones, 60px on desktop. At 38px about 150 of over
+     11 000 names have a word that breaks on a 375px screen, which is fine (at 42px, over 600). */
+  --text-display: clamp(2.375rem, 1.2rem + 3.4vw, 3.75rem);
 
   /* Kept light so the photos carry the page; headings stand out by size, not weight. */
   --weight-medium: 500; /* headings, bird names, buttons, chips */
