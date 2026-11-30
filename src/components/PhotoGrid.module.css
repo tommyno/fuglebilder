@@ -5,7 +5,7 @@
   flex-wrap: wrap;
   align-items: flex-end;
   gap: var(--space-md) var(--space-lg);
-  margin: var(--space-lg) 0 var(--space-md);
+  margin: var(--space-lg) 0;
 }
 
 /* The heading. It grows, which pushes the filter to the right when they share a line. Above the
