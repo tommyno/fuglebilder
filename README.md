@@ -1,8 +1,10 @@
 # Fuglebilder
 
-Fuglebilder is a Norwegian website for exploring photos of a single bird species. Pick a bird and browse hundreds of full size photos of it, taken by people all over the world.
+Fuglebilder is a Norwegian website for exploring the world's birds in photos. Search more than 11,000 species or browse them by family, then pick a bird to see page after page of photos of just that species.
 
-**Try it at [fuglebilder.net](https://fuglebilder.net).**
+The photos come from [iNaturalist](https://www.inaturalist.org), where people all over the world have shared more than 40 million bird photos.
+
+**Try it at [fuglebilder.net](https://fuglebilder.net)**
 
 ![The Fuglebilder front page: a search box above a grid of bird photos with Norwegian and Latin names](docs/screenshot.jpg)
 
@@ -13,6 +15,7 @@ Fuglebilder is a Norwegian website for exploring photos of a single bird species
 - **Swipe through photos full screen,** and pinch to zoom.
 - **Save favorites** under "Mine fugler". They stay in your browser, with no account needed.
 - **Browse** every bird seen in Norway, A–Å, or a random set of birds from around the world.
+- **Group birds by family,** such as owls, woodpeckers or ducks.
 
 ## Running it on your computer
 
