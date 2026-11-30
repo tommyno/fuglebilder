@@ -7,6 +7,8 @@ import preact from '@astrojs/preact';
 export default defineConfig({
   // Absolute URLs for canonical and og:url / og:image.
   site: 'https://fuglebilder.net',
+  // One address per page: Vercel redirects /om/ to /om
+  trailingSlash: 'never',
   // Pages are static unless they say `export const prerender = false`.
   // Those are rendered on the first request, then cached by Vercel (ISR) for a day.
   adapter: vercel({ isr: { expiration: 60 * 60 * 24 } }),
