@@ -26,10 +26,10 @@
   --color-gray: #4a5b54;
   /* text input outlines: at least 3:1 against white and lichen-light (WCAG 1.4.11) */
   --color-gray-light: #6f8178;
-  --color-lichen-light: #e6ece2;
-  --color-lichen: #d3ddce;
-  --color-lichen-dark: #c5d1c0;
-  --color-lichen-darker: #b7c5b2; /* the darkest point of the loading pulse */
+  --color-lichen-light: #f5f7ee;
+  --color-lichen: #e5eadb;
+  --color-lichen-dark: #d6ddcb;
+  --color-lichen-darker: #c8d1bb; /* the darkest point of the loading pulse */
   --color-green: #2b4a3d;
   --color-green-dark: #1d342b;
   --color-moss: #536429;
