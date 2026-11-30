@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Ingen nettforbindelse – Fuglebilder</title>
-    <meta name="theme-color" content="#fbfbf9" />
+    <meta name="theme-color" content="#e6ece2" />
     <style>
       /* Standalone (shown offline, so no shared CSS). Values copied from src/styles/variables.css. */
       body {
@@ -14,28 +14,29 @@
         place-items: center;
         padding: 24px 16px; /* --space-lg --space-md */
         box-sizing: border-box;
-        background: #fbfbf9;
-        color: #1b1c1e;
+        background: #e6ece2;
+        color: #1c2b26;
         font: 17px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         text-align: center;
       }
       h1 {
         margin: 0 0 6px;
-        font-size: clamp(2rem, 5vw, 2.8rem); /* --text-display */
+        font-size: clamp(2rem, 1.6rem + 1.5vw, 2.5rem); /* --text-title */
+        font-family: Georgia, serif; /* the site's own fonts aren't available offline */
         font-weight: 500;
         letter-spacing: -0.01em;
         line-height: 1.15;
       }
       p {
         margin: 8px 0 24px;
-        color: #66676b;
+        color: #4a5b54;
       }
       button {
         min-height: 48px; /* --control-md */
         padding: 0 24px;
         border: 0;
-        border-radius: 12px;
-        background: #23795a;
+        border-radius: 3px;
+        background: #2b4a3d;
         color: #fff;
         font: inherit;
         font-weight: 500;

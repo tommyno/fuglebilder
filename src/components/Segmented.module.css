@@ -1,14 +1,14 @@
 /* One control made of a few choices side by side: Sett i Norge | Hele verden and the photo
-   filters on a bird page. A sand pill holding the choices; the chosen one is filled with the
-   text colour. */
+   filters on a bird page. A lichen box holding the choices; the chosen one is filled with
+   heather. */
 
 .group {
   display: inline-flex;
   align-items: center;
   gap: var(--space-3xs);
   padding: var(--space-3xs);
-  border-radius: var(--radius-full);
-  background: var(--color-sand);
+  border-radius: var(--radius-lg);
+  background: var(--color-lichen);
 }
 
 .option {
@@ -19,12 +19,12 @@
   height: calc(var(--control-xs) - 2 * var(--space-3xs));
   padding: 0 var(--space-sm);
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--color-charcoal);
   font: inherit;
   font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -35,12 +35,12 @@
 
 @media (hover: hover) {
   .option:hover {
-    background: var(--color-sand-dark);
+    background: var(--color-lichen-dark);
   }
 }
 
 .option[aria-pressed='true'] {
-  background: var(--color-charcoal);
+  background: var(--color-heather);
   color: var(--color-white);
 }
 

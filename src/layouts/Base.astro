@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { Font } from 'astro:assets';
 import Logo from '../components/Logo.astro';
 import BackLink from '../components/BackLink.astro';
 import Footer from '../components/Footer.astro';
@@ -56,7 +57,7 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="apple-mobile-web-app-title" content="Fuglebilder" />
-    <meta name="theme-color" content="#23795a" /><!-- the header: --color-green in variables.css -->
+    <meta name="theme-color" content="#2b4a3d" /><!-- the header: --color-green in variables.css -->
     <script is:inline>
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
       // Hele verden before the first paint, until :target takes over (BrowseNav.astro)
@@ -65,6 +66,8 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
         addEventListener('hashchange', () => delete document.documentElement.dataset.view, { once: true });
       }
     </script>
+    <Font cssVariable="--font-alegreya" preload />
+    <Font cssVariable="--font-alegreya-sans" preload />
     <link rel="preconnect" href="https://inaturalist-open-data.s3.amazonaws.com" />
     <script>
       import '../lib/thumbs';
@@ -133,9 +136,9 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
+    font-family: var(--font-serif);
     font-size: var(--text-xl);
-    font-weight: var(--weight-semibold);
-    letter-spacing: var(--tracking-tight);
+    font-weight: var(--weight-medium);
     text-decoration: none;
   }
   /* Pulled right so the text itself, not its tap area, lines up with the page (like BackLink) */

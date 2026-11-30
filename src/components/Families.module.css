@@ -5,11 +5,13 @@
 
 .sectionTitle {
   margin: 0 0 var(--space-sm);
+  font-family: var(--font-serif);
   font-size: var(--text-xl);
   font-weight: var(--weight-medium);
 }
 
 .sectionCount {
+  font-family: var(--font);
   font-size: var(--text-sm);
   font-weight: 400;
   color: var(--color-gray);

@@ -64,7 +64,8 @@ export default function PhotoGrid({ taxon, children }: { taxon: Taxon; children?
         for (const photo of data.photos) {
           if (seen.current.has(photo.p)) continue;
           seen.current.add(photo.p);
-          slidesRef.current.push({ photo, taxon });
+          // The first is shown big (PhotoGrid.module.css), so it needs the sharper picture
+          slidesRef.current.push({ photo, taxon, thumb: slidesRef.current.length ? 'medium' : 'large' });
         }
         rerender(0);
         setState(hasMore.current ? 'idle' : 'done');
@@ -171,11 +172,11 @@ export default function PhotoGrid({ taxon, children }: { taxon: Taxon; children?
         </div>
       </div>
 
-      <ul class={styles.grid} ref={tiles}>
+      <ul class={`${styles.grid} ${filterStyles.photos}`} ref={tiles}>
         {slides.map((s, i) => (
           <li key={s.photo.p}>
             <button class={styles.tile} type="button" onClick={() => open(i)} aria-label={`Åpne bilde ${i + 1}`}>
-              <Thumb src={photoUrl(s.photo.p, 'medium')} alt={alt} />
+              <Thumb src={photoUrl(s.photo.p, s.thumb ?? 'medium')} alt={alt} />
               {favSet.has(s.photo.p) && <HeartIcon class={styles.heart} />}
             </button>
           </li>

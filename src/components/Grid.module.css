@@ -19,7 +19,7 @@
   border: 0;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: var(--color-sand-dark);
+  background: var(--color-lichen-dark);
   cursor: pointer;
   text-decoration: none;
   color: var(--color-white);
@@ -48,7 +48,7 @@
 
 @keyframes tilePulse {
   50% {
-    background: var(--color-sand-darker);
+    background: var(--color-lichen-darker);
   }
 }
 
@@ -100,11 +100,12 @@
   opacity: 1;
 }
 
+/* Both names in the sans: the serif is hard to read this small on a photo */
 .labelName {
   display: block;
   margin-bottom: var(--space-3xs);
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  font-size: var(--text-lg);
 }
 
 /* The line under the name: the Latin name (.labelSci), or "25 arter" on a family */
@@ -131,7 +132,7 @@
 .skeleton {
   aspect-ratio: 1;
   border-radius: var(--radius-md);
-  background: var(--color-sand-dark);
+  background: var(--color-lichen-dark);
 }
 
 .status {
@@ -140,7 +141,7 @@
   color: var(--color-gray);
 }
 
-/* Compact pill button: Vis nye */
+/* Compact button: Vis nye */
 .chip {
   flex: none;
   display: inline-flex;
@@ -149,11 +150,11 @@
   height: var(--control-xs);
   padding: 0 var(--space-sm);
   border: none;
-  border-radius: var(--radius-full);
-  background: var(--color-sand);
+  border-radius: var(--radius-lg);
+  background: var(--color-lichen);
   color: var(--color-charcoal);
   font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -163,7 +164,7 @@
 
 @media (hover: hover) {
   .chip:hover {
-    background: var(--color-sand-dark);
+    background: var(--color-lichen-dark);
   }
 }
 

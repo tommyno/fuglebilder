@@ -34,9 +34,9 @@ for (const [file, source, size] of icons) {
 // logo and name on the page background, 1200×630 as Facebook and others want.
 const inner = svg.trim().replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
 const share = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#fbfbf9"/>
+  <rect width="1200" height="630" fill="#e6ece2"/>
   <svg x="160" y="195" width="240" height="240" viewBox="0 0 64 64">${inner}</svg>
-  <text x="450" y="352" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="110" font-weight="600" letter-spacing="-2" fill="#1b1c1e">Fuglebilder</text>
+  <text x="450" y="352" font-family="Georgia, serif" font-size="110" font-weight="400" letter-spacing="-2" fill="#1c2b26">Fuglebilder</text>
 </svg>`;
 await sharp(Buffer.from(share)).png({ compressionLevel: 9 }).toFile('public/og-image.png');
 console.log('public/og-image.png');

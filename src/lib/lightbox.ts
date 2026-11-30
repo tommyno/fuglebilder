@@ -4,13 +4,15 @@ import 'photoswipe/style.css';
 import './lightbox.css';
 import type PhotoSwipe from 'photoswipe';
 import type { SlideData } from 'photoswipe';
-import { displayName, licenseLabel, licenseUrl, photoUrl, sourceUrl, type Photo } from './shared';
+import { displayName, licenseLabel, licenseUrl, photoUrl, sourceUrl, type Photo, type PhotoSize } from './shared';
 import { HEART_PATH, SHARE_PATH } from '../components/icons';
 import { FAVORITES_EVENT, isFavorite, toggleFavorite, type SlideTaxon } from './favorites';
 
 export interface Slide {
   photo: Photo;
   taxon: SlideTaxon;
+  /** The size its grid tile shows, already loaded, so it's the placeholder here. Default medium. */
+  thumb?: PhotoSize;
 }
 
 export interface LightboxOptions {
@@ -27,14 +29,14 @@ export interface LightboxOptions {
 
 const LARGE = 1024; // iNat "large" is at most 1024 px on the long edge
 
-function toSlideData({ photo }: Slide, alt: string): SlideData {
+function toSlideData({ photo, thumb = 'medium' }: Slide, alt: string): SlideData {
   const scale = Math.min(1, LARGE / Math.max(photo.w, photo.h));
   const large = photoUrl(photo.p, 'large');
   return {
     src: large,
     // full resolution loads when zooming in
     srcset: `${large} ${Math.round(photo.w * scale)}w, ${photoUrl(photo.p, 'original')} ${photo.w}w`,
-    msrc: photoUrl(photo.p, 'medium'),
+    msrc: photoUrl(photo.p, thumb),
     width: photo.w,
     height: photo.h,
     alt,

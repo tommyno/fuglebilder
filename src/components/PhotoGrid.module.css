@@ -44,6 +44,13 @@
   }
 }
 
+/* The first photo (or its placeholder) is the main one, as big as four: two columns, two rows.
+   The grid always has at least two columns, so on phones it fills the row. */
+.photos > li:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
 .empty {
   margin: var(--space-xs) 0;
   padding: var(--space-2xl) var(--space-lg);

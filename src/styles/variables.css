@@ -7,7 +7,7 @@
  *   - the header's colour: <meta name="theme-color"> in src/layouts/Base.astro and theme_color in
  *     public/manifest.webmanifest  → --color-green
  *   - the page's colour: <meta name="theme-color"> in public/offline.html (it has no header) and
- *     background_color in public/manifest.webmanifest  → --color-sand-light
+ *     background_color in public/manifest.webmanifest  → --color-lichen-light
  *   - the colours in public/offline.html and the logo (Logo.astro / favicon.svg)
  *   - the 420px breakpoint in RandomBirds.module.css (media queries)
  */
@@ -16,21 +16,23 @@
   color-scheme: light;
 
   /* ---- Colour: one variable per colour, named after what it looks like.
-     Page background --color-sand-light, header --color-green, cards and inputs --color-white,
-     text --color-charcoal, secondary text --color-gray, accent --color-green, hearts --color-red. */
+     Page background --color-lichen-light, header --color-green, cards and inputs --color-white,
+     text --color-charcoal, secondary text --color-gray, accent --color-green, the chosen option
+     and the Latin name on a bird page --color-heather, hearts --color-red. */
   --color-white: #ffffff;
   --color-black: #000000;
   --color-black-10: rgb(0 0 0 / 0.1); /* hairlines and empty photo tiles */
-  --color-charcoal: #1b1c1e;
-  --color-gray: #66676b;
-  /* text input outlines: at least 3:1 against white and sand-light (WCAG 1.4.11) */
-  --color-gray-light: #8c8d91;
-  --color-sand-light: #fbfbf9;
-  --color-sand: #efede8;
-  --color-sand-dark: #e3e0d9;
-  --color-sand-darker: #d7d3ca; /* the darkest point of the loading pulse */
-  --color-green: #23795a;
-  --color-green-dark: #1f4a3a;
+  --color-charcoal: #1c2b26;
+  --color-gray: #4a5b54;
+  /* text input outlines: at least 3:1 against white and lichen-light (WCAG 1.4.11) */
+  --color-gray-light: #6f8178;
+  --color-lichen-light: #e6ece2;
+  --color-lichen: #d3ddce;
+  --color-lichen-dark: #c5d1c0;
+  --color-lichen-darker: #b7c5b2; /* the darkest point of the loading pulse */
+  --color-green: #2b4a3d;
+  --color-green-dark: #1d342b;
+  --color-heather: #69446a;
   --color-red: #e0245e;
 
   /* Red-list categories (species page): IUCN's own colours, so they read the way people
@@ -67,20 +69,23 @@
   --max: 1400px;
 
   /* ---- Type */
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* The fonts are set up in astro.config.mjs. Serif for headings, bird names and (in italics)
+     Latin names, sans for the rest and for both names on photo tiles. Only weights 400
+     (also in italics) and 500 of the sans are loaded. */
+  --font: var(--font-alegreya-sans);
+  --font-serif: var(--font-alegreya);
 
-  --text-xs: 0.8rem;
-  --text-sm: 0.9rem;
-  --text-base: 1rem; /* 16px body text, the browser default */
-  --text-lg: 1.2rem;
-  --text-xl: 1.4rem;
-  --text-title: clamp(1.6rem, 1.2rem + 1vw, 1.75rem); /* page titles: 25.6px on phones, 28px on desktop */
-  --text-display: clamp(2rem, 5vw, 2.8rem); /* the species name on its photo page */
+  /* A step bigger than usual: Alegreya looks small for its size */
+  --text-xs: 0.95rem;
+  --text-sm: 1.0625rem;
+  --text-base: 1.125rem; /* 18px body text */
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1.5vw, 1.7rem); /* small enough for the logo text to fit beside Mine fugler on phones */
+  --text-title: clamp(2rem, 1.6rem + 1.5vw, 2.5rem); /* page titles: 32px on phones, 40px on desktop */
+  --text-display: clamp(2.6rem, 6vw, 4.2rem); /* the species name on its photo page */
 
-  /* Kept light so the photos carry the page; headings stand out by size, not weight.
-     Segoe UI (Windows) has no 500, so medium shows as 400 there. */
-  --weight-medium: 500; /* headings, buttons */
-  --weight-semibold: 600; /* the logo text, bird names on photo tiles, chips */
+  /* Kept light so the photos carry the page; headings stand out by size, not weight. */
+  --weight-medium: 500; /* headings, bird names, buttons, chips */
 
   --leading-tight: 1.15;
   --leading-normal: 1.45;
@@ -88,10 +93,11 @@
   --tracking-tight: -0.01em;
 
   /* ---- Radii */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --radius-full: 999px;
+  /* Nearly square, like printed plates */
+  --radius-sm: 2px;
+  --radius-md: 3px; /* photos, inputs, buttons, a choice inside its group */
+  --radius-lg: 5px; /* groups of choices, chips, menus */
+  --radius-full: 999px; /* round things: the switch, red-list codes */
 
   /* ---- Sizes: controls (buttons, inputs, chips) and icons */
   --control-xs: 32px;

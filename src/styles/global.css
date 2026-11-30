@@ -14,7 +14,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-sand-light);
+  background: var(--color-lichen-light);
   color: var(--color-charcoal);
   font-family: var(--font);
   font-size: var(--text-base);
@@ -41,9 +41,15 @@ button {
   outline-offset: var(--space-3xs);
 }
 
+/* 500 is the boldest sans loaded; more would be faked by the browser */
+strong {
+  font-weight: var(--weight-medium);
+}
+
 /* The big heading on a page */
 .page-title {
   margin: 0;
+  font-family: var(--font-serif);
   font-size: var(--text-title);
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-tight);
