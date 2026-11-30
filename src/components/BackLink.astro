@@ -1,24 +1,26 @@
 ---
-// "Tilbake" pill at the top of a species or family page.
-import grid from './Grid.module.css';
+// The back arrow left of the logo (Base.astro).
+import button from './Button.module.css';
 import { ArrowLeftIcon } from './icons';
 ---
 
-<a class:list={[grid.chip, 'back']} href="/" data-back>
+<a class:list={[button.button, button.ghost, 'back']} href="/" data-back>
   <ArrowLeftIcon />
-  Tilbake
+  <span class="visually-hidden">Tilbake</span>
 </a>
 
 <style>
-  /* Same pill as the front-page chips, with the arrow before the text */
+  /* Pulled left so the arrow itself, not its tap area, lines up with the page */
   .back {
-    margin-bottom: var(--space-sm);
-    padding-left: var(--space-xs);
-    text-decoration: none;
+    flex: none;
+    justify-content: center;
+    width: var(--control-sm);
+    margin-left: calc(-1 * var(--space-sm));
+    padding: 0;
   }
   .back :global(svg) {
-    width: 1.1em;
-    height: 1.1em;
+    width: var(--icon-md);
+    height: var(--icon-md);
   }
 </style>
 

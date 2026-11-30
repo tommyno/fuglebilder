@@ -140,7 +140,7 @@
   color: var(--color-gray);
 }
 
-/* Compact pill button or link: Vis nye, Tilbake, the family on a species page */
+/* Compact pill button: Vis nye */
 .chip {
   flex: none;
   display: inline-flex;

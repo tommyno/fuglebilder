@@ -31,7 +31,7 @@ function writeFilter(f: Filter) {
 }
 
 /** Alle bildene av én art, best stemte først, med uendelig rulling og filter for alder/kjønn. */
-/** children: the species page's status pills, at the left of the filters */
+/** children: the species page's heading (name, Latin name, status), at the left of the filters */
 export default function PhotoGrid({ taxon, children }: { taxon: Taxon; children?: ComponentChildren }) {
   const slidesRef = useRef<Slide[]>([]); // live array: the lightbox reads it while open
   const seen = useRef(new Set<string>()); // photo ids in slidesRef, to drop repeats across pages
@@ -143,7 +143,7 @@ export default function PhotoGrid({ taxon, children }: { taxon: Taxon; children?
 
   return (
     <>
-      {/* The status pills at the left, then Alle | Voksen Ungfugl | Hann Hunn at the right: the small
+      {/* The heading at the left, then Alle | Voksen Ungfugl | Hann Hunn at the right: the small
           pill from the front page, scrolls sideways if too wide */}
       <div class={filterStyles.bar}>
         {children}

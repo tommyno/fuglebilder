@@ -1,5 +1,6 @@
 /* Shared look for buttons and button-like links. Use .button plus one variant:
-   .ghost  quiet, no background until hover ("Mine fugler", "Til toppen")
+   .ghost  quiet, no background until hover ("Mine fugler", "Til toppen"); a tinted parent can set
+           another hover colour with --ghost-hover
    .primary  filled with the accent colour, for the main action in a message ("Prøv igjen", "Finn en fugl") */
 .button {
   display: inline-flex;
@@ -26,7 +27,7 @@
 
 @media (hover: hover) {
   .ghost:hover {
-    background: var(--color-sand);
+    background: var(--ghost-hover, var(--color-sand));
   }
 }
 

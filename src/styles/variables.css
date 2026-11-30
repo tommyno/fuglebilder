@@ -4,8 +4,10 @@
  * none of the existing steps fit, and prefer snapping to the nearest step.
  *
  * Can't be used here (CSS variables don't work there), so keep them in sync by hand:
- *   - <meta name="theme-color"> in src/layouts/Base.astro and public/offline.html,
- *     and theme_color/background_color in public/manifest.webmanifest  → --color-sand-light
+ *   - the header's colour: <meta name="theme-color"> in src/layouts/Base.astro and theme_color in
+ *     public/manifest.webmanifest  → --color-sand-pale
+ *   - the page's colour: <meta name="theme-color"> in public/offline.html (it has no header) and
+ *     background_color in public/manifest.webmanifest  → --color-sand-light
  *   - the colours in public/offline.html and the logo (Logo.astro / favicon.svg)
  *   - the 420px breakpoint in RandomBirds.module.css (media queries)
  */
@@ -14,8 +16,8 @@
   color-scheme: light;
 
   /* ---- Colour: one variable per colour, named after what it looks like.
-     Page background --color-sand-light, cards and inputs --color-white, text --color-charcoal,
-     secondary text --color-gray, accent --color-green, hearts --color-red. */
+     Page background --color-sand-light, header --color-sand-pale, cards and inputs --color-white,
+     text --color-charcoal, secondary text --color-gray, accent --color-green, hearts --color-red. */
   --color-white: #ffffff;
   --color-black: #000000;
   --color-black-10: rgb(0 0 0 / 0.1); /* hairlines and empty photo tiles */
@@ -24,6 +26,7 @@
   /* text input outlines: at least 3:1 against white and sand-light (WCAG 1.4.11) */
   --color-gray-light: #8c8d91;
   --color-sand-light: #fbfbf9;
+  --color-sand-pale: #f5f3ef;
   --color-sand: #efede8;
   --color-sand-dark: #e3e0d9;
   --color-green: #23795a;
@@ -62,9 +65,6 @@
   /* on phones the same as the gap between grid tiles (--space-sm) */
   --gutter: clamp(var(--space-sm), 3vw, var(--space-xl));
   --max: 1400px;
-  /* space above the search box; the same on every page so it never jumps. The header adds
-     ~10px below the logo, so the logo-to-box gap (~22px) matches the --space-lg below the box. */
-  --page-top: var(--space-sm);
 
   /* ---- Type */
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;

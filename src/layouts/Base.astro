@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import BackLink from '../components/BackLink.astro';
 import Footer from '../components/Footer.astro';
 import SearchBox from '../components/SearchBox.tsx';
 import { HeartIcon } from '../components/icons';
@@ -13,8 +14,9 @@ interface Props {
   image?: string;
   /** What the image shows, for og:image:alt. */
   imageAlt?: string;
-  /** Show the search box at the top. Always in the same spot, so it doesn't jump between pages. */
-  search?: boolean;
+  /** The front page, and /familier (the same page with the switch on): the search box at the top,
+   *  and no back arrow left of the logo. */
+  front?: boolean;
 }
 
 const {
@@ -22,7 +24,7 @@ const {
   description = 'Se store bilder av alle verdens fugler.',
   image,
   imageAlt,
-  search = false,
+  front = false,
 } = Astro.props;
 
 // Query left out: ?vis= and ?photo= are client state, and ISR caches the path only.
@@ -54,7 +56,7 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="apple-mobile-web-app-title" content="Fuglebilder" />
-    <meta name="theme-color" content="#fbfbf9" /><!-- = --color-sand-light in variables.css -->
+    <meta name="theme-color" content="#f5f3ef" /><!-- the header: --color-sand-pale in variables.css -->
     <script is:inline>
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
       // Hele verden before the first paint, until :target takes over (BrowseNav.astro)
@@ -70,15 +72,20 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
   </head>
   <body>
     <header class="top" id="top">
-      <a class="brand" href="/"><Logo /><span>Fuglebilder</span></a>
-      <a class:list={[button.button, button.ghost, "mybirds"]} href="/mine-fugler">
-        <HeartIcon />
-        Mine fugler
-      </a>
+      <div class="inner">
+        <div class="start">
+          {!front && <BackLink />}
+          <a class="brand" href="/"><Logo /><span>Fuglebilder</span></a>
+        </div>
+        <a class:list={[button.button, button.ghost, "mybirds"]} href="/mine-fugler">
+          <HeartIcon />
+          Mine fugler
+        </a>
+      </div>
     </header>
     <main>
       {
-        search && (
+        front && (
           <div class="search">
             <SearchBox client:load />
           </div>
@@ -100,14 +107,23 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
     min-height: 100dvh;
   }
   .top {
-    width: 100%;
+    --ghost-hover: var(--color-sand-dark); /* the usual sand barely shows on this background */
+    border-bottom: 1px solid var(--color-black-10);
+    background: var(--color-sand-pale);
+  }
+  .inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-md);
     max-width: var(--max);
     margin: 0 auto;
-    padding: max(var(--space-sm), env(safe-area-inset-top)) var(--gutter) var(--space-2xs);
+    padding: max(var(--space-sm), env(safe-area-inset-top)) var(--gutter) var(--space-sm);
+  }
+  .start {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
   }
   .brand {
     display: inline-flex;
@@ -117,6 +133,17 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
     font-weight: var(--weight-semibold);
     letter-spacing: var(--tracking-tight);
     text-decoration: none;
+  }
+  /* No room for the arrow and all the text on the narrowest phones: just the logo, the name still read aloud */
+  @media (max-width: 374px) {
+    /* ~, not +: Astro puts BackLink's script in between */
+    :global([data-back]) ~ .brand span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
   .mybirds :global(svg) {
     color: var(--color-red);
@@ -129,6 +156,6 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
     padding: 0 var(--gutter) var(--space-2xl);
   }
   .search {
-    padding-top: var(--page-top);
+    padding-top: var(--space-lg);
   }
 </style>

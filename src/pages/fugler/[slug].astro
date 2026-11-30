@@ -2,10 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import PhotoGrid from '../../components/PhotoGrid.tsx';
 import RedList from '../../components/RedList.astro';
-import BackLink from '../../components/BackLink.astro';
-import grid from '../../components/Grid.module.css';
 import { getSpeciesBySlug, isNorwegian } from '../../lib/species.server';
-import { ChevronRightIcon } from '../../components/icons';
+import { ArrowRightIcon } from '../../components/icons';
 import { familyPath, getFamilyOf } from '../../lib/families.server';
 import { displayName, photoUrl, snlUrl, type Taxon } from '../../lib/shared';
 
@@ -34,74 +32,71 @@ const familyHref = family && familyPath(family) + (isNorwegian(species) ? '' : '
   description={`Se store bilder av ${species.name ? `${inText} (${species.sci})` : inText}.`}
   image={species.photo ? photoUrl(species.photo, 'large') : undefined}
   imageAlt={title}
-  search
 >
-  <!-- Compact: Tilbake and the family in one row, then the name and Latin name (to Store norske
-       leksikon, which needs a Norwegian name); then the status pills left of the photo filters, and the photos -->
-  <header class="head">
-    <!-- The way back, and the family beside it -->
-    <div class="top">
-      <BackLink />
+  <!-- About the bird, in one block: the family, the names, then the Latin name (to Store norske leksikon, which needs a
+       Norwegian name) and status. PhotoGrid puts its filters at the right of it, or below. -->
+  <PhotoGrid client:load taxon={taxon}>
+    <header>
       {family && (
-        <a class:list={[grid.chip, 'family']} href={familyHref}>
+        <a class="family" href={familyHref}>
           {displayName(family)}
-          <ChevronRightIcon />
+          <ArrowRightIcon />
         </a>
       )}
-    </div>
-    <h1 class="page-title name">{title}</h1>
-    <p class="sci">
-      {species.name ? (
-        <a href={snlUrl(species.name)} target="_blank" rel="noopener" title="Les om fuglen i Store norske leksikon">{species.sci}</a>
-      ) : (
-        species.sci
-      )}
-    </p>
-    {others.length > 0 && <p class="aka">Også kalt {others.join(', ')}</p>}
-  </header>
-  <PhotoGrid client:load taxon={taxon}>
-    <RedList redList={species.redList} introduced={species.introduced} extinct={species.extinct} />
+      <h1 class="page-title name">{title}</h1>
+      {others.length > 0 && <p class="aka">Også kalt {others.join(', ')}</p>}
+      <div class="facts">
+        {species.name && (
+          <a class="sci" href={snlUrl(species.name)} target="_blank" rel="noopener" title="Les om fuglen i Store norske leksikon">{species.sci}</a>
+        )}
+        <RedList redList={species.redList} introduced={species.introduced} extinct={species.extinct} />
+      </div>
+    </header>
   </PhotoGrid>
 </Base>
 
 <style>
-  .head {
-    margin: var(--space-sm) 0 var(--space-lg);
-  }
-  .top {
-    display: flex;
-    flex-wrap: wrap;
+  /* Small line over the name. Tall enough to tap; the negative margins take the extra height back. */
+  .family {
+    display: inline-flex;
     align-items: center;
     gap: var(--space-2xs);
-    margin-bottom: var(--space-sm);
+    min-height: var(--control-sm);
+    margin: calc(-1 * var(--space-xs)) 0 calc(-1 * var(--space-2xs));
+    color: var(--color-gray);
+    text-decoration: none;
+    text-underline-offset: 0.2em;
   }
-  .top > :global(.back) {
-    margin: 0;
+  .family:hover {
+    text-decoration: underline;
+  }
+  .family :global(svg) {
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
   }
   /* The species name stays bigger than other page titles */
   .name {
     font-size: var(--text-display);
-  }
-  .sci {
-    margin: var(--space-2xs) 0 0;
-    color: var(--color-gray);
-    font-style: italic;
-  }
-  .sci a {
-    color: inherit;
-    text-underline-offset: 0.2em;
+    /* long names (Skarlagenkronet flaggermuspapegøye) wrap on phones */
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
   .aka {
-    margin: var(--space-3xs) 0 0;
+    margin: var(--space-2xs) 0 0;
+    color: var(--color-gray);
+    font-size: var(--text-sm);
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-lg);
+    margin-top: var(--space-xs);
     color: var(--color-gray);
   }
-  /* Beside Tilbake, the same pill, with a chevron after the name */
-  .family {
-    padding-right: var(--space-xs);
-    text-decoration: none;
-  }
-  .family :global(svg) {
-    width: 1.1em;
-    height: 1.1em;
+  .sci {
+    font-style: italic;
+    text-underline-offset: 0.2em;
   }
 </style>
