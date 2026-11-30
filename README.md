@@ -4,11 +4,12 @@ Fuglebilder is a Norwegian website for exploring the world's birds in photos. Se
 
 The photos come from [iNaturalist](https://www.inaturalist.org), where people all over the world have shared more than 40 million bird photos.
 
-**Try it at [fuglebilder.net](https://fuglebilder.net)**
+## Try it at [fuglebilder.net](https://fuglebilder.net)
 
-![The Fuglebilder front page: a search box above a grid of bird photos with Norwegian and Latin names](docs/screenshot.jpg)
+![Fuglebilder on an iPad, showing birds seen in Norway, and on an iPhone, showing random birds from around the world](docs/mockup.webp)
 
-### Features:
+## Features
+
 - **Find any bird in the world** by typing its Norwegian or Latin name.
 - **See the best photos first.** Photos are taken by people on [iNaturalist](https://www.inaturalist.org) and sorted by their votes. 
 - **Filter** photos by adult birds, young birds, males or females.
