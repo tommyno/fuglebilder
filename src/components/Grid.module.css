@@ -48,7 +48,7 @@
 
 @keyframes tilePulse {
   50% {
-    background: color-mix(in srgb, var(--color-sand) 55%, var(--color-sand-light));
+    background: var(--color-sand-dark);
   }
 }
 
