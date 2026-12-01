@@ -38,11 +38,14 @@ const norwegian = norwegianBirds();
 <script>
   // Scroll up without adding #top to the URL (so Back leaves the page, and #verden stays), then
   // put focus at the top like the plain link would. Without JS the link still works.
+  // Not on the logo: Safari would outline it after a tap.
   document.querySelector('.totop a')?.addEventListener('click', (e) => {
     e.preventDefault();
     const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
-    document.querySelector<HTMLElement>('.brand')?.focus({ preventScroll: true });
+    const top = document.getElementById('top')!;
+    top.tabIndex = -1;
+    top.focus({ preventScroll: true });
   });
 </script>
 

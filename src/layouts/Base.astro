@@ -155,6 +155,10 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
     background: var(--color-green);
     color: var(--color-white);
   }
+  /* focused by Til toppen */
+  .top:focus-visible {
+    outline: none;
+  }
   /* the global --color-green outline disappears on the green */
   .top :global(:focus-visible) {
     outline-color: currentColor;
