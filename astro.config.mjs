@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import preact from '@astrojs/preact';
 
@@ -14,6 +14,12 @@ export default defineConfig({
   // Every deploy starts a new cache, and Vercel drops pages nobody has opened for 31 days.
   adapter: vercel({ isr: { expiration: 60 * 60 * 24 * 30 } }),
   integrations: [preact()],
+  env: {
+    schema: {
+      // Bird sounds (/api/sounds). From xeno-canto.org/account; .env locally, Vercel's settings live.
+      XENO_CANTO_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+    },
+  },
   // Served from the site itself. The files come from npm packages, not a font service, so builds
   // don't depend on one. The latin files are enough: every bird name fits in them.
   fonts: [

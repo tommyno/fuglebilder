@@ -1,7 +1,8 @@
 /* Shared look for buttons and button-like links. Use .button plus one variant:
    .ghost  quiet, no background until hover ("Mine fugler", "Til toppen"); a tinted parent can set
            another hover colour with --ghost-hover
-   .primary  filled with the accent colour, for the main action in a message ("Prøv igjen", "Finn en fugl") */
+   .primary  filled with the accent colour, for the main action in a message ("Prøv igjen", "Finn en fugl")
+   .soft  lichen, for a small extra on a page ("Lytt") */
 .button {
   display: inline-flex;
   align-items: center;
@@ -36,4 +37,19 @@
   background: var(--color-green);
   color: var(--color-white);
   font-weight: var(--weight-medium);
+}
+
+.soft {
+  min-height: var(--control-sm);
+  border-radius: var(--radius-lg);
+  background: var(--color-lichen);
+  color: var(--color-green);
+  font: inherit;
+  font-weight: var(--weight-medium);
+}
+
+@media (hover: hover) {
+  .soft:hover {
+    background: var(--color-lichen-dark);
+  }
 }

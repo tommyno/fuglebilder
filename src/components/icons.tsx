@@ -50,3 +50,27 @@ export const ArrowUpIcon = ({ class: className }: { class?: string }) => (
     <path d="M12 19V5M5 12l7-7 7 7" />
   </svg>
 );
+
+export const SpeakerIcon = ({ class: className }: { class?: string }) => (
+  <svg class={className} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 9h3l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12" />
+  </svg>
+);
+
+export const PlayIcon = ({ class: className }: { class?: string }) => (
+  <svg class={className} viewBox="0 0 24 24" aria-hidden="true">
+    <path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10.4-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5Z" />
+  </svg>
+);
+
+export const PauseIcon = ({ class: className }: { class?: string }) => (
+  <svg class={className} viewBox="0 0 24 24" aria-hidden="true">
+    <path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" />
+  </svg>
+);
+
+export const CloseIcon = ({ class: className }: { class?: string }) => (
+  <svg class={className} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);

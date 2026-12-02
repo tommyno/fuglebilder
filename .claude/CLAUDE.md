@@ -24,7 +24,7 @@ Use pnpm, never npm or yarn. Every push to `main` goes live on Vercel; PRs get p
 | `src/pages/fugler/[slug].astro` | Species photo grid, on demand + ISR (30 days, new cache every deploy) |
 | `src/pages/familier/` | All families, and one family's species. Static |
 | `src/pages/mine-fugler.astro` | Favorites, rendered on the client from localStorage |
-| `src/pages/api/` | Search, photos and random birds |
+| `src/pages/api/` | Search, photos, sounds and random birds |
 | `src/components/BrowseNav.astro` | Area and Familier switches; its comments explain how the Norge/Verden views work |
 | `src/components/Button.module.css`, `Segmented.module.css` | Shared buttons and choice pills. Don't restyle them locally |
 | `src/lib/species.server.ts`, `families.server.ts` | Load `data/`; random pool, Norwegian list |
@@ -42,6 +42,7 @@ Use pnpm, never npm or yarn. Every push to `main` goes live on Vercel; PRs get p
 - **Licenses:** the site is non-commercial for good, so every CC license is allowed, NC and ND included. The full view must credit the photographer and license, linking to the observation.
 - **Photos are hotlinked** from iNat's open-data bucket (`medium` in the grid, `large` in full view and for the big first photo on bird pages). No Vercel image optimization.
 - **No dead birds:** the photo API filters them out, and age/sex filters require "Alive" (see its comments). Extinct species are mostly skeletons, so they're listed apart, last.
+- **Sounds come from xeno-canto**, fetched only after a tap on "Lytt" (most visitors never listen). The API needs `XENO_CANTO_KEY`: in `.env` locally, in Vercel's environment variables live.
 - **Red-list status** is only on the species page, never on grid tiles (too noisy). LC is shown too, so Norway can be compared with the world.
 - **Plain HTML grids aren't islands.** Hydrating them put the whole list in the page twice.
 - **Favorites are plain localStorage.** No store library or sync between tabs: one list doesn't need it.

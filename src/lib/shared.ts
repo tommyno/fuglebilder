@@ -34,6 +34,20 @@ export interface Photo {
   obs?: number;
 }
 
+/** A recording as returned by /api/sounds, from xeno-canto. */
+export interface Sound {
+  /** xeno-canto catalogue number: the page is xeno-canto.org/<id> */
+  id: number;
+  file: string;
+  /** recordist */
+  by: string;
+  /** "CC BY-NC-SA" */
+  lic: string;
+  licUrl: string;
+}
+
+export type SoundKind = 'sang' | 'lokkelyd';
+
 /**
  * Photo filters on the bird page, as they appear in ?vis= and the API path.
  * Each one is an iNaturalist annotation (Life Stage = 1, Sex = 9). iNat can only

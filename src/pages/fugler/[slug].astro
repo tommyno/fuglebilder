@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PhotoGrid from '../../components/PhotoGrid.tsx';
 import RedList from '../../components/RedList.astro';
+import SoundPlayer from '../../components/SoundPlayer.tsx';
 import { getSpeciesBySlug, isNorwegian } from '../../lib/species.server';
 import { ArrowRightIcon } from '../../components/icons';
 import { familyPath, getFamilyOf } from '../../lib/families.server';
@@ -34,7 +35,7 @@ const familyHref = family && familyPath(family) + (isNorwegian(species) ? '' : '
   imageAlt={title}
 >
   <!-- About the bird, in one block: the family, the names, then the Latin name (to Store norske leksikon, which needs a
-       Norwegian name) and status. PhotoGrid puts its filters at the right of it, or below. -->
+       Norwegian name), status and sound. PhotoGrid puts its filters at the right of it, or below. -->
   <PhotoGrid client:load taxon={taxon}>
     <header>
       {family && (
@@ -50,6 +51,7 @@ const familyHref = family && familyPath(family) + (isNorwegian(species) ? '' : '
           <a class="sci" href={snlUrl(species.name)} target="_blank" rel="noopener" title="Les om fuglen i Store norske leksikon">{species.sci}</a>
         )}
         <RedList redList={species.redList} introduced={species.introduced} extinct={species.extinct} />
+        <SoundPlayer client:load taxon={taxon} />
       </div>
     </header>
   </PhotoGrid>
