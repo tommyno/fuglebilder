@@ -148,7 +148,7 @@ export default function SoundPlayer({ taxon }: { taxon: Taxon }) {
       {sound && (
         <p class={styles.credit}>
           Opptak: <a href={`https://xeno-canto.org/${sound.id}`} target="_blank" rel="noopener">{sound.by}</a> ·{' '}
-          <a href={sound.licUrl} target="_blank" rel="noopener license">{sound.lic}</a> · xeno-canto
+          <a href={sound.licUrl} target="_blank" rel="noopener license">{sound.lic}</a>
         </p>
       )}
     </div>
