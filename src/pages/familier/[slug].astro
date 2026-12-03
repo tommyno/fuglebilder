@@ -33,6 +33,10 @@ const cover = coverSpecies(family, family.norwegian.length > 0);
   description={description}
   image={photoUrl(cover.photo!, 'large')}
   imageAlt={displayName(cover)}
+  breadcrumbs={[
+    { name: 'Familier', path: '/familier' },
+    { name: title, path: Astro.url.pathname },
+  ]}
 >
   <header class="head">
     <h1 class="page-title">{title}</h1>

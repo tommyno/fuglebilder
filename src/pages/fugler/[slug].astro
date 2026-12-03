@@ -7,6 +7,7 @@ import { getSpeciesBySlug, isNorwegian } from '../../lib/species.server';
 import { ArrowRightIcon } from '../../components/icons';
 import { familyPath, getFamilyOf } from '../../lib/families.server';
 import { displayName, photoUrl, snlUrl, type Taxon } from '../../lib/shared';
+import { statusSentence } from '../../lib/redlist.server';
 
 // Lages ved første besøk, deretter mellomlagret av Vercel (ISR).
 export const prerender = false;
@@ -26,13 +27,23 @@ const family = getFamilyOf(species.id);
 // A bird not seen in Norway is only in the family page's world view
 const familyHref = family && familyPath(family) + (isNorwegian(species) ? '' : '#verden');
 
+const description = [
+  `Bilder og lydklipp av ${species.name ? `${inText} (${species.sci})` : inText}` +
+    (family ? `, en fugl i ${family.name ? family.name.toLocaleLowerCase('nb') : `familien ${family.sci}`}.` : '.'),
+  statusSentence(species),
+].filter(Boolean).join(' ');
+
 ---
 
 <Base
   title={`Bilder av ${inText}`}
-  description={`Se store bilder av ${species.name ? `${inText} (${species.sci})` : inText}.`}
+  description={description}
   image={species.photo ? photoUrl(species.photo, 'large') : undefined}
   imageAlt={title}
+  breadcrumbs={family && [
+    { name: displayName(family), path: familyPath(family) },
+    { name: title, path: Astro.url.pathname },
+  ]}
 >
   <!-- About the bird, in one block: the family, the names, then the Latin name (to Store norske leksikon, which needs a
        Norwegian name), status and sound. PhotoGrid puts its filters at the right of it, or below. -->

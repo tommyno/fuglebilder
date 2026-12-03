@@ -18,6 +18,8 @@ interface Props {
   /** The front page, and /familier (the same page with the switch on): the search box at the top,
    *  and no back arrow left of the logo. */
   front?: boolean;
+  /** Path shown in Google's results instead of the URL, e.g. Meisefamilien › Toppmeis. */
+  breadcrumbs?: { name: string; path: string }[] | null;
 }
 
 const {
@@ -26,12 +28,26 @@ const {
   image,
   imageAlt,
   front = false,
+  breadcrumbs,
 } = Astro.props;
 
 // Query left out: ?vis= and ?photo= are client state, and ISR caches the path only.
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = image ?? new URL('/og-image.png', Astro.site).href;
 const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
+
+const breadcrumbJson =
+  breadcrumbs &&
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      item: new URL(b.path, Astro.site).href,
+    })),
+  }).replace(/</g, '\\u003c'); // no </script> from a name
 ---
 
 <!doctype html>
@@ -53,6 +69,7 @@ const ogImageAlt = image ? imageAlt : 'Fuglebilder-logoen: en dompap';
     {!image && <meta property="og:image:height" content="630" />}
     {ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
+    {breadcrumbJson && <script is:inline type="application/ld+json" set:html={breadcrumbJson} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
