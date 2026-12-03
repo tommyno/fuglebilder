@@ -11,6 +11,7 @@ pnpm dev          # http://localhost:4321 (launch config "fuglebilder")
 pnpm check        # type check, run after changes
 pnpm build        # production build (Vercel output in .vercel/output)
 pnpm build:index  # refresh data/ from iNaturalist (~4 min, ~1 req/s)
+pnpm build:sounds # save xeno-canto sound picks in data/sounds.json; resumable, `all` for every species
 pnpm build:icons  # re-render PNG app icons and public/og-image.png from public/favicon.svg
 ```
 

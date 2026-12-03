@@ -13,7 +13,8 @@
     "astro": "astro",
     "build:index": "node scripts/build-index.mjs",
     "check": "astro check",
-    "build:icons": "node scripts/build-icons.mjs"
+    "build:icons": "node scripts/build-icons.mjs",
+    "build:sounds": "node --env-file=.env scripts/build-sounds.mjs"
   },
   "dependencies": {
     "@astrojs/preact": "^6.1.6",
