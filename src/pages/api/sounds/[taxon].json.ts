@@ -6,7 +6,7 @@ import type { Sound, SoundKind } from '../../../lib/shared';
 
 export const prerender = false;
 
-// GET /api/sounds/12716.json — the best song and the best call of a species from xeno-canto,
+// GET /api/sounds/12716.json — the two best songs and calls of a species from xeno-canto,
 // fetched only when someone taps "Lytt", then cached like the photos.
 // Matched on the Latin name: xeno-canto follows the IOC list, iNat its own, so a few species miss.
 
@@ -72,11 +72,16 @@ async function recordings(sci: string, quality?: string): Promise<XcRecording[]>
 const kindOf = (r: XcRecording): SoundKind | null =>
   /song/i.test(r.type) ? 'sang' : /call/i.test(r.type) ? 'lokkelyd' : null;
 
-function best(list: XcRecording[]): Partial<Record<SoundKind, XcRecording>> {
-  const out: Partial<Record<SoundKind, XcRecording>> = {};
-  for (const r of list) {
-    const kind = kindOf(r);
-    if (kind && (!out[kind] || score(r) < score(out[kind]))) out[kind] = r;
+// The best of each kind, then the best by someone else: a recordist's uploads often come in
+// batches from one morning, with the same score. Ties keep xeno-canto's order (newest first).
+function best(list: XcRecording[]): Partial<Record<SoundKind, XcRecording[]>> {
+  const sorted = list.toSorted((a, b) => score(a) - score(b));
+  const out: Partial<Record<SoundKind, XcRecording[]>> = {};
+  for (const kind of ['sang', 'lokkelyd'] as const) {
+    const [first, ...rest] = sorted.filter((r) => kindOf(r) === kind);
+    if (!first) continue;
+    const second = rest.find((r) => r.rec !== first.rec) ?? rest[0];
+    out[kind] = second ? [first, second] : [first];
   }
   return out;
 }
@@ -90,10 +95,10 @@ export const GET: APIRoute = async ({ params }) => {
     let found = best(await recordings(species.sci, 'A'));
     // Many species have no A-grade song or call; fill the gaps from the rest.
     if (!found.sang || !found.lokkelyd) found = { ...best(await recordings(species.sci)), ...found };
-    const sounds: Partial<Record<SoundKind, Sound>> = {};
+    const sounds: Partial<Record<SoundKind, Sound[]>> = {};
     for (const kind of ['sang', 'lokkelyd'] as const) {
-      const r = found[kind];
-      if (r) sounds[kind] = toSound(r);
+      const list = found[kind];
+      if (list) sounds[kind] = list.map(toSound);
     }
     return json(sounds);
   } catch (err) {

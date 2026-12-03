@@ -69,3 +69,16 @@
     margin: 0;
   }
 }
+
+/* Added to .group to fill its container at any width, the choices sharing the room (the sound player) */
+.fill {
+  display: flex;
+  width: 100%;
+}
+.fill .option {
+  flex: 1 1 auto;
+  padding: 0 var(--space-xs);
+}
+.fill .sep {
+  margin: 0;
+}

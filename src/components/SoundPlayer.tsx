@@ -1,3 +1,4 @@
+import { Fragment } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { getJson, type Sound, type SoundKind, type Taxon } from '../lib/shared';
 import { CloseIcon, PauseIcon, PlayIcon, SpeakerIcon } from './icons';
@@ -5,11 +6,11 @@ import styles from './SoundPlayer.module.css';
 import button from './Button.module.css';
 import seg from './Segmented.module.css';
 
-type Sounds = Partial<Record<SoundKind, Sound>>;
+type Sounds = Partial<Record<SoundKind, Sound[]>>;
 
 const KINDS: { kind: SoundKind; label: string }[] = [
   { kind: 'sang', label: 'Sang' },
-  { kind: 'lokkelyd', label: 'Lokkelyd' },
+  { kind: 'lokkelyd', label: 'Lokk' },
 ];
 
 const time = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
@@ -19,6 +20,7 @@ export default function SoundPlayer({ taxon }: { taxon: Taxon }) {
   const [state, setState] = useState<'closed' | 'loading' | 'open' | 'none' | 'error'>('closed');
   const [sounds, setSounds] = useState<Sounds | null>(null);
   const [kind, setKind] = useState<SoundKind>('sang');
+  const [n, setN] = useState(0); // which recording of the kind
   const [playing, setPlaying] = useState(false);
   const [at, setAt] = useState(0);
   const [length, setLength] = useState(0);
@@ -54,9 +56,8 @@ export default function SoundPlayer({ taxon }: { taxon: Taxon }) {
       setSounds(data);
       const first = data.sang ? 'sang' : data.lokkelyd ? 'lokkelyd' : null;
       if (!first) return setState('none');
-      setKind(first);
       setState('open');
-      play(data[first]!);
+      choose(first, 0, data);
     } catch {
       setState('error');
     }
@@ -67,9 +68,10 @@ export default function SoundPlayer({ taxon }: { taxon: Taxon }) {
     setState('closed');
   }
 
-  function choose(k: SoundKind) {
+  function choose(k: SoundKind, i: number, from = sounds!) {
     setKind(k);
-    play(sounds![k]!);
+    setN(i);
+    play(from[k]![i]);
   }
 
   function seek(e: MouseEvent) {
@@ -88,7 +90,7 @@ export default function SoundPlayer({ taxon }: { taxon: Taxon }) {
     );
   }
 
-  const sound = state === 'open' ? sounds?.[kind] : undefined;
+  const sound = state === 'open' ? sounds?.[kind]?.[n] : undefined;
   const closeButton = (
     <button class={styles.close} type="button" onClick={close} aria-label="Lukk lyd">
       <CloseIcon />
@@ -113,22 +115,27 @@ export default function SoundPlayer({ taxon }: { taxon: Taxon }) {
     );
   }
 
-  const both = sounds?.sang && sounds?.lokkelyd;
+  // "Sang 1", "Sang 2", "Lokk": numbered only when there are two of the kind
+  const options = KINDS.flatMap(({ kind: k, label }) =>
+    (sounds?.[k] ?? []).map((_, i, list) => ({ k, i, label: list.length > 1 ? `${label} ${i + 1}` : label })),
+  );
   return (
     <div class={styles.player}>
       <div class={styles.top}>
-        {both ? (
-          <div class={seg.group} role="group" aria-label="Lyd">
-            {KINDS.map(({ kind: k, label }) => (
-              <button class={seg.option} type="button" aria-pressed={kind === k} onClick={() => choose(k)}>
-                {label}
-              </button>
+        {sound && options.length > 1 ? (
+          <div class={`${seg.group} ${seg.fill}`} role="group" aria-label="Opptak">
+            {options.map(({ k, i, label }, j) => (
+              <Fragment key={`${k}${i}`}>
+                {j > 0 && k !== options[j - 1].k && <span class={seg.sep} aria-hidden="true" />}
+                <button class={seg.option} type="button" aria-pressed={kind === k && n === i} onClick={() => choose(k, i)}>
+                  {label}
+                </button>
+              </Fragment>
             ))}
           </div>
         ) : (
-          <span class={styles.kind}>{sound ? KINDS.find((k) => k.kind === kind)!.label : 'Henter lyd …'}</span>
+          <span class={styles.kind}>{sound ? options[0].label : 'Henter lyd …'}</span>
         )}
-        {closeButton}
       </div>
       <div class={styles.controls}>
         <button
@@ -144,6 +151,7 @@ export default function SoundPlayer({ taxon }: { taxon: Taxon }) {
           <div class={styles.progress} style={{ width: `${length ? (at / length) * 100 : 0}%` }} />
         </div>
         <span class={styles.time}>{length ? `${time(at)} / ${time(length)}` : ''}</span>
+        {closeButton}
       </div>
       {sound && (
         <p class={styles.credit}>
