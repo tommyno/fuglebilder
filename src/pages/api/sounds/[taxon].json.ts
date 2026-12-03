@@ -66,7 +66,8 @@ async function recordings(sci: string, quality?: string): Promise<XcRecording[]>
   const query = `gen:${gen} sp:${sp}` + (quality ? ` q:${quality}` : '');
   const res = await fetch(`${API}?query=${encodeURIComponent(query)}&key=${XENO_CANTO_KEY}`, { headers: UA });
   if (!res.ok) throw new Error(`xeno-canto responded ${res.status} for ${sci}`);
-  return ((await res.json()) as { recordings: XcRecording[] }).recordings;
+  // Restricted species (trapped for the cage-bird trade) come without a file.
+  return ((await res.json()) as { recordings: XcRecording[] }).recordings.filter((r) => r['file-name']);
 }
 
 const kindOf = (r: XcRecording): SoundKind | null =>
