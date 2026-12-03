@@ -1,5 +1,4 @@
-/* Line above the random grid: "Viser 24 tilfeldige arter fra hele verden" with a green "Vis nye" pill
-   at the right, in plain grey text */
+/* Line above the random grid: "Viser 24 tilfeldige arter fra hele verden" in grey, "Vis nye" at the right */
 .info {
   display: flex;
   flex-wrap: wrap;
@@ -13,21 +12,4 @@
   margin: 0;
   color: var(--color-gray);
   font-size: var(--text-sm);
-}
-
-/* .info raises the specificity above the chip's own background and hover */
-.info .shuffle {
-  background: var(--color-green);
-  color: var(--color-white);
-}
-
-@media (hover: hover) {
-  .info .shuffle:hover {
-    background: color-mix(in srgb, var(--color-green), var(--color-black) 15%);
-  }
-}
-
-.shuffle svg {
-  width: 1.1em;
-  height: 1.1em;
 }

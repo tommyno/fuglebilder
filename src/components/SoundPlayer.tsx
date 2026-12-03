@@ -83,7 +83,7 @@ export default function SoundPlayer({ taxon }: { taxon: Taxon }) {
 
   if (state === 'closed') {
     return (
-      <button class={`${button.button} ${button.soft}`} type="button" onClick={open}>
+      <button class={`${button.button} ${button.compact} ${button.soft}`} type="button" onClick={open}>
         <SpeakerIcon />
         Lytt
       </button>
@@ -105,7 +105,7 @@ export default function SoundPlayer({ taxon }: { taxon: Taxon }) {
         ) : (
           <>
             <p>Fikk ikke hentet lyd.</p>
-            <button class={`${button.button} ${button.soft}`} type="button" onClick={open}>
+            <button class={`${button.button} ${button.compact} ${button.soft}`} type="button" onClick={open}>
               Prøv igjen
             </button>
           </>

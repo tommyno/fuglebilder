@@ -24,9 +24,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  min-height: var(--control-xs);
+  min-height: var(--control-sm);
   padding: 0 var(--space-3xs) 0 var(--space-xs);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   color: var(--color-charcoal);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -73,11 +73,11 @@
 }
 
 /* Count line under the row ("Viser 280 arter sett i Norge"): plain grey text, as tall as the random
-   birds' line with its "Vis nye" pill, so switching area doesn't move the grid */
+   birds' line with its "Vis nye" button, so switching area doesn't move the grid */
 .count {
   display: flex;
   align-items: center;
-  min-height: var(--control-xs);
+  min-height: var(--control-sm);
   margin: 0 0 var(--space-sm);
   color: var(--color-gray);
   font-size: var(--text-sm);

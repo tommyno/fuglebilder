@@ -75,19 +75,20 @@
   --font: var(--font-alegreya-sans);
   --font-serif: var(--font-alegreya);
 
-  /* A step bigger than usual: Alegreya looks small for its size */
-  --text-xs: 0.95rem;
-  --text-sm: 1.0625rem;
-  --text-base: 1.125rem; /* 18px body text */
-  --text-lg: 1.25rem;
-  --text-xl: clamp(1.5rem, 1.2rem + 1.5vw, 1.7rem); /* small enough for the logo text to fit beside Mine fugler on phones */
+  /* Two text sizes and three heading sizes, each clearly apart. Contrast between neighbours comes
+     from colour and weight, never from a 1-2px difference. */
+  --text-2xs: 0.65rem; /* only the red-list code in its dot */
+  --text-sm: 1rem; /* secondary text, compact controls, Latin names on tiles */
+  --text-base: 1.125rem; /* 18px body text, buttons, names in search */
+  --text-lg: 1.25rem; /* only bird names on photo tiles, which need to hold their own over the photo */
+  --text-xl: clamp(1.5rem, 1.2rem + 1.5vw, 1.75rem); /* small enough for the logo text to fit beside Mine fugler on phones */
   --text-title: clamp(2rem, 1.6rem + 1.5vw, 2.5rem); /* page titles: 32px on phones, 40px on desktop */
   /* The species name on its photo page: 38px on phones, 60px on desktop. At 38px about 150 of over
      11 000 names have a word that breaks on a 375px screen, which is fine (at 42px, over 600). */
   --text-display: clamp(2.375rem, 1.2rem + 3.4vw, 3.75rem);
 
   /* Kept light so the photos carry the page; headings stand out by size, not weight. */
-  --weight-medium: 500; /* headings, bird names, buttons, chips */
+  --weight-medium: 500; /* headings, bird names, every control label */
 
   --leading-tight: 1.15;
   --leading-normal: 1.45;
@@ -95,21 +96,19 @@
   --tracking-tight: -0.01em;
 
   /* ---- Radii */
-  /* Nearly square, like printed plates */
-  --radius-sm: 2px;
-  --radius-md: 3px; /* photos, inputs, buttons, a choice inside its group */
-  --radius-lg: 5px; /* groups of choices, chips, menus */
-  --radius-full: 999px; /* round things: the switch, red-list codes */
+  /* Nearly square, like printed plates. One corner for everything. */
+  --radius-md: 3px; /* photos, inputs, buttons, cards, menus */
+  --radius-lg: 5px; /* only a group around 3px choices: 3 + its 2px padding */
+  --radius-full: 999px; /* the switch, the play button, red-list codes */
 
-  /* ---- Sizes: controls (buttons, inputs, chips) and icons */
-  --control-xs: 32px;
-  --control-sm: 40px;
-  --control-md: 48px;
-  --control-lg: 60px;
+  /* ---- Sizes: controls and icons. Controls on one row share a height. */
+  --control-sm: 40px; /* compact: choices, the switch, chips, icon buttons in the page */
+  --control-md: 48px; /* regular: header buttons, main actions, play */
+  --control-lg: 60px; /* the search field */
 
-  --icon-sm: 20px;
-  --icon-md: 24px;
-  --icon-lg: 28px;
+  --icon-sm: 20px; /* in buttons and links */
+  --icon-md: 24px; /* on its own */
+  --icon-lg: 28px; /* full view */
 
   /* ---- Elevation */
   --shadow: 0 8px 30px rgb(0 0 0 / 0.12);

@@ -4,6 +4,7 @@ import BirdGrid from './BirdGrid';
 import { ShuffleIcon } from './icons';
 import { Skeletons } from './Tile';
 import styles from './Grid.module.css';
+import button from './Button.module.css';
 import own from './RandomBirds.module.css';
 
 // Keep the same random set for this tab, so going to a bird and back shows the same birds.
@@ -67,7 +68,7 @@ export default function RandomBirds() {
     <>
       <div class={own.info}>
         <p>Viser {random?.length ?? 24} tilfeldige arter fra hele verden</p>
-        <button class={`${styles.chip} ${own.shuffle}`} type="button" onClick={shuffle}>
+        <button class={`${button.button} ${button.compact} ${button.primary}`} type="button" onClick={shuffle}>
           Vis nye
           <ShuffleIcon />
         </button>

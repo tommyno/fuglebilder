@@ -78,15 +78,14 @@ const description = [
     margin: calc(-1 * var(--space-xs)) 0 calc(-1 * var(--space-2xs));
     color: var(--color-gray);
     text-decoration: none;
-    text-underline-offset: 0.2em;
   }
   .family:hover {
     text-decoration: underline;
   }
   .family :global(svg) {
     flex: none;
-    width: 1.1em;
-    height: 1.1em;
+    width: var(--icon-sm);
+    height: var(--icon-sm);
   }
   /* Bigger than other page titles, but less so on phones, where long names need the room */
   .name {
@@ -113,7 +112,5 @@ const description = [
     color: var(--color-green);
     font-family: var(--font-serif);
     font-style: italic;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
   }
 </style>

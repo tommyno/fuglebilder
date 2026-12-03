@@ -1,0 +1,688 @@
+---
+// Style guide: the rules and every UI part, measured live. Dev only.
+import Base from '../layouts/Base.astro';
+import BirdGrid from '../components/BirdGrid.tsx';
+import RedList from '../components/RedList.astro';
+import { norwegianBirds } from '../lib/species.server';
+import { photoUrl } from '../lib/shared';
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon, CloseIcon, HeartIcon, PauseIcon, SearchIcon, ShuffleIcon, SpeakerIcon } from '../components/icons';
+import button from '../components/Button.module.css';
+import seg from '../components/Segmented.module.css';
+import browse from '../components/BrowseNav.module.css';
+import grid from '../components/Grid.module.css';
+import random from '../components/RandomBirds.module.css';
+import search from '../components/SearchBox.module.css';
+import player from '../components/SoundPlayer.module.css';
+import photo from '../components/PhotoGrid.module.css';
+import families from '../components/Families.module.css';
+
+export const prerender = false;
+if (import.meta.env.PROD) return new Response(null, { status: 404 });
+
+const birds = norwegianBirds().slice(0, 3);
+const btn = (...c: string[]) => [button.button, ...c].join(' ');
+---
+
+<Base title="Styleguide – Fuglebilder" noindex>
+  <div class="guide">
+    <header class="intro">
+      <h1 class="page-title">Styleguide</h1>
+      <p class="lede">
+        The rules and every UI part, built from the site's own CSS. The numbers under each part are measured
+        live, so they show any drift. Only on <code>pnpm dev</code>.
+      </p>
+    </header>
+
+    <section class="rules" aria-label="Rules">
+      <h2>Seven rules</h2>
+      <ol>
+        <li><b>Three control heights.</b> 40 compact, 48 regular, 60 search. Controls on one row share a height.</li>
+        <li><b>Two text sizes, three heading sizes.</b> 16 for secondary text, 18 for everything else. Serif 28, 40 and 60 for headings. One exception: 20 for names on photo tiles.</li>
+        <li><b>Every control label is 500.</b> Text is 400.</li>
+        <li><b>Three text colours.</b> Charcoal for text, grey for secondary, white on green or photos. Green text only for Latin names under a title.</li>
+        <li><b>One corner.</b> 3px on everything square. 5px only on a group around 3px choices. Round only for the switch, play and red-list dots.</li>
+        <li><b>One hover per surface.</b> Green goes to green-dark, lichen to lichen-dark, transparent to lichen.</li>
+        <li><b>One underline.</b> 1px, 0.2em below. Quiet links are grey and underline on hover.</li>
+      </ol>
+    </section>
+
+    <!-- ================================================================ CONTROLS -->
+    <section>
+      <h2>1. Controls</h2>
+      <p class="note">Bottom-aligned, with a line at each allowed height.</p>
+      <div class="ruler" data-lines="40 48 60">
+        <div class="item" data-spec><div class={seg.group}><button class={seg.option} aria-pressed="true">Alle</button><button class={seg.option} aria-pressed="false">Voksen</button></div><small>Segmented</small></div>
+        <div class="item" data-spec><a class={browse.toggle} data-on="true"><span class={browse.track}><span class={browse.knob}></span></span>Familier</a><small>Switch</small></div>
+        <div class="item" data-spec><button class={btn(button.compact, button.primary)}>Vis nye<ShuffleIcon /></button><small>Compact primary</small></div>
+        <div class="item" data-spec><button class={btn(button.compact, button.soft)}><SpeakerIcon />Lytt</button><small>Compact soft</small></div>
+        <div class="item" data-spec><button class={player.close} aria-label="Lukk"><CloseIcon /></button><small>Icon</small></div>
+        <div class="item" data-spec><span class="on-green"><a class={btn(button.ghost, 'back')} aria-label="Tilbake"><ArrowLeftIcon /></a></span><small>Header icon</small></div>
+        <div class="item" data-spec><a class={btn(button.ghost)}><ArrowUpIcon />Til toppen</a><small>Ghost</small></div>
+        <div class="item" data-spec><a class={btn(button.primary)}>Finn en fugl</a><small>Primary</small></div>
+        <div class="item" data-spec><button class={player.play} aria-label="Pause"><PauseIcon /></button><small>Play</small></div>
+        <div class="item wide" data-spec><div class={search.field}><SearchIcon class={search.icon} /><input class={search.input} placeholder="Søk etter fugler" /></div><small>Search</small></div>
+      </div>
+
+      <div class="table">
+        <table>
+          <thead><tr><th>Size</th><th>Height</th><th>Text</th><th>Padding</th><th>Class</th><th>For</th></tr></thead>
+          <tbody>
+            <tr><td>Compact</td><td>40</td><td>16 / 500</td><td>12</td><td><code>.button.compact</code>, <code>Segmented</code></td><td>Choices, the switch, Vis nye, Lytt, icon buttons in the page</td></tr>
+            <tr><td>Regular</td><td>48</td><td>18 / 500</td><td>16</td><td><code>.button</code></td><td>Header buttons, main actions, Til toppen, play</td></tr>
+            <tr><td>Large</td><td>60</td><td>18 / 400</td><td>24</td><td><code>SearchBox</code></td><td>The search field only</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Variants are colours only: <code>.primary</code> green, <code>.soft</code> lichen, <code>.ghost</code> clear.
+        The size comes from <code>.compact</code> or not.
+      </p>
+    </section>
+
+    <!-- ================================================================ ROWS -->
+    <section>
+      <h2>2. Rows</h2>
+      <div class="pair">
+        <div class="panel">
+          <h3>Bird page</h3>
+          <div class="row-demo" data-spec-row>
+            <button class={btn(button.compact, button.soft)}><SpeakerIcon />Lytt</button>
+            <div class={seg.group}><button class={seg.option} aria-pressed="true">Alle</button><button class={seg.option}>Voksen</button><button class={seg.option}>Ungfugl</button><span class={seg.sep}></span><button class={seg.option}>Hann</button><button class={seg.option}>Hunn</button></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Front page</h3>
+          <div class={browse.nav}>
+            <div class={seg.group}><a class={seg.option} aria-pressed="true">Sett i Norge</a><a class={seg.option}>Hele verden</a></div>
+            <a class={browse.toggle}><span class={browse.track}><span class={browse.knob}></span></span>Familier</a>
+          </div>
+          <div class={random.info}>
+            <p>Viser 24 tilfeldige arter fra hele verden</p>
+            <button class={btn(button.compact, button.primary)}>Vis nye<ShuffleIcon /></button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Sound player</h3>
+          <div class={player.player}>
+            <div class={player.top}><div class={`${seg.group} ${seg.fill}`}><button class={seg.option} aria-pressed="true">Sang 1</button><button class={seg.option}>Sang 2</button><span class={seg.sep}></span><button class={seg.option}>Lokk 1</button><button class={seg.option}>Lokk 2</button></div></div>
+            <div class={player.controls}>
+              <button class={player.play} aria-label="Pause"><PauseIcon /></button>
+              <div class={player.track}><div class={player.progress} style="width: 35%"></div></div>
+              <span class={player.time}>0:06 / 0:18</span>
+              <button class={player.close} aria-label="Lukk"><CloseIcon /></button>
+            </div>
+            <p class={player.credit}>Opptak: <a href="#">Ola Nordmann</a> · <a href="#">CC BY-NC-SA</a></p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Sound player, no sound</h3>
+          <div class={player.message}>
+            <p>Fikk ikke hentet lyd.</p>
+            <button class={btn(button.compact, button.soft)}>Prøv igjen</button>
+            <button class={player.close} aria-label="Lukk"><CloseIcon /></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ TYPE -->
+    <section>
+      <h2>3. Type</h2>
+      <div class="specimens">
+        <div class="spec-row"><code>--text-display</code><span class="page-title s-display">Toppmeis</span><span class="use">Serif 500, 38–60. Bird name on its page</span></div>
+        <div class="spec-row"><code>--text-title</code><span class="page-title">Meisefamilien</span><span class="use">Serif 500, 32–40. Page titles</span></div>
+        <div class="spec-row"><code>--text-xl</code><span class={families.sectionTitle}>Utdødde arter</span><span class="use">Serif 500, 24–28. Logo, section titles, name in full view</span></div>
+        <div class="spec-row"><code>--text-base</code><span>Fuglebilder lar deg se høyoppløste fotografier</span><span class="use">Sans 18. 400 text, 500 labels and names</span></div>
+        <div class="spec-row"><code>--text-lg</code><span class="s-lg">Aftenfalk</span><span class="use">Sans 500, 20. Only bird names on photo tiles</span></div>
+        <div class="spec-row"><code>--text-sm</code><span class="s-sm">Viser 280 arter sett i Norge · <i>Falco vespertinus</i></span><span class="use">Sans 16. Secondary text (grey), compact controls</span></div>
+        <div class="spec-row"><code>--text-2xs</code><span class="s-2xs">LC</span><span class="use">Only the red-list code in its dot</span></div>
+      </div>
+      <p class="note">
+        Serif (Alegreya) for headings, bird names and Latin names under a title. Sans (Alegreya Sans) for the
+        rest, and for names on tiles and in search. Latin names are always italic.
+      </p>
+
+      <h3>Tiles</h3>
+      <div class="tiles"><BirdGrid birds={birds} /></div>
+    </section>
+
+    <!-- ================================================================ COLOUR -->
+    <section>
+      <h2>4. Colour</h2>
+      <div class="swatches">
+        {['white', 'lichen-light', 'lichen', 'lichen-dark', 'lichen-darker', 'gray-light', 'gray', 'charcoal', 'green', 'green-dark', 'red'].map((c) => (
+          <div class="swatch"><span style={`background: var(--color-${c})`}></span><code>--color-{c}</code></div>
+        ))}
+      </div>
+
+      <div class="table">
+        <table>
+          <thead><tr><th>Role</th><th>Colour</th><th>Where</th></tr></thead>
+          <tbody>
+            <tr><td>Text</td><td><span class="sw" style="background: var(--color-charcoal)"></span>charcoal</td><td>Body, headings, every control label on a light surface</td></tr>
+            <tr><td>Secondary text</td><td><span class="sw" style="background: var(--color-gray)"></span>grey</td><td>Count line, “Også kalt”, red list, credits, time, quiet links</td></tr>
+            <tr><td>On green or photos</td><td><span class="sw" style="background: var(--color-white); border: 1px solid var(--color-black-10)"></span>white</td><td>Header, footer, chosen option, primary buttons, tile names</td></tr>
+            <tr><td>Accent text</td><td><span class="sw" style="background: var(--color-green)"></span>green</td><td>Latin name under a page title, nothing else</td></tr>
+            <tr><td>Hearts</td><td><span class="sw" style="background: var(--color-red)"></span>red</td><td>Favourites</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Hover</h3>
+      <div class="hovers">
+        <div><span style="background: var(--color-green)"></span><span style="background: var(--color-green-dark)"></span><small>Green → green-dark</small></div>
+        <div><span style="background: var(--color-lichen)"></span><span style="background: var(--color-lichen-dark)"></span><small>Lichen → lichen-dark</small></div>
+        <div><span style="background: var(--color-white)"></span><span style="background: var(--color-lichen)"></span><small>Clear → lichen</small></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ LINKS -->
+    <section>
+      <h2>5. Links</h2>
+      <ul class="links">
+        <li><a href="#">iNaturalist</a><small>Text link: inherits its colour</small></li>
+        <li><a href="#" class="sci">Lophophanes cristatus</a><small>Latin name under a title</small></li>
+        <li><span class={player.credit}><a href="#">Ola Nordmann</a></span><small>Credit, grey 16</small></li>
+        <li><a href="#" class="quiet">Meisefamilien <ArrowRightIcon /></a><small>Quiet: grey, underline on hover, icon 20</small></li>
+        <li><a href="#" class={grid.speciesLink}>Toppmeis</a><small>Quiet, 16</small></li>
+        <li class="on-green-line"><a href="#">Om Fuglebilder</a><small>On green</small></li>
+      </ul>
+    </section>
+
+    <!-- ================================================================ SHAPE & SPACE -->
+    <section>
+      <h2>6. Corners</h2>
+      <div class="radii">
+        <div><span style="border-radius: var(--radius-md)"></span><code>--radius-md</code> 3<small>Everything square: photos, buttons, inputs, cards, menus</small></div>
+        <div><span style="border-radius: var(--radius-lg)"></span><code>--radius-lg</code> 5<small>Only a group around 3px choices (3 + 2px padding)</small></div>
+        <div><span style="border-radius: var(--radius-full)"></span><code>--radius-full</code><small>The switch, play, red-list dots</small></div>
+      </div>
+
+      <h2>7. Spacing</h2>
+      <div class="spaces">
+        {[['3xs', 2], ['2xs', 4], ['xs', 8], ['sm', 12], ['md', 16], ['lg', 24], ['xl', 32], ['2xl', 48], ['3xl', 64], ['4xl', 96]].map(([n, v]) => (
+          <div><code>--space-{n}</code><span style={`width: ${v}px`}></span><small>{v}</small></div>
+        ))}
+      </div>
+      <div class="table">
+        <table>
+          <thead><tr><th>Job</th><th>Space</th></tr></thead>
+          <tbody>
+            <tr><td>Title → line under it</td><td>4 (<code>2xs</code>)</td></tr>
+            <tr><td>Header → first thing on the page, page header → content</td><td>24 (<code>lg</code>)</td></tr>
+            <tr><td>Icon → label in a button</td><td>8 (<code>xs</code>)</td></tr>
+            <tr><td>Grid gap, control row → grid</td><td>12 (<code>sm</code>)</td></tr>
+            <tr><td>Section → section</td><td>32 (<code>xl</code>), 48 (<code>2xl</code>) before the footer</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>8. Icons</h2>
+      <p class="note">
+        <code>--icon-sm</code> 20 in buttons and links, <code>--icon-md</code> 24 on its own (header back arrow,
+        tile heart), <code>--icon-lg</code> 28 in full view. <code>1.1em</code> only for the heart inside a sentence
+        (<HeartIcon class={grid.inlineHeart} />).
+      </p>
+    </section>
+
+    <!-- ================================================================ OTHER PARTS -->
+    <section>
+      <h2>9. Other parts</h2>
+      <div class="gallery">
+        <div class="cell">
+          <h3>Search suggestions</h3>
+          <div class={search.root}>
+            <ul class={search.list} style="position: static">
+              {birds.slice(0, 2).map((b, i) => (
+                <li><a class={`${search.option} ${i === 0 ? search.active : ''}`} href="#">
+                  <img class={search.thumb} src={photoUrl(b.photo, 'small')} alt="" />
+                  <span class={search.text}><span class={search.primary}>{b.name}{i === 1 && <> <span class={search.tag}>Familie</span></>}</span><span class={search.secondary}><i>{b.sci}</i></span></span>
+                </a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div class="cell">
+          <h3>Red list</h3>
+          <RedList redList={{ norway: 'EN', world: 'LC' }} introduced={false} extinct={false} />
+          <RedList redList={{ norway: null, world: 'VU' }} introduced={true} extinct={false} />
+        </div>
+        <div class="cell">
+          <h3>Empty state</h3>
+          <div class={photo.empty}>
+            <p class={photo.emptyTitle}>Fant ingen bilder</p>
+            <button class={btn(button.primary)}>Vis alle</button>
+          </div>
+        </div>
+        <div class="cell">
+          <h3>Status and count lines</h3>
+          <p class={grid.status}>Fant ingen bilder av denne fuglen ennå.</p>
+          <p class={browse.count}>Viser 280 arter sett i Norge</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Writes what each part measures under it: height, corner, text size/weight, colours.
+  const names = new Map<string, string>();
+  const probe = document.createElement('i');
+  document.body.append(probe);
+  for (const n of ['white', 'black', 'charcoal', 'gray', 'gray-light', 'lichen-light', 'lichen', 'lichen-dark', 'green', 'green-dark', 'red']) {
+    probe.style.color = `var(--color-${n})`;
+    names.set(getComputedStyle(probe).color, n);
+  }
+  probe.remove();
+  const name = (c: string) => (c === 'rgba(0, 0, 0, 0)' ? 'none' : names.get(c) ?? c);
+  const px = (v: string) => String(Math.round(parseFloat(v) * 10) / 10);
+
+  function describe(el: HTMLElement) {
+    const s = getComputedStyle(el);
+    // A group's text is its first choice's
+    const t = getComputedStyle(el.className.includes('group') ? (el.firstElementChild as HTMLElement) : el);
+    const text = el.textContent?.trim() ? ` · ${px(t.fontSize)}/${t.fontWeight}` : '';
+    const bg = name(s.backgroundColor);
+    const radius = bg === 'none' && s.borderStyle === 'none' ? '' : ` · r ${parseFloat(s.borderTopLeftRadius) > 100 ? 'full' : px(s.borderTopLeftRadius)}`;
+    return `${Math.round(el.getBoundingClientRect().height)} tall${radius}${text}\n${name(t.color)} on ${bg}`;
+  }
+
+  // The control itself: the first element in the item, unwrapped from a colour wrapper
+  function target(item: Element) {
+    let el = item.firstElementChild as HTMLElement;
+    if (el.classList.contains('on-green')) el = el.firstElementChild as HTMLElement;
+    return el.querySelector('input') ?? el;
+  }
+
+  function measure() {
+    document.querySelectorAll('[data-spec]').forEach((item) => {
+      const out = item.querySelector('output') ?? item.appendChild(document.createElement('output'));
+      out.textContent = describe(target(item));
+    });
+    document.querySelectorAll<HTMLElement>('[data-spec-row]').forEach((row) => {
+      const next = row.nextElementSibling;
+      const out = next?.tagName === 'OUTPUT' ? next : row.insertAdjacentElement('afterend', document.createElement('output'))!;
+      out.textContent = 'Heights: ' + [...row.children].map((c) => Math.round(c.getBoundingClientRect().height)).join(' / ');
+    });
+    // Dashed lines at each height, drawn per item so they still line up when the row wraps
+    document.querySelectorAll<HTMLElement>('.ruler').forEach((ruler) => {
+      const left = ruler.getBoundingClientRect().left;
+      ruler.querySelectorAll<HTMLElement>('.item').forEach((item) => {
+        item.querySelectorAll('.line').forEach((l) => l.remove());
+        const box = item.getBoundingClientRect();
+        const base = box.bottom - target(item).getBoundingClientRect().bottom;
+        const first = box.left - left < 40;
+        for (const h of ruler.dataset.lines!.split(' ')) {
+          const line = document.createElement('span');
+          line.className = 'line';
+          line.style.bottom = `${base + Number(h)}px`;
+          if (first) line.dataset.h = h;
+          item.prepend(line);
+        }
+      });
+    });
+  }
+  document.fonts.ready.then(measure);
+  addEventListener('resize', measure);
+</script>
+
+<style>
+  .guide {
+    max-width: 1100px;
+    padding-top: var(--space-lg);
+  }
+  .intro {
+    margin-bottom: var(--space-xl);
+  }
+  .lede {
+    max-width: 62ch;
+    margin: var(--space-2xs) 0 0;
+    color: var(--color-gray);
+  }
+  section {
+    margin-bottom: var(--space-3xl);
+  }
+  h2 {
+    margin: 0 0 var(--space-sm);
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-tight);
+  }
+  section > h2 ~ h2 {
+    margin-top: var(--space-2xl);
+  }
+  h3 {
+    margin: var(--space-xl) 0 var(--space-sm);
+    font-size: var(--text-base);
+    font-weight: var(--weight-medium);
+  }
+  .panel h3,
+  .cell h3 {
+    margin-top: 0;
+  }
+  .note {
+    max-width: 70ch;
+    margin: var(--space-sm) 0;
+    color: var(--color-gray);
+    font-size: var(--text-sm);
+  }
+  code {
+    font-size: 0.85em;
+  }
+
+  .rules {
+    padding: var(--space-lg);
+    border: 1px solid var(--color-black-10);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+  }
+  .rules ol {
+    display: grid;
+    gap: var(--space-xs);
+    margin: 0;
+    padding-left: var(--space-lg);
+  }
+  .rules b {
+    font-weight: var(--weight-medium);
+  }
+
+  /* Bottom-aligned lineup with a line at each height */
+  .ruler {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-xl) var(--space-lg);
+    padding: var(--space-lg) var(--space-lg) var(--space-lg) var(--space-xl);
+    border: 1px solid var(--color-black-10);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+  }
+  .ruler :global(.line) {
+    position: absolute;
+    left: calc(-1 * var(--space-lg) / 2);
+    right: calc(-1 * var(--space-lg) / 2);
+    z-index: -1;
+    border-top: 1px dashed rgb(216 65 46 / 0.4);
+    pointer-events: none;
+  }
+  .ruler :global(.line[data-h])::after {
+    content: attr(data-h);
+    position: absolute;
+    left: calc(-1 * var(--space-md));
+    top: -0.6em;
+    color: var(--color-red);
+    font-size: 0.7rem;
+    line-height: 1;
+  }
+  .item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2xs);
+  }
+  .item.wide {
+    flex: 1 1 260px;
+  }
+  .item.wide > :first-child {
+    width: 100%;
+  }
+  .item > :first-child {
+    margin-bottom: var(--space-2xs);
+  }
+  .item small,
+  .item :global(output) {
+    display: block;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    white-space: pre;
+  }
+  .item small {
+    font-weight: var(--weight-medium);
+  }
+  .item :global(output) {
+    min-height: 2.6em;
+  }
+  :global(output) {
+    color: var(--color-gray);
+    font-size: 0.8rem;
+  }
+
+  .on-green,
+  .on-green-line {
+    display: inline-flex;
+    padding: var(--space-2xs);
+    border-radius: var(--radius-md);
+    background: var(--color-green);
+    color: var(--color-white);
+    --ghost-hover: var(--color-green-dark);
+  }
+  .on-green .back {
+    width: var(--control-md);
+    padding: 0;
+  }
+  .on-green .back :global(svg) {
+    width: var(--icon-md);
+    height: var(--icon-md);
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: var(--space-md);
+  }
+  .panel {
+    min-width: 0;
+    padding: var(--space-lg);
+    border: 1px solid var(--color-black-10);
+    border-radius: var(--radius-md);
+  }
+  .row-demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-sm);
+  }
+  .tiles :global(ul) {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 760px;
+  }
+
+  .table {
+    overflow-x: auto;
+    margin: var(--space-md) 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+  th,
+  td {
+    padding: var(--space-xs) var(--space-sm);
+    border-bottom: 1px solid var(--color-black-10);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    font-weight: var(--weight-medium);
+  }
+  .sw {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: var(--space-xs);
+    border-radius: 50%;
+    vertical-align: -1px;
+  }
+
+  .specimens {
+    border-top: 1px solid var(--color-black-10);
+  }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr) minmax(0, 0.7fr);
+    align-items: baseline;
+    gap: var(--space-md);
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid var(--color-black-10);
+  }
+  .spec-row > :nth-child(2) {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .spec-row code {
+    color: var(--color-red);
+  }
+  .use {
+    color: var(--color-gray);
+    font-size: var(--text-sm);
+  }
+  @media (max-width: 700px) {
+    .spec-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xs);
+    }
+  }
+  .s-display {
+    font-size: var(--text-display);
+    line-height: 1;
+  }
+  .s-lg {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-medium);
+  }
+  .s-sm {
+    color: var(--color-gray);
+    font-size: var(--text-sm);
+  }
+  .s-2xs {
+    font-size: var(--text-2xs);
+    font-weight: var(--weight-medium);
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-sm);
+  }
+  .swatch span,
+  .radii span {
+    display: block;
+    height: 56px;
+    margin-bottom: var(--space-2xs);
+    border: 1px solid var(--color-black-10);
+    border-radius: var(--radius-md);
+  }
+  .swatch code {
+    display: block;
+  }
+  .hovers,
+  .radii {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-md);
+  }
+  .hovers div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2xs);
+  }
+  .hovers span {
+    height: var(--control-md);
+    border: 1px solid var(--color-black-10);
+    border-radius: var(--radius-md);
+  }
+  .hovers small,
+  .radii small {
+    display: block;
+    grid-column: 1 / -1;
+    color: var(--color-gray);
+    font-size: var(--text-sm);
+  }
+  .radii span {
+    width: 72px;
+    height: 72px;
+    border: 0;
+    background: var(--color-lichen);
+  }
+
+  .links {
+    display: grid;
+    gap: var(--space-sm);
+    max-width: 640px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .links li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-xs);
+  }
+  .links small {
+    color: var(--color-gray);
+    font-size: var(--text-sm);
+  }
+  .links .on-green-line {
+    padding: var(--space-2xs) var(--space-xs);
+  }
+  .links .on-green-line small {
+    color: var(--color-lichen);
+  }
+  .sci {
+    color: var(--color-green);
+    font-family: var(--font-serif);
+    font-style: italic;
+  }
+  .quiet {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    color: var(--color-gray);
+    text-decoration: none;
+  }
+  .quiet:hover {
+    text-decoration: underline;
+  }
+  .quiet :global(svg) {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+  }
+
+  .spaces {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+  .spaces div {
+    display: grid;
+    grid-template-columns: 8rem auto 1fr;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+  .spaces span {
+    height: 12px;
+    background: var(--color-green);
+  }
+  .spaces small {
+    color: var(--color-gray);
+    font-size: var(--text-sm);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--space-lg);
+  }
+  .gallery :global(ul[aria-label='Status']) {
+    margin-bottom: var(--space-sm);
+  }
+</style>

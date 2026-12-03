@@ -8,7 +8,7 @@
   width: min(100%, 28rem);
   padding: var(--space-sm) var(--space-md);
   border: 1px solid var(--color-black-10);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--color-white);
 }
 
@@ -32,7 +32,7 @@
   height: var(--control-sm);
   margin-right: calc(-1 * var(--space-xs));
   border: 0;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--color-gray);
   cursor: pointer;
@@ -67,6 +67,12 @@
   background: var(--color-green);
   color: var(--color-white);
   cursor: pointer;
+}
+
+@media (hover: hover) {
+  .play:not(:disabled):hover {
+    background: var(--color-green-dark);
+  }
 }
 
 .play:disabled {
@@ -119,7 +125,7 @@
   flex: none;
   min-width: 5.5em;
   color: var(--color-gray);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
@@ -127,12 +133,7 @@
 .credit {
   margin: 0;
   color: var(--color-gray);
-  font-size: var(--text-xs);
-}
-
-.credit a {
-  color: inherit;
-  text-underline-offset: 0.2em;
+  font-size: var(--text-sm);
 }
 
 .message {

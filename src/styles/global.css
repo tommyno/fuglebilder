@@ -22,8 +22,11 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* One underline for every link */
 a {
   color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 img {

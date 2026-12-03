@@ -1,19 +1,24 @@
-/* Shared look for buttons and button-like links. Use .button plus one variant:
+/* Shared look for buttons and button-like links. Use .button, optionally .compact, plus one variant:
    .ghost  quiet, no background until hover ("Mine fugler", "Til toppen"); a tinted parent can set
            another hover colour with --ghost-hover
-   .primary  filled with the accent colour, for the main action in a message ("Prøv igjen", "Finn en fugl")
+   .primary  filled with the accent colour, for the main action ("Prøv igjen", "Finn en fugl", "Vis nye")
    .soft  lichen, for a small extra on a page ("Lytt") */
 .button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-xs);
   min-height: var(--control-md);
   padding: 0 var(--space-md);
   border: 0;
   border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--duration-fast);
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 
 .button svg {
@@ -22,33 +27,36 @@
   height: var(--icon-sm);
 }
 
+/* Beside segmented choices and the switch, which are the same height */
+.compact {
+  min-height: var(--control-sm);
+  padding: 0 var(--space-sm);
+  font-size: var(--text-sm);
+}
+
 .ghost {
   background: transparent;
+}
+
+.primary {
+  background: var(--color-green);
+  color: var(--color-white);
+}
+
+.soft {
+  background: var(--color-lichen);
+  color: var(--color-charcoal);
 }
 
 @media (hover: hover) {
   .ghost:hover {
     background: var(--ghost-hover, var(--color-lichen));
   }
-}
 
-.primary {
-  padding: 0 var(--space-lg);
-  background: var(--color-green);
-  color: var(--color-white);
-  font-weight: var(--weight-medium);
-}
+  .primary:hover {
+    background: var(--color-green-dark);
+  }
 
-.soft {
-  min-height: var(--control-sm);
-  border-radius: var(--radius-lg);
-  background: var(--color-lichen);
-  color: var(--color-green);
-  font: inherit;
-  font-weight: var(--weight-medium);
-}
-
-@media (hover: hover) {
   .soft:hover {
     background: var(--color-lichen-dark);
   }

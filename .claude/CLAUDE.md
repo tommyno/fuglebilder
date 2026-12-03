@@ -27,6 +27,7 @@ Use pnpm, never npm or yarn. Every push to `main` goes live on Vercel; PRs get p
 | `src/pages/api/` | Search, photos, sounds and random birds |
 | `src/components/BrowseNav.astro` | Area and Familier switches; its comments explain how the Norge/Verden views work |
 | `src/components/Button.module.css`, `Segmented.module.css` | Shared buttons and choice pills. Don't restyle them locally |
+| `src/pages/styleguide.astro` | `/styleguide`, dev only: the design rules and every UI part, measured live |
 | `src/lib/species.server.ts`, `families.server.ts` | Load `data/`; random pool, Norwegian list |
 | `src/lib/search.server.ts` | Search and its ranking, species and families |
 | `src/lib/lightbox.ts` | PhotoSwipe full view |
@@ -46,6 +47,7 @@ Use pnpm, never npm or yarn. Every push to `main` goes live on Vercel; PRs get p
 - **Red-list status** is only on the species page, never on grid tiles (too noisy). LC is shown too, so Norway can be compared with the world.
 - **Plain HTML grids aren't islands.** Hydrating them put the whole list in the page twice.
 - **Favorites are plain localStorage.** No store library or sync between tabs: one list doesn't need it.
+- **Follow `/styleguide`** for sizes, type, colours, corners, hover and links, and add new UI parts to it. Its seven rules are what keep the site looking designed.
 - **Look:** like a field guide. Photo first, light theme only, big touch targets for tablets. Alegreya for headings, bird names and Latin names, Alegreya Sans for the rest and for names on grid tiles and in search results (easier to read when small), at light weights: headings stand out by size, not weight.
 - **CSS:** CSS Modules / Astro scoped styles + custom properties in `src/styles/variables.css`. Colours are named by look (`--color-green`) and used directly, except composites (`--scrim`, shadows) and IUCN's standard colours (`--redlist-*`). No Tailwind.
 - **Link previews:** every page needs its own og:image tag (Facebook wants it). `Base.astro` handles it.
