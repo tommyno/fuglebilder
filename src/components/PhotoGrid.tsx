@@ -32,7 +32,8 @@ function writeFilter(f: Filter) {
 
 /** Alle bildene av én art, best stemte først, med uendelig rulling og filter for alder/kjønn. */
 /** children: the species page's heading (name, Latin name, status), at the left of the filters */
-export default function PhotoGrid({ taxon, children }: { taxon: Taxon; children?: ComponentChildren }) {
+/** cover: the species' photo from the index, shown in the big first tile until the list arrives */
+export default function PhotoGrid({ taxon, cover, children }: { taxon: Taxon; cover?: string | null; children?: ComponentChildren }) {
   const slidesRef = useRef<Slide[]>([]); // live array: the lightbox reads it while open
   const seen = useRef(new Set<string>()); // photo ids in slidesRef, to drop repeats across pages
   const [, rerender] = useReducer((n: number) => n + 1, 0);
@@ -141,6 +142,15 @@ export default function PhotoGrid({ taxon, children }: { taxon: Taxon; children?
   const slides = slidesRef.current;
   const alt = displayName(taxon);
   const active = filter ? PHOTO_FILTERS[filter] : null;
+  // In the server HTML too, for search engines. Same key as the first photo, so the <img> stays when the list comes.
+  const tilePhotos =
+    cover && !slides.length && filter == null && state === 'loading'
+      ? [{ p: cover, size: 'large' as const }]
+      : slides.map((s) => ({ p: s.photo.p, size: s.thumb ?? 'medium' }));
+  const openAt = async (i: number) => {
+    if (i >= slidesRef.current.length) await loadMore();
+    if (i < slidesRef.current.length) open(i);
+  };
 
   return (
     <>
@@ -173,15 +183,15 @@ export default function PhotoGrid({ taxon, children }: { taxon: Taxon; children?
       </div>
 
       <ul class={`${styles.grid} ${filterStyles.photos}`} ref={tiles}>
-        {slides.map((s, i) => (
-          <li key={s.photo.p}>
-            <button class={styles.tile} type="button" onClick={() => open(i)} aria-label={`Åpne bilde ${i + 1}`}>
-              <Thumb src={photoUrl(s.photo.p, s.thumb ?? 'medium')} alt={alt} />
-              {favSet.has(s.photo.p) && <HeartIcon class={styles.heart} />}
+        {tilePhotos.map(({ p, size }, i) => (
+          <li key={p}>
+            <button class={styles.tile} type="button" onClick={() => openAt(i)} aria-label={`Åpne bilde ${i + 1}`}>
+              <Thumb src={photoUrl(p, size)} alt={alt} eager={i === 0} />
+              {favSet.has(p) && <HeartIcon class={styles.heart} />}
             </button>
           </li>
         ))}
-        {state === 'loading' && <Skeletons count={slides.length ? 4 : 12} />}
+        {state === 'loading' && <Skeletons count={slides.length ? 4 : 12 - tilePhotos.length} />}
       </ul>
 
       {state === 'error' && (

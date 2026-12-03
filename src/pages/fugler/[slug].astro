@@ -47,7 +47,7 @@ const description = [
 >
   <!-- About the bird, in one block: the family, the names, then the Latin name (to Store norske leksikon, which needs a
        Norwegian name), status and sound. PhotoGrid puts its filters at the right of it, or below. -->
-  <PhotoGrid client:load taxon={taxon}>
+  <PhotoGrid client:load taxon={taxon} cover={species.photo}>
     <header>
       {family && (
         <a class="family" href={familyHref}>
