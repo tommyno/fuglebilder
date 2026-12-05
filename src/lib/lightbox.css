@@ -72,6 +72,11 @@
   color: var(--color-charcoal);
 }
 
+/* Own layer, so iOS scales the decoded photo instead of redrawing it in tiles when zoomed */
+.pswp__img {
+  will-change: transform;
+}
+
 /* The large image fades in over the thumbnail placeholder once loaded (see lightbox.ts) */
 .pswp__img:not(.pswp__img--placeholder) {
   opacity: 0;
