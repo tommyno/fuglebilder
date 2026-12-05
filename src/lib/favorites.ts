@@ -25,6 +25,13 @@ const KEY = 'fuglebilder:favorites';
 /** Fired on window when the list changes, so the hearts on the page update. */
 export const FAVORITES_EVENT = 'favorites';
 
+// Read the list again when back/forward restores a page from memory, or another tab changes it
+if (typeof window !== 'undefined') {
+  const reread = () => dispatchEvent(new Event(FAVORITES_EVENT));
+  addEventListener('pageshow', (e) => e.persisted && reread());
+  addEventListener('storage', (e) => (e.key === KEY || e.key === null) && reread());
+}
+
 /** Read fresh every time, so a change never overwrites newer favorites saved by another page. */
 function getFavorites(): Favorite[] {
   try {

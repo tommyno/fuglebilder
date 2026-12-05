@@ -47,7 +47,7 @@ Use pnpm, never npm or yarn. Every push to `main` goes live on Vercel; PRs get p
 - **Sounds come from xeno-canto**, fetched only after a tap on "Lytt" (most visitors never listen). The API needs `XENO_CANTO_KEY`: in `.env` locally, in Vercel's environment variables live.
 - **Red-list status** is only on the species page, never on grid tiles (too noisy). LC is shown too, so Norway can be compared with the world.
 - **Plain HTML grids aren't islands.** Hydrating them put the whole list in the page twice.
-- **Favorites are plain localStorage.** No store library or sync between tabs: one list doesn't need it.
+- **Favorites are plain localStorage.** No store library: one list doesn't need it.
 - **Follow `/styleguide`** for sizes, type, colours, corners, hover and links, and add new UI parts to it. Its seven rules are what keep the site looking designed.
 - **Look:** like a field guide. Photo first, light theme only, big touch targets for tablets. Alegreya for headings, bird names and Latin names, Alegreya Sans for the rest and for names on grid tiles and in search results (easier to read when small), at light weights: headings stand out by size, not weight.
 - **CSS:** CSS Modules / Astro scoped styles + custom properties in `src/styles/variables.css`. Colours are named by look (`--color-green`) and used directly, except composites (`--scrim`, shadows) and IUCN's standard colours (`--redlist-*`). No Tailwind.
