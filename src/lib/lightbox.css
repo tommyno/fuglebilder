@@ -5,6 +5,11 @@
   --pswp-icon-color: var(--color-white);
 }
 
+/* Set while the view is fully open (see lightbox.ts) */
+.bp-lightbox-open body > :not(.pswp) {
+  visibility: hidden;
+}
+
 .pswp__bp-caption {
   position: absolute;
   left: 0;

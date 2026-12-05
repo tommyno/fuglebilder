@@ -131,6 +131,14 @@ export async function openLightbox({ slides, index, shareUrl, loadMore, onChange
     return s ? toSlideData(s, displayName(s.taxon)) : {};
   });
   pswp.addFilter('numItems', () => slides.length);
+  // Count 3x screens as 2x, so iPhones load the original only when zoomed in
+  pswp.addFilter('srcsetSizesWidth', (w) => Math.round((w * Math.min(devicePixelRatio, 2)) / devicePixelRatio));
+
+  // Stop painting the page behind the opaque view (it made swipes and zoom stutter on iPhone)
+  const hidePage = (on: boolean) => document.documentElement.classList.toggle('bp-lightbox-open', on);
+  pswp.on('openingAnimationEnd', () => hidePage(true));
+  pswp.on('close', () => hidePage(false));
+  pswp.on('destroy', () => hidePage(false));
 
   // Fade the large image in over the (already sharp) grid thumbnail once it's fully
   // loaded, instead of letting it paint top-to-bottom. PhotoSwipe keeps the
