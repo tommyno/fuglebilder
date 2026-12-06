@@ -2,6 +2,7 @@
 // Style guide: the rules and every UI part, measured live. Dev only.
 import Base from '../layouts/Base.astro';
 import BirdGrid from '../components/BirdGrid.tsx';
+import { Skeletons } from '../components/Tile.tsx';
 import RedList from '../components/RedList.astro';
 import { norwegianBirds } from '../lib/species.server';
 import { photoUrl } from '../lib/shared';
@@ -144,13 +145,15 @@ const btn = (...c: string[]) => [button.button, ...c].join(' ');
 
       <h3>Tiles</h3>
       <div class="tiles"><BirdGrid birds={birds} /></div>
+      <h3>Loading tiles</h3>
+      <div class="tiles"><ul class={grid.grid}><Skeletons count={6} /></ul></div>
     </section>
 
     <!-- ================================================================ COLOUR -->
     <section>
       <h2>4. Colour</h2>
       <div class="swatches">
-        {['white', 'lichen-light', 'lichen', 'lichen-dark', 'lichen-darker', 'gray-light', 'gray', 'charcoal', 'green', 'green-dark', 'red'].map((c) => (
+        {['white', 'lichen-light', 'lichen', 'lichen-dark', 'sage', 'sage-dark', 'gray-light', 'gray', 'charcoal', 'green', 'green-dark', 'red'].map((c) => (
           <div class="swatch"><span style={`background: var(--color-${c})`}></span><code>--color-{c}</code></div>
         ))}
       </div>

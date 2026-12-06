@@ -30,7 +30,8 @@
   --color-lichen-light: #f5f7ee;
   --color-lichen: #e5eadb;
   --color-lichen-dark: #d6ddcb;
-  --color-lichen-darker: #c8d1bb; /* the darkest point of the loading pulse */
+  --color-sage: #9ca991; /* empty photo tiles; the loading pulse goes to sage-dark */
+  --color-sage-dark: #8b9880;
   --color-green: #2b4a3d;
   --color-green-dark: #1d342b;
   --color-red: #d8412e; /* rowan berries; any darker and the hearts fade into brown photos */
@@ -116,6 +117,8 @@
   /* under the knob of a switch (Familier) */
   --shadow-knob: 0 1px 2px rgb(0 0 0 / 0.25);
   /* halo that keeps white text readable on any photo without darkening the photo itself */
+  /* tile names: keeps them readable on the empty tile before the photo and its scrim */
+  --shadow-text-soft: 0 1px 3px rgb(0 0 0 / 0.3);
   --shadow-text: 0 0 6px rgb(0 0 0 / 0.55), 0 1px 12px rgb(0 0 0 / 0.5), 0 0 28px rgb(0 0 0 / 0.35);
 
   /* ---- Motion */

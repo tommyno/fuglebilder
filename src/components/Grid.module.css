@@ -19,7 +19,7 @@
   border: 0;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: var(--color-lichen-dark);
+  background: var(--color-sage);
   cursor: pointer;
   text-decoration: none;
   color: var(--color-white);
@@ -48,7 +48,7 @@
 
 @keyframes tilePulse {
   50% {
-    background: var(--color-lichen-darker);
+    background: var(--color-sage-dark);
   }
 }
 
@@ -79,6 +79,7 @@
   isolation: isolate;
   text-align: left;
   line-height: var(--leading-tight);
+  text-shadow: var(--shadow-text-soft);
   /* long names (Madagaskarspringvaktel) wrap instead of being cut off on narrow screens */
   overflow-wrap: anywhere;
   hyphens: auto;
@@ -132,7 +133,7 @@
 .skeleton {
   aspect-ratio: 1;
   border-radius: var(--radius-md);
-  background: var(--color-lichen-dark);
+  background: var(--color-sage);
 }
 
 .status {
