@@ -3,18 +3,23 @@ import Base from '../../layouts/Base.astro';
 import PhotoGrid from '../../components/PhotoGrid.tsx';
 import RedList from '../../components/RedList.astro';
 import SoundPlayer from '../../components/SoundPlayer.tsx';
-import { getSpeciesBySlug, isNorwegian } from '../../lib/species.server';
+import { getSpeciesByFormerSlug, getSpeciesBySlug, isNorwegian } from '../../lib/species.server';
 import { ArrowRightIcon } from '../../components/icons';
 import { familyInText, familyPath, getFamilyOf } from '../../lib/families.server';
-import { displayName, inText, photoUrl, snlUrl, type Taxon } from '../../lib/shared';
+import { birdPath, displayName, inText, photoUrl, snlUrl, type Taxon } from '../../lib/shared';
 import { statusSentence } from '../../lib/redlist.server';
 
 // Lages ved første besøk, deretter mellomlagret av Vercel (ISR).
 export const prerender = false;
 
-const species = getSpeciesBySlug(Astro.params.slug ?? '');
-// An empty 404 makes Astro render 404.astro (rewriting to a prerendered page isn't allowed here).
-if (!species) return new Response(null, { status: 404 });
+const slug = Astro.params.slug ?? '';
+const species = getSpeciesBySlug(slug);
+if (!species) {
+  const renamed = getSpeciesByFormerSlug(slug);
+  if (renamed) return Astro.redirect(birdPath(renamed), 301);
+  // An empty 404 makes Astro render 404.astro (rewriting to a prerendered page isn't allowed here).
+  return new Response(null, { status: 404 });
+}
 
 const taxon: Taxon = { id: species.id, sci: species.sci, name: species.name };
 

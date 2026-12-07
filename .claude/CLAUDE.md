@@ -39,6 +39,7 @@ Use pnpm, never npm or yarn. Every push to `main` goes live on Vercel; PRs get p
 
 - **Server values go in the URL path, never `?query`.** Vercel ISR ignores query strings, so `?x=` values would be cached as one page. Client-only state (`?vis=`, `?photo=`) may use the query.
 - **The area is `#verden`, not a path.** It must work without JS, and `/verden/…` would double every family URL.
+- **Renamed birds keep their old address:** `data/former-names.json` is only ever added to, never reset.
 - **Norwegian only** (bokmål), UI and search. Search also matches Latin names, and species without a Norwegian name are shown by their Latin one.
 - **`data/` is committed** so builds never depend on iNat. `species.json` is server only; never ship it to the browser.
 - **"Over 11 000 fuglearter"** is plain text (footer, /om, titles), not computed.

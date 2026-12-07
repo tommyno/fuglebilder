@@ -3,17 +3,22 @@ import Base from '../../layouts/Base.astro';
 import BrowseNav from '../../components/BrowseNav.astro';
 import browse from '../../components/BrowseNav.module.css';
 import FamilyGrid from '../../components/FamilyGrid.tsx';
-import { allFamilies, coverSpecies, familyInText, type Family } from '../../lib/families.server';
+import { allFamilies, coverSpecies, familyInText, familyPath, formerFamilyPaths, type Family } from '../../lib/families.server';
 import { displayName, photoUrl, speciesCount } from '../../lib/shared';
 import { toBird } from '../../lib/species.server';
 
 // /familier/<slug>: the family's species seen in Norway, and with #verden all of them.
 // Static: the families only change when the index is rebuilt.
+// Old addresses of renamed families redirect.
 export function getStaticPaths() {
-  return allFamilies().map((family) => ({ params: { slug: family.slug }, props: { family } }));
+  return [
+    ...allFamilies().map((family) => ({ params: { slug: family.slug }, props: { family } })),
+    ...formerFamilyPaths().map(([slug, family]) => ({ params: { slug }, props: { family, renamed: true } })),
+  ];
 }
 
-const { family } = Astro.props as { family: Family };
+const { family, renamed } = Astro.props as { family: Family; renamed?: boolean };
+if (renamed) return Astro.redirect(familyPath(family), 301);
 
 const title = displayName(family);
 const total = family.species.length + family.extinct.length;

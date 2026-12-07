@@ -5,6 +5,7 @@ import raw from '../../data/families.json';
 import { byName, displayName, inText, taxonSlug } from './shared';
 import { slugClashes } from './slug';
 import { capitalize, getSpecies, isNorwegian, type Species } from './species.server';
+import { formerSlugs } from './former.server';
 
 type RawFamily = [id: number, sci: string, names: string[], species: number[]];
 
@@ -55,6 +56,12 @@ export const getFamilyOf = (speciesId: number) => familyBySpecies.get(speciesId)
 export const allFamilies = () => families;
 
 export const familyPath = (f: Family) => `/familier/${f.slug}`;
+
+const byId = new Map(families.map((f) => [f.id, f]));
+const slugs = new Set(families.map((f) => f.slug));
+
+/** Addresses families had before they were renamed, and the family each one goes to. */
+export const formerFamilyPaths = () => [...formerSlugs('families', (id) => byId.get(id), (slug) => slugs.has(slug))];
 
 /** "snipefamilien" mid-sentence, or "familien Scolopacidae" */
 export const familyInText = (f: Pick<Family, 'sci' | 'name'>) => (f.name ? inText(f) : `familien ${f.sci}`);

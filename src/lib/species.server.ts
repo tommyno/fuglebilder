@@ -4,6 +4,7 @@
 import raw from '../../data/species.json';
 import { birdSlug, byName, type GridBird } from './shared';
 import { hasPage, isNorwegian } from './lists';
+import { formerSlugs } from './former.server';
 
 export { isNorwegian };
 
@@ -58,6 +59,11 @@ export const getSpecies = (id: number) => byId.get(id);
 
 /** The species at /fugler/<slug>. */
 export const getSpeciesBySlug = (slug: string) => bySlug.get(slug);
+
+const byFormerSlug = formerSlugs('species', getSpecies, (slug) => bySlug.has(slug));
+
+/** The species that was at /fugler/<slug> before it was renamed. */
+export const getSpeciesByFormerSlug = (slug: string) => byFormerSlug.get(slug);
 
 // ---------------------------------------------------------------- random birds
 

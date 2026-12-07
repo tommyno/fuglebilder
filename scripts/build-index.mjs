@@ -14,11 +14,23 @@
 //          IUCN also covers birds gone before 1500, like the moas); left out when 0
 //
 // families.json: [[id, latinName, names, speciesIds]], one per family
+//
+// former-names.json: { species: { "<id>": [name] }, families: { … } }, display names a species or
+// family had in earlier builds. Their old addresses redirect to the new ones. Only ever added to.
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { slugClashes } from '../src/lib/slug.ts';
+import { slugClashes, slugify } from '../src/lib/slug.ts';
 
-const nnkf = JSON.parse(await readFile(new URL('../data/nnkf.json', import.meta.url), 'utf8'));
+const data = (file) => new URL(`../data/${file}`, import.meta.url);
+const readJson = (file, fallback) =>
+  readFile(data(file), 'utf8').then(JSON.parse, (err) => {
+    if (fallback === undefined) throw err;
+    return fallback;
+  });
+const nnkf = await readJson('nnkf.json');
+// The last build, to see which names changed
+const previous = { species: await readJson('species.json', []), families: await readJson('families.json', []) };
+const former = await readJson('former-names.json', { species: {}, families: {} });
 
 const API = 'https://api.inaturalist.org/v1/taxa';
 const UA = 'fuglebilder index builder (https://fuglebilder.net)';
@@ -224,12 +236,27 @@ addOfficialNames(families, 2, nnkf.families);
 const withoutFamily = records.length - [...members.values()].reduce((n, ids) => n + ids.length, 0);
 console.log(`${families.length} families (${withoutFamily} species without a family).`);
 
+/** Adds the display names whose slug changed since the last build to `into`. */
+function addFormerNames(rows, before, namesAt, into) {
+  const now = new Map(rows.map((r) => [r[0], r[namesAt][0] ?? r[1]]));
+  for (const r of before) {
+    const name = r[namesAt][0] ?? r[1];
+    const current = now.get(r[0]);
+    if (current === undefined || slugify(current) === slugify(name)) continue;
+    into[r[0]] ??= [];
+    if (!into[r[0]].includes(name)) into[r[0]].push(name);
+  }
+}
+addFormerNames(records, previous.species, 4, former.species);
+addFormerNames(families, previous.families, 2, former.families);
+
 records.sort((a, b) => b[2] - a[2]); // most observed first
-await mkdir(new URL('../data/', import.meta.url), { recursive: true });
-await writeFile(new URL('../data/species.json', import.meta.url), JSON.stringify(records));
+await mkdir(data(''), { recursive: true });
+await writeFile(data('species.json'), JSON.stringify(records));
 // Bird URLs are /fugler/<name>; species sharing a name need the Latin one appended.
 const clashes = slugClashes(records.map((r) => ({ id: r[0], name: r[4][0] ?? r[1] })));
-await writeFile(new URL('../data/slug-clashes.json', import.meta.url), JSON.stringify(clashes));
-await writeFile(new URL('../data/families.json', import.meta.url), JSON.stringify(families));
+await writeFile(data('slug-clashes.json'), JSON.stringify(clashes));
+await writeFile(data('families.json'), JSON.stringify(families));
+await writeFile(data('former-names.json'), JSON.stringify(former));
 const withPhoto = records.filter((r) => r[3]).length;
 console.log(`Wrote ${records.length} species (${withPhoto} with open-licensed photo).`);
