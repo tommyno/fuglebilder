@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "build:index": "node scripts/build-index.mjs",
+    "build:names": "node scripts/build-names.mjs",
     "check": "astro check",
     "build:icons": "node scripts/build-icons.mjs",
     "build:sounds": "node --env-file=.env scripts/build-sounds.mjs"

@@ -1,5 +1,6 @@
 // Builds data/species.json: every active bird species on iNaturalist with its
 // Norwegian (bokmål) names, and data/families.json: the families they belong to. Run occasionally: `pnpm build:index`.
+// Names come from iNat; NNKF's official list (data/nnkf.json, `pnpm build:names`) fills in where iNat has none.
 //
 // Record format (compact, array per species):
 //   [taxonId, latinName, observationsCount, photo, names, norway, status?, flags?]
@@ -14,8 +15,10 @@
 //
 // families.json: [[id, latinName, names, speciesIds]], one per family
 
-import { writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { slugClashes } from '../src/lib/slug.ts';
+
+const nnkf = JSON.parse(await readFile(new URL('../data/nnkf.json', import.meta.url), 'utf8'));
 
 const API = 'https://api.inaturalist.org/v1/taxa';
 const UA = 'fuglebilder index builder (https://fuglebilder.net)';
@@ -59,6 +62,14 @@ function norwegianNames(t) {
   }
   return names;
 }
+/** NNKF's name where iNat has none, unless iNat uses it for another taxon (they split species differently). */
+function addOfficialNames(rows, namesAt, official) {
+  const taken = new Set(rows.flatMap((r) => r[namesAt]).map((n) => n.toLocaleLowerCase('nb')));
+  for (const r of rows) {
+    const name = official[r[1]];
+    if (!r[namesAt].length && name && !taken.has(name.toLocaleLowerCase('nb'))) r[namesAt].push(name);
+  }
+}
 // Extinct species, from iNat's own flag
 const extinct = new Set();
 function toRecord(t) {
@@ -90,6 +101,7 @@ for (;;) {
   if (page.results.length < PER_PAGE) break;
   await sleep(DELAY_MS);
 }
+addOfficialNames(records, 4, nnkf.species);
 
 // Second pass: species whose default photo isn't openly licensed often have
 // other taxon photos that are. /v1/taxa/{ids} returns them, 30 ids per call.
@@ -200,6 +212,7 @@ const families = [...members].map(([id, ids]) => {
   const t = familyTaxa.get(id);
   return [id, t.name, norwegianNames(t), ids];
 });
+addOfficialNames(families, 2, nnkf.families);
 const withoutFamily = records.length - [...members.values()].reduce((n, ids) => n + ids.length, 0);
 console.log(`${families.length} families (${withoutFamily} species without a family).`);
 
