@@ -1,6 +1,7 @@
 // Picks the two best songs and calls of a species on xeno-canto.
 // Type imports only, so scripts/build-sounds.mjs can import it too.
 // Matched on the Latin name: xeno-canto follows the IOC list, iNat its own, so some species miss.
+// scripts/build-sounds.mjs then tries iNat's other names for them.
 
 import type { Sound, SoundKind, Sounds } from './shared';
 
@@ -55,19 +56,8 @@ function toSound(r: XcRecording): Sound {
   };
 }
 
-// iNat name → xeno-canto's, for birds on the Norway list that otherwise get no sounds
-const XC_NAMES: Record<string, string> = {
-  'Nannus troglodytes': 'Troglodytes troglodytes',
-  'Schoeniclus schoeniclus': 'Emberiza schoeniclus',
-  'Schoeniclus pusillus': 'Emberiza pusilla',
-  'Astur gentilis': 'Accipiter gentilis',
-  'Eudromias morinellus': 'Charadrius morinellus',
-  'Thinornis dubius': 'Charadrius dubius',
-  'Ardea ibis': 'Bubulcus ibis',
-};
-
 async function recordings(sci: string, key: string, quality?: string): Promise<XcRecording[]> {
-  const [gen, sp] = (XC_NAMES[sci] ?? sci).split(' ');
+  const [gen, sp] = sci.split(' ');
   const query = `gen:${gen} sp:${sp}` + (quality ? ` q:${quality}` : '');
   const res = await fetch(`${API}?query=${encodeURIComponent(query)}&key=${key}`, { headers: UA });
   if (!res.ok) {
