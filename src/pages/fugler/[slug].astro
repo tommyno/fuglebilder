@@ -8,6 +8,7 @@ import { ArrowRightIcon } from '../../components/icons';
 import { familyInText, familyPath, getFamilyOf } from '../../lib/families.server';
 import { birdPath, displayName, inText, photoUrl, snlUrl, type Taxon } from '../../lib/shared';
 import { statusSentence } from '../../lib/redlist.server';
+import { mayHaveSounds } from '../../lib/sounds.server';
 
 // Lages ved første besøk, deretter mellomlagret av Vercel (ISR).
 export const prerender = false;
@@ -26,13 +27,14 @@ const taxon: Taxon = { id: species.id, sci: species.sci, name: species.name };
 const title = species.name ?? species.sci;
 const others = species.names.slice(1);
 const nameInText = inText(species);
+const hasSounds = mayHaveSounds(species.id);
 
 const family = getFamilyOf(species.id);
 // A bird not seen in Norway is only in the family page's world view
 const familyHref = family && familyPath(family) + (isNorwegian(species) ? '' : '#verden');
 
 const description = [
-  `Bilder og lydklipp av ${species.name ? `${nameInText} (${species.sci})` : nameInText}` +
+  `${hasSounds ? 'Bilder og lydklipp' : 'Bilder'} av ${species.name ? `${nameInText} (${species.sci})` : nameInText}` +
     (family ? `, en fugl i ${familyInText(family)}.` : '.'),
   statusSentence(species),
 ].filter(Boolean).join(' ');
@@ -64,7 +66,7 @@ const description = [
       <div class="facts">
         <a class="sci" href={snlUrl(species.name ?? species.sci)} target="_blank" rel="noopener" title="Les om fuglen i Store norske leksikon">{species.sci}</a>
         <RedList redList={species.redList} introduced={species.introduced} extinct={species.extinct} />
-        <SoundPlayer client:load taxon={taxon} />
+        {hasSounds && <SoundPlayer client:load taxon={taxon} />}
       </div>
     </header>
   </PhotoGrid>

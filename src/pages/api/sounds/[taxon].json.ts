@@ -3,8 +3,7 @@ import { XENO_CANTO_KEY } from 'astro:env/server';
 import { getSpecies } from '../../../lib/species.server';
 import { json, notFound } from '../../../lib/http.server';
 import { pickSounds } from '../../../lib/xeno-canto';
-import type { Sounds } from '../../../lib/shared';
-import saved from '../../../../data/sounds.json';
+import { savedSounds } from '../../../lib/sounds.server';
 
 export const prerender = false;
 
@@ -12,12 +11,10 @@ export const prerender = false;
 // fetched only when someone taps "Lytt", then cached like the photos.
 // Most are picked ahead of time (scripts/build-sounds.mjs).
 
-const picks = saved as Record<string, Sounds>;
-
 export const GET: APIRoute = async ({ params }) => {
   const species = getSpecies(Number(params.taxon));
   if (!species) return notFound();
-  const known = picks[species.id];
+  const known = savedSounds(species.id);
   if (known) return json(known);
   if (!XENO_CANTO_KEY) return json({ error: 'XENO_CANTO_KEY is not set' }, { status: 503 });
 
