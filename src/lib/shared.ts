@@ -48,6 +48,9 @@ export interface Sound {
 
 export type SoundKind = 'sang' | 'lokkelyd';
 
+/** Up to two songs and two calls, as /api/sounds returns them. */
+export type Sounds = Partial<Record<SoundKind, Sound[]>>;
+
 /**
  * Photo filters on the bird page, as they appear in ?vis= and the API path.
  * Each one is an iNaturalist annotation (Life Stage = 1, Sex = 9). iNat can only
@@ -76,6 +79,9 @@ export function photoUrl(photo: string, size: PhotoSize): string {
 
 /** The Norwegian name, or the Latin one when there is none. The Latin name is shown under it either way. */
 export const displayName = (t: Pick<Taxon, 'sci' | 'name'>) => t.name ?? t.sci;
+
+/** Lower case mid-sentence ("Bilder av dompap"); Latin names keep their capital. */
+export const inText = (t: Pick<Taxon, 'sci' | 'name'>) => t.name?.toLocaleLowerCase('nb') ?? t.sci;
 
 const collator = new Intl.Collator('nb');
 /** A–Å by display name, in Norwegian order. */

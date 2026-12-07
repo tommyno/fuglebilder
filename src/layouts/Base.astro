@@ -20,8 +20,6 @@ interface Props {
   front?: boolean;
   /** Path shown in Google's results instead of the URL, e.g. Meisefamilien › Toppmeis. */
   breadcrumbs?: { name: string; path: string }[] | null;
-  /** Keep the page out of search engines. */
-  noindex?: boolean;
 }
 
 const {
@@ -31,7 +29,6 @@ const {
   imageAlt,
   front = false,
   breadcrumbs,
-  noindex = false,
 } = Astro.props;
 
 // Query left out: ?vis= and ?photo= are client state, and ISR caches the path only.
@@ -60,7 +57,6 @@ const breadcrumbJson =
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={url} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Fuglebilder" />

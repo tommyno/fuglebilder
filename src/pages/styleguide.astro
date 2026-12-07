@@ -15,7 +15,6 @@ import random from '../components/RandomBirds.module.css';
 import search from '../components/SearchBox.module.css';
 import player from '../components/SoundPlayer.module.css';
 import photo from '../components/PhotoGrid.module.css';
-import families from '../components/Families.module.css';
 
 export const prerender = false;
 if (import.meta.env.PROD) return new Response(null, { status: 404 });
@@ -24,7 +23,7 @@ const birds = norwegianBirds().slice(0, 3);
 const btn = (...c: string[]) => [button.button, ...c].join(' ');
 ---
 
-<Base title="Styleguide – Fuglebilder" noindex>
+<Base title="Styleguide – Fuglebilder">
   <div class="guide">
     <header class="intro">
       <h1 class="page-title">Styleguide</h1>
@@ -35,7 +34,7 @@ const btn = (...c: string[]) => [button.button, ...c].join(' ');
     </header>
 
     <section class="rules" aria-label="Rules">
-      <h2>Seven rules</h2>
+      <h2 class="section-title">Seven rules</h2>
       <ol>
         <li><b>Three control heights.</b> 40 compact, 48 regular, 60 search. Controls on one row share a height.</li>
         <li><b>Two text sizes, three heading sizes.</b> 16 for secondary text, 18 for everything else. Serif 28, 40 and 60 for headings. One exception: 20 for names on photo tiles.</li>
@@ -49,7 +48,7 @@ const btn = (...c: string[]) => [button.button, ...c].join(' ');
 
     <!-- ================================================================ CONTROLS -->
     <section>
-      <h2>1. Controls</h2>
+      <h2 class="section-title">1. Controls</h2>
       <p class="note">Bottom-aligned, with a line at each allowed height.</p>
       <div class="ruler" data-lines="40 48 60">
         <div class="item" data-spec><div class={seg.group}><button class={seg.option} aria-pressed="true">Alle</button><button class={seg.option} aria-pressed="false">Voksen</button></div><small>Segmented</small></div>
@@ -82,7 +81,7 @@ const btn = (...c: string[]) => [button.button, ...c].join(' ');
 
     <!-- ================================================================ ROWS -->
     <section>
-      <h2>2. Rows</h2>
+      <h2 class="section-title">2. Rows</h2>
       <div class="pair">
         <div class="panel">
           <h3>Bird page</h3>
@@ -105,7 +104,7 @@ const btn = (...c: string[]) => [button.button, ...c].join(' ');
         <div class="panel">
           <h3>Sound player</h3>
           <div class={player.player}>
-            <div class={player.top}><div class={`${seg.group} ${seg.fill}`}><button class={seg.option} aria-pressed="true">Sang 1</button><button class={seg.option}>Sang 2</button><span class={seg.sep}></span><button class={seg.option}>Lokk 1</button><button class={seg.option}>Lokk 2</button></div></div>
+            <div class={`${seg.group} ${seg.fill}`}><button class={seg.option} aria-pressed="true">Sang 1</button><button class={seg.option}>Sang 2</button><span class={seg.sep}></span><button class={seg.option}>Lokk 1</button><button class={seg.option}>Lokk 2</button></div>
             <div class={player.controls}>
               <button class={player.play} aria-label="Pause"><PauseIcon /></button>
               <div class={player.track}><div class={player.progress} style="width: 35%"></div></div>
@@ -128,11 +127,11 @@ const btn = (...c: string[]) => [button.button, ...c].join(' ');
 
     <!-- ================================================================ TYPE -->
     <section>
-      <h2>3. Type</h2>
+      <h2 class="section-title">3. Type</h2>
       <div class="specimens">
         <div class="spec-row"><code>--text-display</code><span class="page-title s-display">Toppmeis</span><span class="use">Serif 500, 38–60. Bird name on its page</span></div>
         <div class="spec-row"><code>--text-title</code><span class="page-title">Meisefamilien</span><span class="use">Serif 500, 32–40. Page titles</span></div>
-        <div class="spec-row"><code>--text-xl</code><span class={families.sectionTitle}>Utdødde arter</span><span class="use">Serif 500, 24–28. Logo, section titles, name in full view</span></div>
+        <div class="spec-row"><code>--text-xl</code><span class="section-title">Utdødde arter</span><span class="use">Serif 500, 24–28. Logo, section titles, name in full view</span></div>
         <div class="spec-row"><code>--text-base</code><span>Fuglebilder lar deg se høyoppløste fotografier</span><span class="use">Sans 18. 400 text, 500 labels and names</span></div>
         <div class="spec-row"><code>--text-lg</code><span class="s-lg">Aftenfalk</span><span class="use">Sans 500, 20. Only bird names on photo tiles</span></div>
         <div class="spec-row"><code>--text-sm</code><span class="s-sm">Viser 280 arter sett i Norge · <i>Falco vespertinus</i></span><span class="use">Sans 16. Secondary text (grey), compact controls</span></div>
@@ -151,7 +150,7 @@ const btn = (...c: string[]) => [button.button, ...c].join(' ');
 
     <!-- ================================================================ COLOUR -->
     <section>
-      <h2>4. Colour</h2>
+      <h2 class="section-title">4. Colour</h2>
       <div class="swatches">
         {['white', 'lichen-light', 'lichen', 'lichen-dark', 'sage', 'sage-dark', 'gray-light', 'gray', 'charcoal', 'green', 'green-dark', 'red'].map((c) => (
           <div class="swatch"><span style={`background: var(--color-${c})`}></span><code>--color-{c}</code></div>
@@ -181,7 +180,7 @@ const btn = (...c: string[]) => [button.button, ...c].join(' ');
 
     <!-- ================================================================ LINKS -->
     <section>
-      <h2>5. Links</h2>
+      <h2 class="section-title">5. Links</h2>
       <ul class="links">
         <li><a href="#">iNaturalist</a><small>Text link: inherits its colour</small></li>
         <li><a href="#" class="sci">Lophophanes cristatus</a><small>Latin name under a title</small></li>
@@ -194,14 +193,14 @@ const btn = (...c: string[]) => [button.button, ...c].join(' ');
 
     <!-- ================================================================ SHAPE & SPACE -->
     <section>
-      <h2>6. Corners</h2>
+      <h2 class="section-title">6. Corners</h2>
       <div class="radii">
         <div><span style="border-radius: var(--radius-md)"></span><code>--radius-md</code> 3<small>Everything square: photos, buttons, inputs, cards, menus</small></div>
         <div><span style="border-radius: var(--radius-lg)"></span><code>--radius-lg</code> 5<small>Only a group around 3px choices (3 + 2px padding)</small></div>
         <div><span style="border-radius: var(--radius-full)"></span><code>--radius-full</code><small>The switch, play, red-list dots</small></div>
       </div>
 
-      <h2>7. Spacing</h2>
+      <h2 class="section-title">7. Spacing</h2>
       <div class="spaces">
         {[['3xs', 2], ['2xs', 4], ['xs', 8], ['sm', 12], ['md', 16], ['lg', 24], ['xl', 32], ['2xl', 48], ['3xl', 64], ['4xl', 96]].map(([n, v]) => (
           <div><code>--space-{n}</code><span style={`width: ${v}px`}></span><small>{v}</small></div>
@@ -220,7 +219,7 @@ const btn = (...c: string[]) => [button.button, ...c].join(' ');
         </table>
       </div>
 
-      <h2>8. Icons</h2>
+      <h2 class="section-title">8. Icons</h2>
       <p class="note">
         <code>--icon-sm</code> 20 in buttons and links, <code>--icon-md</code> 24 on its own (header back arrow,
         tile heart), <code>--icon-lg</code> 28 in full view. <code>1.1em</code> only for the heart inside a sentence
@@ -230,7 +229,7 @@ const btn = (...c: string[]) => [button.button, ...c].join(' ');
 
     <!-- ================================================================ OTHER PARTS -->
     <section>
-      <h2>9. Other parts</h2>
+      <h2 class="section-title">9. Other parts</h2>
       <div class="gallery">
         <div class="cell">
           <h3>Search suggestions</h3>
@@ -347,10 +346,6 @@ const btn = (...c: string[]) => [button.button, ...c].join(' ');
   }
   h2 {
     margin: 0 0 var(--space-sm);
-    font-family: var(--font-serif);
-    font-size: var(--text-xl);
-    font-weight: var(--weight-medium);
-    line-height: var(--leading-tight);
   }
   section > h2 ~ h2 {
     margin-top: var(--space-2xl);

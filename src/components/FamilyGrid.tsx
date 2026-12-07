@@ -36,7 +36,7 @@ function World({ living, extinct }: Pick<Props, 'living' | 'extinct'>) {
         <BirdGrid birds={living} />
       </section>
       <section class={own.section} aria-label="Utdødde arter">
-        <h2 class={own.sectionTitle}>
+        <h2 class={`section-title ${own.sectionTitle}`}>
           Utdødde arter <span class={own.sectionCount}>{speciesCount(extinct.length)}</span>
         </h2>
         <BirdGrid birds={extinct} />

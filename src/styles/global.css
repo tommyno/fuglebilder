@@ -59,6 +59,13 @@ strong {
   line-height: var(--leading-tight);
 }
 
+/* A heading within a page (Utdødde arter, the Om page's sections). Margins are set where it's used. */
+.section-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-medium);
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

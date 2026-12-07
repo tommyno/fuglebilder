@@ -3,6 +3,9 @@
 
 import raw from '../../data/species.json';
 import { birdSlug, byName, type GridBird } from './shared';
+import { hasPage, isNorwegian } from './lists';
+
+export { isNorwegian };
 
 type Rec = [id: number, sci: string, obs: number, photo: string | null, names: string[], norway?: number, status?: string, flags?: number];
 
@@ -36,16 +39,15 @@ export interface Species {
 // A few iNat names are lowercase ("knoppand")
 export const capitalize = (n: string) => n.charAt(0).toLocaleUpperCase('nb') + n.slice(1);
 
-// Left out: species with no open-licensed photo and no sightings on iNat (about 300).
-// Their photo page could only ever be empty, so they get no page and no search hit.
+// Species without a page get no search hit either
 const species: Species[] = (raw as Rec[])
-  .filter(([, , obs, photo]) => photo || obs > 0)
   .map(([id, sci, obs, photo, rawNames, norway = 0, status = '/', flags = 0]) => {
     const names = rawNames.map(capitalize);
     const [no, world] = status.split('/');
     const redList = { norway: no || null, world: world || null };
     return { id, sci, obs, photo, names, name: names[0] ?? null, norway, redList, introduced: (flags & 1) > 0, extinct: (flags & 2) > 0 };
-  });
+  })
+  .filter(hasPage);
 const byId = new Map(species.map((s) => [s.id, s]));
 const bySlug = new Map(species.map((s) => [birdSlug(s), s]));
 
@@ -96,13 +98,6 @@ export function randomBirds(seed: number): GridBird[] {
 }
 
 // ---------------------------------------------------------------- Norwegian birds
-
-// Species seen in Norway at least 3 times (research grade). The minimum leaves out
-// one-off strays and escapes (a turkey, a black swan…). About 280 species.
-const NORWAY_MIN = 3;
-
-/** On the Sett i Norge list: seen in Norway at least 3 times, with a photo and a Norwegian name. */
-export const isNorwegian = (s: Species) => !!(s.photo && s.name && s.norway >= NORWAY_MIN);
 
 /** Birds seen in Norway with a photo and a Norwegian name, sorted A–Å (Norwegian order). */
 export function norwegianBirds(): GridBird[] {

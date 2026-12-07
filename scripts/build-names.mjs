@@ -1,5 +1,5 @@
 // Writes data/nnkf.json: Norsk navnekomité for fugl's official Norwegian names, by Latin name.
-// build-index uses them for species and families iNat has no Norwegian name for.
+// build-index puts them first, with iNat's names after them as older names.
 // Run when NNKF publishes a new list (update LIST_URL): `pnpm build:names`, then `pnpm build:index`.
 //
 // Format: { species: { "<Latin name>": "<name>" }, families: { "<Latin name>": "<name>" } }

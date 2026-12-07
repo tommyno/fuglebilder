@@ -103,7 +103,7 @@
   --radius-full: 999px; /* the switch, the play button, red-list codes */
 
   /* ---- Sizes: controls and icons. Controls on one row share a height. */
-  --control-sm: 40px; /* compact: choices, the switch, chips, icon buttons in the page */
+  --control-sm: 40px; /* compact: choices, the switch, icon buttons in the page */
   --control-md: 48px; /* regular: header buttons, main actions, play */
   --control-lg: 60px; /* the search field */
 
@@ -116,9 +116,9 @@
   --shadow-icon: drop-shadow(0 1px 2px rgb(0 0 0 / 0.5));
   /* under the knob of a switch (Familier) */
   --shadow-knob: 0 1px 2px rgb(0 0 0 / 0.25);
-  /* halo that keeps white text readable on any photo without darkening the photo itself */
   /* tile names: keeps them readable on the empty tile before the photo and its scrim */
   --shadow-text-soft: 0 1px 3px rgb(0 0 0 / 0.3);
+  /* halo that keeps white text readable on any photo without darkening the photo itself */
   --shadow-text: 0 0 6px rgb(0 0 0 / 0.55), 0 1px 12px rgb(0 0 0 / 0.5), 0 0 28px rgb(0 0 0 / 0.35);
 
   /* ---- Motion */

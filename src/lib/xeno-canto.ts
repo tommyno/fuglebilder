@@ -2,9 +2,7 @@
 // Type imports only, so scripts/build-sounds.mjs can import it too.
 // Matched on the Latin name: xeno-canto follows the IOC list, iNat its own, so some species miss.
 
-import type { Sound, SoundKind } from './shared';
-
-export type Sounds = Partial<Record<SoundKind, Sound[]>>;
+import type { Sound, SoundKind, Sounds } from './shared';
 
 const API = 'https://xeno-canto.org/api/3/recordings';
 const UA = { 'User-Agent': 'fuglebilder (https://fuglebilder.net)' };
@@ -87,27 +85,21 @@ const kindOf = (r: XcRecording): SoundKind | null =>
 
 // The best of each kind, then the best by someone else: a recordist's uploads often come in
 // batches from one morning, with the same score. Ties keep xeno-canto's order (newest first).
-function best(list: XcRecording[]): Partial<Record<SoundKind, XcRecording[]>> {
+function best(list: XcRecording[]): Sounds {
   const sorted = list.toSorted((a, b) => score(a) - score(b));
-  const out: Partial<Record<SoundKind, XcRecording[]>> = {};
+  const out: Sounds = {};
   for (const kind of ['sang', 'lokkelyd'] as const) {
     const [first, ...rest] = sorted.filter((r) => kindOf(r) === kind);
     if (!first) continue;
     const second = rest.find((r) => r.rec !== first.rec) ?? rest[0];
-    out[kind] = second ? [first, second] : [first];
+    out[kind] = (second ? [first, second] : [first]).map(toSound);
   }
   return out;
 }
 
 /** Up to two songs and two calls; {} when xeno-canto has none. Throws when it can't be reached. */
 export async function pickSounds(sci: string, key: string): Promise<Sounds> {
-  let found = best(await recordings(sci, key, 'A'));
+  const found = best(await recordings(sci, key, 'A'));
   // Many species have no A-grade song or call; fill the gaps from the rest.
-  if (!found.sang || !found.lokkelyd) found = { ...best(await recordings(sci, key)), ...found };
-  const sounds: Sounds = {};
-  for (const kind of ['sang', 'lokkelyd'] as const) {
-    const list = found[kind];
-    if (list) sounds[kind] = list.map(toSound);
-  }
-  return sounds;
+  return found.sang && found.lokkelyd ? found : { ...best(await recordings(sci, key)), ...found };
 }

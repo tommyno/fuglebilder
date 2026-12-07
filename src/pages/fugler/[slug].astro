@@ -5,8 +5,8 @@ import RedList from '../../components/RedList.astro';
 import SoundPlayer from '../../components/SoundPlayer.tsx';
 import { getSpeciesBySlug, isNorwegian } from '../../lib/species.server';
 import { ArrowRightIcon } from '../../components/icons';
-import { familyPath, getFamilyOf } from '../../lib/families.server';
-import { displayName, photoUrl, snlUrl, type Taxon } from '../../lib/shared';
+import { familyInText, familyPath, getFamilyOf } from '../../lib/families.server';
+import { displayName, inText, photoUrl, snlUrl, type Taxon } from '../../lib/shared';
 import { statusSentence } from '../../lib/redlist.server';
 
 // Lages ved første besøk, deretter mellomlagret av Vercel (ISR).
@@ -20,23 +20,22 @@ const taxon: Taxon = { id: species.id, sci: species.sci, name: species.name };
 
 const title = species.name ?? species.sci;
 const others = species.names.slice(1);
-// Lower case mid-sentence ("Bilder av dompap"); Latin names keep their capital.
-const inText = species.name?.toLocaleLowerCase('nb') ?? species.sci;
+const nameInText = inText(species);
 
 const family = getFamilyOf(species.id);
 // A bird not seen in Norway is only in the family page's world view
 const familyHref = family && familyPath(family) + (isNorwegian(species) ? '' : '#verden');
 
 const description = [
-  `Bilder og lydklipp av ${species.name ? `${inText} (${species.sci})` : inText}` +
-    (family ? `, en fugl i ${family.name ? family.name.toLocaleLowerCase('nb') : `familien ${family.sci}`}.` : '.'),
+  `Bilder og lydklipp av ${species.name ? `${nameInText} (${species.sci})` : nameInText}` +
+    (family ? `, en fugl i ${familyInText(family)}.` : '.'),
   statusSentence(species),
 ].filter(Boolean).join(' ');
 
 ---
 
 <Base
-  title={`Bilder av ${inText}`}
+  title={`Bilder av ${nameInText}`}
   description={description}
   image={species.photo ? photoUrl(species.photo, 'large') : undefined}
   imageAlt={title}

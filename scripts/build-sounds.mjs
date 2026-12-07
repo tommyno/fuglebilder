@@ -13,6 +13,7 @@
 
 import { execFile } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
+import { hasPage, isNorwegian } from '../src/lib/lists.ts';
 import { pickSounds } from '../src/lib/xeno-canto.ts';
 
 const KEY = process.env.XENO_CANTO_KEY;
@@ -25,13 +26,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const args = process.argv.slice(2);
 
 const records = JSON.parse(await readFile(new URL('../data/species.json', import.meta.url), 'utf8'));
-// Same rules as isNorwegian and the species list in src/lib/species.server.ts
-const isNorwegian = ([, , , photo, names, norway = 0]) => photo && names.length && norway >= 3;
-const everyone = records.filter(([, , obs, photo]) => photo || obs > 0).toSorted((a, b) => isNorwegian(b) - isNorwegian(a) || b[2] - a[2]);
-const targets = args.includes('all') ? everyone : records.filter(isNorwegian);
+const everyone = records
+  .map(([id, sci, obs, photo, names, norway = 0]) => ({ id, sci, obs, photo, name: names[0] ?? null, norway }))
+  .filter(hasPage)
+  .toSorted((a, b) => isNorwegian(b) - isNorwegian(a) || b.obs - a.obs);
+const targets = args.includes('all') ? everyone : everyone.filter(isNorwegian);
 
 const saved = args.includes('fresh') ? {} : JSON.parse(await readFile(FILE, 'utf8').catch(() => '{}'));
-const todo = targets.filter(([id]) => !(id in saved));
+const todo = targets.filter(({ id }) => !(id in saved));
 
 const secs = (ms) => `${(ms / 1000).toFixed(1)} s`;
 const duration = (ms) => (ms < 3600e3 ? `${Math.ceil(ms / 60e3)} min` : `${(ms / 3600e3).toFixed(1)} h`);
@@ -39,7 +41,7 @@ const duration = (ms) => (ms < 3600e3 ? `${Math.ceil(ms / 60e3)} min` : `${(ms /
 if (args.includes('speed')) {
   const sample = targets.toSorted(() => Math.random() - 0.5).slice(0, 5);
   let total = 0;
-  for (const [, sci] of sample) {
+  for (const { sci } of sample) {
     const start = performance.now();
     await pickSounds(sci, KEY).catch((err) => console.warn(`  ${sci}: ${err.message}`));
     const ms = performance.now() - start;
@@ -54,7 +56,7 @@ if (args.includes('speed')) {
     console.log(`audio starts after: ${secs(performance.now() - start)}`);
   }
   const avg = total / sample.length;
-  const left = everyone.filter(([id]) => !(id in saved)).length;
+  const left = everyone.filter(({ id }) => !(id in saved)).length;
   console.log(`\n${new Date().toLocaleTimeString('nb')}: ${secs(avg)} per bird; the ${left} species not saved would take ~${duration(left * (avg + DELAY_MS))}.`);
   process.exit(0);
 }
@@ -85,28 +87,31 @@ async function stop(reason) {
   process.exit(1);
 }
 
+// Server trouble or a dropped connection is worth a retry; another 4xx won't change
+async function pickWithRetry(sci) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await pickSounds(sci, KEY);
+    } catch (err) {
+      if (WARNINGS[err.status]) await stop(`${WARNINGS[err.status]} (${err.message})`);
+      if ((err.status && err.status < 500) || attempt >= 4) throw err;
+      await sleep(5000 * attempt);
+    }
+  }
+}
+
 let failed = 0;
 let failsInARow = 0;
 let spent = 0;
-for (const [i, [id, sci]] of todo.entries()) {
+for (const [i, { id, sci }] of todo.entries()) {
   const start = performance.now();
-  for (let attempt = 1; ; attempt++) {
-    try {
-      saved[id] = await pickSounds(sci, KEY);
-      failsInARow = 0;
-      break;
-    } catch (err) {
-      if (WARNINGS[err.status]) await stop(`${WARNINGS[err.status]} (${err.message})`);
-      // Server trouble or a dropped connection is worth a retry; another 4xx won't change
-      const retry = !err.status || err.status >= 500;
-      if (!retry || attempt >= 4) {
-        console.warn(`  gave up on ${sci}: ${err.message}`);
-        failed++;
-        if (++failsInARow >= MAX_FAILS_IN_A_ROW) await stop(`${failsInARow} birds in a row failed (last: ${err.message})`);
-        break;
-      }
-      await sleep(5000 * attempt);
-    }
+  try {
+    saved[id] = await pickWithRetry(sci);
+    failsInARow = 0;
+  } catch (err) {
+    console.warn(`  gave up on ${sci}: ${err.message}`);
+    failed++;
+    if (++failsInARow >= MAX_FAILS_IN_A_ROW) await stop(`${failsInARow} birds in a row failed (last: ${err.message})`);
   }
   const ms = performance.now() - start;
   spent += ms;

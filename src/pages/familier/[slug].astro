@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import BrowseNav from '../../components/BrowseNav.astro';
 import browse from '../../components/BrowseNav.module.css';
 import FamilyGrid from '../../components/FamilyGrid.tsx';
-import { allFamilies, coverSpecies, type Family } from '../../lib/families.server';
+import { allFamilies, coverSpecies, familyInText, type Family } from '../../lib/families.server';
 import { displayName, photoUrl, speciesCount } from '../../lib/shared';
 import { toBird } from '../../lib/species.server';
 
@@ -16,11 +16,9 @@ export function getStaticPaths() {
 const { family } = Astro.props as { family: Family };
 
 const title = displayName(family);
-// "snipefamilien" mid-sentence; Latin names keep their capital
-const inText = family.name?.toLocaleLowerCase('nb') ?? family.sci;
 const total = family.species.length + family.extinct.length;
 const description =
-  `Se bilder av ${speciesCount(total)} i ${inText}` +
+  `Se bilder av ${speciesCount(total)} i ${familyInText(family)}` +
   (family.norwegian.length ? `, ${family.norwegian.length} av dem sett i Norge.` : '.');
 
 // The Norge | Verden switch only when the views differ: some species seen in Norway, not all
@@ -29,7 +27,7 @@ const cover = coverSpecies(family, family.norwegian.length > 0);
 ---
 
 <Base
-  title={family.name ? `Fugler i ${inText}` : `Fugler i familien ${family.sci}`}
+  title={`Fugler i ${familyInText(family)}`}
   description={description}
   image={photoUrl(cover.photo!, 'large')}
   imageAlt={displayName(cover)}

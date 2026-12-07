@@ -2,7 +2,7 @@
 // data/families.json is built by scripts/build-index.mjs.
 
 import raw from '../../data/families.json';
-import { byName, displayName, taxonSlug } from './shared';
+import { byName, displayName, inText, taxonSlug } from './shared';
 import { slugClashes } from './slug';
 import { capitalize, getSpecies, isNorwegian, type Species } from './species.server';
 
@@ -55,6 +55,9 @@ export const getFamilyOf = (speciesId: number) => familyBySpecies.get(speciesId)
 export const allFamilies = () => families;
 
 export const familyPath = (f: Family) => `/familier/${f.slug}`;
+
+/** "snipefamilien" mid-sentence, or "familien Scolopacidae" */
+export const familyInText = (f: Pick<Family, 'sci' | 'name'>) => (f.name ? inText(f) : `familien ${f.sci}`);
 
 /** The species the family is best known by: most observed in Norway, or in the world (living if any). */
 export const coverSpecies = (f: Family, norway: boolean) =>

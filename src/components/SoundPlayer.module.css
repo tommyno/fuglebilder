@@ -12,12 +12,6 @@
   background: var(--color-white);
 }
 
-.top {
-  display: flex;
-  align-items: center;
-  gap: var(--space-xs);
-}
-
 .kind {
   color: var(--color-charcoal);
   font-size: var(--text-sm);
