@@ -1,6 +1,6 @@
 # Fuglebilder — notes for coding agents
 
-Norwegian bird-photo site. Astro + Preact islands, TypeScript, deployed on Vercel with ISR. Photos and names come from iNaturalist. README.md is for people and stays non-technical.
+Norwegian bird-photo site. Astro + Preact islands, TypeScript, deployed on Vercel with ISR. Photos come from iNaturalist; Norwegian names from NNKF's official list, then iNaturalist. README.md is for people and stays non-technical.
 
 Keep this file short: only what you'd get wrong without it and can't see in the code. Reasons for a piece of code go in a comment next to it. After a change, fix what's now wrong here; don't log the change.
 
@@ -11,7 +11,7 @@ pnpm dev          # http://localhost:4321 (launch config "fuglebilder")
 pnpm check        # type check, run after changes
 pnpm build        # production build (Vercel output in .vercel/output)
 pnpm build:index  # refresh data/ from iNaturalist (~4 min, ~1 req/s)
-pnpm build:names  # NNKF's official Norwegian names to data/nnkf.json, used by build:index where iNat has none
+pnpm build:names  # NNKF's official Norwegian names to data/nnkf.json; build:index puts them before iNat's
 pnpm build:sounds # save xeno-canto sound picks in data/sounds.json; resumable, `all` for every species
 pnpm build:icons  # re-render PNG app icons and public/og-image.png from public/favicon.svg
 ```

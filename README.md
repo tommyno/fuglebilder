@@ -47,11 +47,21 @@ The list of birds and their Norwegian names is stored in the `data` folder, so t
 pnpm build:index
 ```
 
+When Norsk navnekomité for fugl publishes a new list of Norwegian names, put its address at the top of `scripts/build-names.mjs` and run this before the command above:
+
+```bash
+pnpm build:names
+```
+
 ## Credits
 
 ### iNaturalist
 
 The photos come from [iNaturalist](https://www.inaturalist.org), where people all over the world have shared more than 40 million bird photos. Every photo belongs to the user who took it and is shared under the Creative Commons license shown with the photo. The full-screen view names the photographer and links to the original sighting.
+
+### Norsk navnekomité for fugl
+
+The Norwegian bird names follow [Norske navn på verdens fugler](https://www.birdlife.no/fuglekunnskap/navn/), the official list from BirdLife Norge's name committee. Where it has no name, the site uses the one on iNaturalist, and older names still work in search.
 
 ### xeno-canto
 

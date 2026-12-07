@@ -11,7 +11,7 @@ type RawFamily = [id: number, sci: string, names: string[], species: number[]];
 export interface Family {
   id: number;
   sci: string;
-  /** preferred Norwegian name, null when iNat has none */
+  /** preferred Norwegian name, null when it has none */
   name: string | null;
   /** Norwegian names, preferred first */
   names: string[];

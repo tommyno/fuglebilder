@@ -1,6 +1,6 @@
 // Builds data/species.json: every active bird species on iNaturalist with its
 // Norwegian (bokmål) names, and data/families.json: the families they belong to. Run occasionally: `pnpm build:index`.
-// Names come from iNat; NNKF's official list (data/nnkf.json, `pnpm build:names`) fills in where iNat has none.
+// Names: NNKF's official list first (data/nnkf.json, `pnpm build:names`), then iNat's.
 //
 // Record format (compact, array per species):
 //   [taxonId, latinName, observationsCount, photo, names, norway, status?, flags?]
@@ -62,12 +62,20 @@ function norwegianNames(t) {
   }
   return names;
 }
-/** NNKF's name where iNat has none, unless iNat uses it for another taxon (they split species differently). */
+/** NNKF's name first, iNat's after it so old names stay searchable. */
 function addOfficialNames(rows, namesAt, official) {
-  const taken = new Set(rows.flatMap((r) => r[namesAt]).map((n) => n.toLocaleLowerCase('nb')));
+  const lc = (n) => n.toLocaleLowerCase('nb');
+  // Taxa NNKF doesn't name keep iNat's name (they split some species differently: Kråke stays Corvus cornix)
+  const inatOnly = new Set(rows.filter((r) => !official[r[1]] && r[namesAt].length).map((r) => lc(r[namesAt][0])));
   for (const r of rows) {
     const name = official[r[1]];
-    if (!r[namesAt].length && name && !taken.has(name.toLocaleLowerCase('nb'))) r[namesAt].push(name);
+    if (name && !inatOnly.has(lc(name))) r[namesAt] = [name, ...r[namesAt]];
+  }
+  // Drop repeats, and old names NNKF has moved to another taxon
+  const main = new Map(rows.filter((r) => r[namesAt].length).map((r) => [lc(r[namesAt][0]), r]));
+  for (const r of rows) {
+    const names = r[namesAt].map(lc);
+    r[namesAt] = r[namesAt].filter((n, i) => i === 0 || (names.indexOf(lc(n)) === i && (main.get(lc(n)) ?? r) === r));
   }
 }
 // Extinct species, from iNat's own flag
