@@ -45,8 +45,8 @@ const description = [
     { name: title, path: Astro.url.pathname },
   ]}
 >
-  <!-- About the bird, in one block: the family, the names, then the Latin name (to Store norske leksikon, which needs a
-       Norwegian name), status and sound. PhotoGrid puts its filters at the right of it, or below. -->
+  <!-- About the bird, in one block: the family, the names, then the Latin name (to Store norske leksikon, by the
+       Norwegian name when there is one), status and sound. PhotoGrid puts its filters at the right of it, or below. -->
   <PhotoGrid client:load taxon={taxon} cover={species.photo}>
     <header>
       {family && (
@@ -58,9 +58,7 @@ const description = [
       <h1 class="page-title name">{title}</h1>
       {others.length > 0 && <p class="aka">Også kalt {others.join(', ')}</p>}
       <div class="facts">
-        {species.name && (
-          <a class="sci" href={snlUrl(species.name)} target="_blank" rel="noopener" title="Les om fuglen i Store norske leksikon">{species.sci}</a>
-        )}
+        <a class="sci" href={snlUrl(species.name ?? species.sci)} target="_blank" rel="noopener" title="Les om fuglen i Store norske leksikon">{species.sci}</a>
         <RedList redList={species.redList} introduced={species.introduced} extinct={species.extinct} />
         <SoundPlayer client:load taxon={taxon} />
       </div>
