@@ -150,8 +150,8 @@ export default function SearchBox() {
                     {displayName(r)}
                     {r.family && <> <span class={styles.tag}>Familie</span></>}
                   </span>
+                  {r.alias && <span class={styles.secondary}>også kalt {r.alias}</span>}
                   <span class={styles.secondary}>
-                    {r.alias && <>også kalt {r.alias} · </>}
                     <i>{r.sci}</i>
                   </span>
                 </span>
