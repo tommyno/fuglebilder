@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import BirdGrid from './BirdGrid.tsx';
+import SearchBox from './SearchBox.tsx';
+import type { GridBird } from '../lib/shared';
+
+// The 404 page: 404.astro, and /fugler/<slug> for a bird we don't have (with birds of similar names).
+const { suggestions = [] } = Astro.props as { suggestions?: GridBird[] };
+---
+
+<Base title="Fant ikke siden – Fuglebilder" description="Siden finnes ikke på Fuglebilder.">
+  <section class="hero">
+    <h1 class="page-title">Denne fuglen har fløyet sin vei</h1>
+    <p>Vi fant ikke siden. Prøv å søke i stedet.</p>
+    <SearchBox client:load />
+  </section>
+  {suggestions.length > 0 && (
+    <section class="suggestions" aria-labelledby="mente-du">
+      <h2 class="section-title" id="mente-du">Mente du {suggestions.length === 1 ? 'denne' : 'disse'}?</h2>
+      <BirdGrid birds={suggestions} />
+    </section>
+  )}
+  <p class="more">
+    <a href="/">Se fuglene sett i Norge</a> eller <a href="/familier">bla i familiene</a>.
+  </p>
+</Base>
+
+<style>
+  .hero {
+    padding: var(--space-3xl) 0 var(--space-xl);
+    text-align: center;
+  }
+  .hero p {
+    margin: var(--space-2xs) 0 var(--space-lg);
+    color: var(--color-gray);
+  }
+  .suggestions h2 {
+    margin: 0 0 var(--space-sm);
+  }
+  .more {
+    margin: var(--space-xl) 0 var(--space-4xl);
+    color: var(--color-gray);
+    text-align: center;
+  }
+</style>
