@@ -5,8 +5,8 @@
   --pswp-icon-color: var(--color-white);
 }
 
-/* Set while the view is fully open (see lightbox.ts) */
-.bp-lightbox-open body > :not(.pswp) {
+/* Set while the view is fully open (see lightbox.ts). Not .status-bar: without it iOS blurs the top (Base.astro) */
+.bp-lightbox-open body > :not(.pswp, .status-bar) {
   visibility: hidden;
 }
 
