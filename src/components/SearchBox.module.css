@@ -24,8 +24,8 @@
 .input {
   width: 100%;
   height: var(--control-lg);
-  /* text starts a small gap after the icon */
-  padding: 0 var(--space-lg) 0 calc(var(--space-lg) + var(--icon-md) + var(--space-sm));
+  /* text starts a small gap after the icon, and stops before the clear button */
+  padding: 0 calc(var(--space-md) + var(--control-sm)) 0 calc(var(--space-lg) + var(--icon-md) + var(--space-sm));
   border: 2px solid var(--color-gray-light);
   border-radius: var(--radius-md);
   background: var(--color-white);
@@ -47,6 +47,35 @@
 
 .input::-webkit-search-cancel-button {
   display: none;
+}
+
+/* Its X sits as far from the right edge as the magnifier from the left */
+.clear {
+  position: absolute;
+  right: var(--space-md);
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-sm);
+  height: var(--control-sm);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-gray);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.clear svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+@media (hover: hover) {
+  .clear:hover {
+    background: var(--color-lichen);
+  }
 }
 
 .list {

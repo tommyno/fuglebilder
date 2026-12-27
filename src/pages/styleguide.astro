@@ -60,7 +60,7 @@ const btn = (...c: string[]) => [button.button, ...c].join(' ');
         <div class="item" data-spec><a class={btn(button.ghost)}><ArrowUpIcon />Til toppen</a><small>Ghost</small></div>
         <div class="item" data-spec><a class={btn(button.primary)}>Finn en fugl</a><small>Primary</small></div>
         <div class="item" data-spec><button class={player.play} aria-label="Pause"><PauseIcon /></button><small>Play</small></div>
-        <div class="item wide" data-spec><div class={search.field}><SearchIcon class={search.icon} /><input class={search.input} placeholder="Søk etter fugler" /></div><small>Search</small></div>
+        <div class="item wide" data-spec><div class={search.field}><SearchIcon class={search.icon} /><input class={search.input} value="Kjøttmeis" /><button class={search.clear} aria-label="Tøm søket"><CloseIcon /></button></div><small>Search</small></div>
       </div>
 
       <div class="table">

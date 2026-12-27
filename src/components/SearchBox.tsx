@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { birdPath, displayName, getJson, photoUrl } from '../lib/shared';
 import type { SearchResult as Result } from '../lib/search.server';
-import { BirdIcon, SearchIcon } from './icons';
+import { BirdIcon, CloseIcon, SearchIcon } from './icons';
 import styles from './SearchBox.module.css';
 
 /** Same query → same URL, so the server cache is shared. */
@@ -21,6 +21,7 @@ export default function SearchBox() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const rootRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const key = cacheKey(q);
@@ -87,6 +88,7 @@ export default function SearchBox() {
       <form role="search" class={styles.field} onSubmit={(e) => e.preventDefault()}>
         <SearchIcon class={styles.icon} />
         <input
+          ref={inputRef}
           class={styles.input}
           type="search"
           inputMode="search"
@@ -110,6 +112,19 @@ export default function SearchBox() {
           onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
         />
+        {q && (
+          <button
+            class={styles.clear}
+            type="button"
+            aria-label="Tøm søket"
+            onClick={() => {
+              setQ('');
+              inputRef.current?.focus();
+            }}
+          >
+            <CloseIcon />
+          </button>
+        )}
       </form>
 
       <p class="visually-hidden" role="status">
