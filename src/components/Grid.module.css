@@ -40,8 +40,7 @@
   opacity: 1;
 }
 
-/* Gentle pulse behind the picture while it loads */
-.tile:has(> img[data-state='loading']),
+/* Not on .tile: lazy photos off screen would pulse forever and drain the battery */
 .skeleton {
   animation: tilePulse var(--duration-pulse) ease-in-out infinite;
 }
@@ -57,7 +56,6 @@
   .label::before {
     transition: none;
   }
-  .tile:has(> img[data-state='loading']),
   .skeleton {
     animation: none;
   }

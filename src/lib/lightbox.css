@@ -93,6 +93,11 @@
   }
 }
 
+/* PhotoSwipe spins its hidden loading icon forever */
+.pswp__preloader:not(.pswp__preloader--active) .pswp__icn {
+  animation: none;
+}
+
 /* Bigger touch targets */
 .pswp__button {
   width: var(--control-lg);
