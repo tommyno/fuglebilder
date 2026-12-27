@@ -4,7 +4,7 @@ import 'photoswipe/style.css';
 import './lightbox.css';
 import type PhotoSwipe from 'photoswipe';
 import type { SlideData } from 'photoswipe';
-import { displayName, licenseLabel, licenseUrl, photoUrl, sourceUrl, type Photo, type PhotoSize } from './shared';
+import { PLATE_WIDTHS, displayName, imageUrl, licenseLabel, licenseUrl, sourceUrl, type Photo, type PhotoSize } from './shared';
 import { HEART_PATH, SHARE_PATH } from '../components/icons';
 import { FAVORITES_EVENT, isFavorite, toggleFavorite, type SlideTaxon } from './favorites';
 
@@ -31,12 +31,14 @@ const LARGE = 1024; // iNat "large" is at most 1024 px on the long edge
 
 function toSlideData({ photo, thumb = 'medium' }: Slide, alt: string): SlideData {
   const scale = Math.min(1, LARGE / Math.max(photo.w, photo.h));
-  const large = photoUrl(photo.p, 'large');
+  const width = (size: 'large' | 'original') =>
+    photo.plate ? Math.min(photo.w, PLATE_WIDTHS[size]) : size === 'large' ? Math.round(photo.w * scale) : photo.w;
+  const large = imageUrl(photo, 'large');
   return {
     src: large,
     // full resolution loads when zooming in
-    srcset: `${large} ${Math.round(photo.w * scale)}w, ${photoUrl(photo.p, 'original')} ${photo.w}w`,
-    msrc: photoUrl(photo.p, thumb),
+    srcset: `${large} ${width('large')}w, ${imageUrl(photo, 'original')} ${width('original')}w`,
+    msrc: imageUrl(photo, thumb),
     width: photo.w,
     height: photo.h,
     alt,
@@ -63,8 +65,11 @@ function renderCaption(box: HTMLElement, s: Slide) {
   box.append(el('div', 'bp-name', displayName(s.taxon)));
   box.append(el('div', 'bp-sci', s.taxon.sci));
   const credit = el('div', 'bp-credit');
-  credit.append(`Foto: ${s.photo.by} · `, link(licenseUrl(s.photo.lic), licenseLabel(s.photo.lic)), ' · ');
-  credit.append(link(sourceUrl(s.photo), 'iNaturalist'));
+  const { by, lic, plate } = s.photo;
+  const license = licenseUrl(lic);
+  credit.append(plate ? `Tegning: ${by}, ${plate.title} (${plate.years}) · ` : `Foto: ${by} · `);
+  credit.append(license ? link(license, licenseLabel(lic)) : licenseLabel(lic), ' · ');
+  credit.append(link(sourceUrl(s.photo), plate ? 'Wikimedia Commons' : 'iNaturalist'));
   box.append(credit);
 }
 
@@ -123,7 +128,8 @@ export async function openLightbox({ slides, index, shareUrl, loadMore, onChange
     arrowPrevTitle: 'Forrige',
     arrowNextTitle: 'Neste',
     errorMsg: 'Bildet kunne ikke lastes.',
-    paddingFn: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+    // Plates are light pages, so they stay clear of the white buttons and caption
+    paddingFn: (_viewport, _data, i) => ({ top: slides[i]?.photo.plate ? 60 : 0, bottom: slides[i]?.photo.plate ? 140 : 0, left: 0, right: 0 }),
   });
 
   pswp.addFilter('itemData', (_data, i) => {

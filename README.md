@@ -11,6 +11,7 @@ Fuglebilder is a Norwegian website for exploring the world's birds in photos. Se
 - **Find any bird in the world** by typing its Norwegian or Latin name.
 - **See the best photos first.** Photos are taken by people on [iNaturalist](https://www.inaturalist.org) and sorted by their votes. 
 - **Filter** photos by adult birds, young birds, males or females.
+- **See old bird plates.** Tap "Plansjer" on a bird's page to see how it was drawn in books from the 1700s to the early 1900s.
 - **Hear the bird.** Tap "Lytt" on a bird's page to play its song or call, recorded by people on [xeno-canto](https://xeno-canto.org).
 - **Swipe through photos full screen,** and pinch to zoom.
 - **Save favorites** under "Mine fugler". They stay in your browser, with no account needed.
@@ -53,11 +54,21 @@ When Norsk navnekomité for fugl publishes a new list of Norwegian names, put it
 pnpm build:names
 ```
 
+To refresh the old bird plates, run this. It continues where it left off if you stop it, and takes about an hour the first time:
+
+```bash
+pnpm build:plates
+```
+
 ## Credits
 
 ### iNaturalist
 
 The photos come from [iNaturalist](https://www.inaturalist.org), where people all over the world have shared more than 40 million bird photos. Every photo belongs to the user who took it and is shared under the Creative Commons license shown with the photo. The full-screen view names the photographer and links to the original sighting.
+
+### Wikimedia Commons
+
+The old bird plates come from [Wikimedia Commons](https://commons.wikimedia.org). Most are in the public domain, and the rest have an open license. The full-screen view names the artist, the book and its years, and links to the plate on Commons.
 
 ### Norsk navnekomité for fugl
 

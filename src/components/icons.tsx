@@ -26,6 +26,18 @@ export const ShuffleIcon = ({ class: className }: { class?: string }) => (
   </svg>
 );
 
+export const FilterIcon = ({ class: className }: { class?: string }) => (
+  <svg class={className} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+    <path d="M4 7h16M7 12h10M10 17h4" />
+  </svg>
+);
+
+export const BookIcon = ({ class: className }: { class?: string }) => (
+  <svg class={className} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 6.5C10 5 7 4.5 3 4.5v13c4 0 7 .5 9 2 2-1.5 5-2 9-2v-13c-4 0-7 .5-9 2v13" />
+  </svg>
+);
+
 export const SearchIcon = ({ class: className }: { class?: string }) => (
   <svg class={className} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
     <circle cx="11" cy="11" r="7" />

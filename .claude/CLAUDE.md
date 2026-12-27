@@ -1,6 +1,6 @@
 # Fuglebilder — notes for coding agents
 
-Norwegian bird-photo site. Astro + Preact islands, TypeScript, deployed on Vercel with ISR. Photos come from iNaturalist; Norwegian names from NNKF's official list, then iNaturalist. README.md is for people and stays non-technical.
+Norwegian bird-photo site. Astro + Preact islands, TypeScript, deployed on Vercel with ISR. Photos come from iNaturalist, old bird plates from Wikimedia Commons; Norwegian names from NNKF's official list, then iNaturalist. README.md is for people and stays non-technical.
 
 Keep this file short: only what you'd get wrong without it and can't see in the code. Reasons for a piece of code go in a comment next to it. After a change, fix what's now wrong here; don't log the change.
 
@@ -13,6 +13,7 @@ pnpm build        # production build (Vercel output in .vercel/output)
 pnpm build:index  # refresh data/ from iNaturalist (~4 min, ~1 req/s)
 pnpm build:names  # NNKF's official Norwegian names to data/nnkf.json; build:index puts them before iNat's
 pnpm build:sounds # save xeno-canto sound picks in data/sounds.json; resumable, `all` for every species
+pnpm build:plates # save old bird plates from Wikimedia Commons in data/plates.json; resumable, about an hour
 pnpm build:icons  # re-render PNG app icons and public/og-image.png from public/favicon.svg
 ```
 
@@ -33,6 +34,7 @@ Use pnpm, never npm or yarn. Every push to `main` goes live on Vercel; PRs get p
 | `src/lib/species.server.ts`, `families.server.ts` | Load `data/`; random pool, Norwegian list |
 | `src/lib/search.server.ts` | Search and its ranking, species and families |
 | `src/lib/lightbox.ts` | PhotoSwipe full view |
+| `scripts/plate-books.mjs` | The approved books for the Plansjer choice on bird pages, best first |
 | `scripts/build-index.mjs` | Writes `data/`; its comments have the record format and iNat's red-list quirks |
 
 ## Rules and why
@@ -45,6 +47,7 @@ Use pnpm, never npm or yarn. Every push to `main` goes live on Vercel; PRs get p
 - **"Over 11 000 fuglearter"** is plain text (footer, /om, titles), not computed.
 - **Licenses:** the site is non-commercial for good, so every CC license is allowed, NC and ND included. The full view must credit the photographer and license, linking to the observation.
 - **Photos are hotlinked** from iNat's open-data bucket (`medium` in the grid, `large` in full view and for the big first photo on bird pages). No Vercel image optimization.
+- **Plates (Plansjer) only come from approved books**, hotlinked from Commons in its standard widths; it refuses others. Unwanted ones go in `data/plates-blocked.json`.
 - **No dead birds:** the photo API filters them out, and age/sex filters require "Alive" (see its comments). Extinct species are mostly skeletons, so they're listed apart, last.
 - **Sounds come from xeno-canto**, fetched only after a tap on "Lytt" (most visitors never listen). The API needs `XENO_CANTO_KEY`: in `.env` locally, in Vercel's environment variables live.
 - **Red-list status** is only on the species page, never on grid tiles (too noisy). LC is shown too, so Norway can be compared with the world.
@@ -58,4 +61,4 @@ Use pnpm, never npm or yarn. Every push to `main` goes live on Vercel; PRs get p
 
 ## Not done yet
 
-Other languages, dark mode, location/date per photo, Wikipedia facts, and a tab of public-domain bird plates (Audubon, Gould and others) from the Biodiversity Heritage Library.
+Other languages, dark mode, location/date per photo, and Wikipedia facts.

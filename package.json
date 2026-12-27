@@ -15,6 +15,7 @@
     "build:names": "node scripts/build-names.mjs",
     "check": "astro check",
     "build:icons": "node scripts/build-icons.mjs",
+    "build:plates": "node scripts/build-plates.mjs",
     "build:sounds": "node --env-file=.env scripts/build-sounds.mjs"
   },
   "dependencies": {

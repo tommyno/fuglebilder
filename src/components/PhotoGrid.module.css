@@ -1,28 +1,41 @@
-/* Above the photos on a bird page: the heading (passed in as children) at the left, the filter at
-   the bottom right, next to the photos; the filter drops to its own line, at the left, when they don't fit. */
+/* Above the photos on a bird page: the heading (passed in as children), the buttons, then the open choices */
 .bar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--space-md) var(--space-lg);
+  flex-direction: column;
+  gap: var(--space-sm);
   margin: var(--space-lg) 0;
 }
 
-/* The heading. It grows, which pushes the filter to the right when they share a line. Above the
-   filter's padding, which reaches over it by the gutter, so its links and tooltips still work.
-   Astro wraps it in <astro-slot> (display: contents). */
-.bar > :global(astro-slot) > * {
-  flex: 1 1 auto;
-  position: relative;
-  z-index: 1;
+/* Lytt at the left, Filter and Plansjer at the right, or below when Lytt has opened into the player */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-sm);
 }
 
-/* The filter (the pill is Segmented.module.css). Its own line scrolls sideways on screens too narrow
-   for it, edge to edge: the max width is the row plus the gutters, so it wraps instead of shrinking. */
+.views {
+  display: flex;
+  gap: var(--space-xs);
+  margin-left: auto;
+}
+
+/* So all three fit on one line at 320px */
+@media (max-width: 25rem) {
+  .tools {
+    gap: var(--space-xs);
+  }
+  .views {
+    gap: var(--space-2xs);
+  }
+}
+
+/* The open choices (the pill is Segmented.module.css), on a line of their own. It scrolls sideways, edge
+   to edge, on screens too narrow for it. */
 .filters {
   display: flex;
   flex: none;
-  max-width: calc(100% + 2 * var(--gutter));
+  width: calc(100% + 2 * var(--gutter));
   overflow-x: auto;
   margin: 0 calc(-1 * var(--gutter));
   padding: var(--space-3xs) var(--gutter); /* room for the focus outline */
@@ -35,13 +48,7 @@
 
 .filters > * {
   flex: none;
-}
-
-/* The whole row on phones, for the pill to fill (.fit in Segmented.module.css, same breakpoint) */
-@media (max-width: 25rem) {
-  .filters {
-    width: calc(100% + 2 * var(--gutter));
-  }
+  margin-left: auto;
 }
 
 /* The first photo (or its placeholder) is the main one, as big as four: two columns, two rows.
@@ -49,6 +56,16 @@
 .photos > li:first-child {
   grid-column: span 2;
   grid-row: span 2;
+}
+
+/* Old plates are portrait pages with captions: shown whole on white, all the same size */
+.plates button {
+  aspect-ratio: 3 / 4;
+  background: var(--color-white);
+}
+
+.plates img {
+  object-fit: contain;
 }
 
 .empty {

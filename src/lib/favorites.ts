@@ -65,7 +65,7 @@ export function toggleFavorite(photo: Photo, taxon: SlideTaxon): boolean {
     save(list.filter((f) => f.p !== photo.p));
     return false;
   }
-  const { p, w, h, by, lic, obs } = photo;
-  save([{ p, w, h, by, lic, obs, taxon, added: Date.now() }, ...list]); // JSON drops obs when undefined
+  const { p, w, h, by, lic, obs, plate } = photo;
+  save([{ p, w, h, by, lic, obs, plate, taxon, added: Date.now() }, ...list]); // JSON drops undefined ones
   return true;
 }

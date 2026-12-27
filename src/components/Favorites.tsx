@@ -1,4 +1,4 @@
-import { birdPath, photoUrl } from '../lib/shared';
+import { birdPath, imageUrl } from '../lib/shared';
 import { useFavorites } from '../lib/favorites';
 import { openLightbox } from '../lib/lightbox';
 import { HeartIcon } from './icons';
@@ -39,7 +39,7 @@ export default function Favorites() {
         <li key={f.p}>
           <button class={styles.tile} type="button" onClick={() => open(i)}>
             {/* empty alt: the label below already names the button */}
-            <Thumb src={photoUrl(f.p, 'medium')} alt="" />
+            <Thumb src={imageUrl(f, 'medium')} alt="" />
             <TileLabel taxon={f.taxon} />
           </button>
           <a class={styles.speciesLink} href={birdPath(f.taxon)}>
