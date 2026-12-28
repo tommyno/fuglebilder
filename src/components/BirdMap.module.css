@@ -1,0 +1,46 @@
+.map {
+  margin: 0;
+}
+
+/* The whole map at once: no wider than the text needs, and no taller than most of the screen */
+.image {
+  display: block;
+  width: min(100%, 45rem, var(--own), 70vh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-md);
+  margin: var(--space-xs) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.color {
+  width: var(--space-md);
+  height: var(--space-md);
+  border: 1px solid var(--color-black-10);
+  border-radius: var(--radius-md);
+}
+
+.credit {
+  margin-top: var(--space-xs);
+  color: var(--color-gray);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.failed {
+  margin: 0;
+}

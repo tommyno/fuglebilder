@@ -1,6 +1,6 @@
 # Fuglebilder — notes for coding agents
 
-Norwegian bird-photo site. Astro + Preact islands, TypeScript, deployed on Vercel with ISR. Photos come from iNaturalist, old bird plates from Wikimedia Commons; Norwegian names from NNKF's official list, then iNaturalist. README.md is for people and stays non-technical.
+Norwegian bird-photo site. Astro + Preact islands, TypeScript, deployed on Vercel with ISR. Photos come from iNaturalist, old bird plates and range maps from Wikimedia Commons; Norwegian names from NNKF's official list, then iNaturalist. README.md is for people and stays non-technical.
 
 Keep this file short: only what you'd get wrong without it and can't see in the code. Reasons for a piece of code go in a comment next to it. After a change, fix what's now wrong here; don't log the change.
 
@@ -14,6 +14,7 @@ pnpm build:index  # refresh data/ from iNaturalist (~4 min, ~1 req/s)
 pnpm build:names  # NNKF's official Norwegian names to data/nnkf.json; build:index puts them before iNat's
 pnpm build:sounds # save xeno-canto sound picks in data/sounds.json; resumable, `all` for every species
 pnpm build:plates # save old bird plates from Wikimedia Commons in data/plates.json; resumable, about an hour
+pnpm build:maps   # save range maps from Wikimedia Commons in data/maps.json; resumable
 pnpm build:icons  # re-render PNG app icons and public/og-image.png from public/favicon.svg
 ```
 
@@ -48,6 +49,7 @@ Use pnpm, never npm or yarn. Every push to `main` goes live on Vercel; PRs get p
 - **Licenses:** the site is non-commercial for good, so every CC license is allowed, NC and ND included. The full view must credit the photographer and license, linking to the observation.
 - **Photos are hotlinked** from iNat's open-data bucket (`medium` in the grid, `large` in full view and for the big first photo on bird pages). No Vercel image optimization.
 - **Plates (Plansjer) only come from approved books**, hotlinked from Commons in its standard widths; it refuses others. Unwanted ones go in `data/plates-blocked.json`.
+- **Range maps (Kart) are Commons' own drawings**, hotlinked and never recoloured. The colour legend is only shown when `build:maps` could read and check it; never guess one. Unwanted maps go in `data/maps-blocked.json`.
 - **No dead birds:** the photo API filters them out, and age/sex filters require "Alive" (see its comments). Extinct species are mostly skeletons, so they're listed apart, last.
 - **Sounds come from xeno-canto**, fetched only after a tap on "Lytt" (most visitors never listen). The API needs `XENO_CANTO_KEY`: in `.env` locally, in Vercel's environment variables live.
 - **Red-list status** is only on the species page, never on grid tiles (too noisy). LC is shown too, so Norway can be compared with the world.

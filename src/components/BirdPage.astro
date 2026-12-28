@@ -9,6 +9,7 @@ import { familyInText, familyPath, getFamilyOf } from '../lib/families.server';
 import { displayName, inText, photoUrl, snlUrl, type Taxon } from '../lib/shared';
 import { statusSentence } from '../lib/redlist.server';
 import { mayHaveSounds } from '../lib/sounds.server';
+import { mapOf } from '../lib/maps.server';
 import { platesOf } from '../lib/plates.server';
 
 // A bird's page: /fugler/<slug> picks the bird.
@@ -45,7 +46,7 @@ const description = [
 >
   <!-- About the bird, in one block: the family, the names, then the Latin name (to Store norske leksikon, by the
        Norwegian name when there is one), and status. PhotoGrid puts Lytt and its own buttons below. -->
-  <PhotoGrid client:load taxon={taxon} cover={species.photo} plates={platesOf(species.id)}>
+  <PhotoGrid client:load taxon={taxon} cover={species.photo} plates={platesOf(species.id)} map={mapOf(species.id)}>
     <header>
       {family && (
         <a class="family" href={familyHref}>

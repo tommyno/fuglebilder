@@ -3,7 +3,9 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'p
 import { PHOTO_FILTERS, displayName, getJson, imageUrl, isPhotoFilter, photoUrl, type Photo, type PhotoFilter, type Taxon } from '../lib/shared';
 import { useFavorites } from '../lib/favorites';
 import { initialPhotoIndex, openLightbox, type Slide } from '../lib/lightbox';
-import { BookIcon, FilterIcon, HeartIcon } from './icons';
+import type { RangeMap } from '../lib/commons';
+import { BirdMap } from './BirdMap';
+import { BookIcon, FilterIcon, HeartIcon, MapIcon } from './icons';
 import { Thumb } from './Thumb';
 import { Skeletons } from './Tile';
 import styles from './Grid.module.css';
@@ -38,14 +40,16 @@ function writeFilter(f: Filter) {
 /** sound: the Lytt button, at the left of the filters */
 /** cover: the species' photo from the index, shown in the big first tile until the list arrives */
 /** plates: old bird plates, under Plansjer; the button is left out when there are none */
-export default function PhotoGrid({ taxon, cover, plates = [], sound, children }: { taxon: Taxon; cover?: string | null; plates?: Photo[]; sound?: ComponentChildren; children?: ComponentChildren }) {
+/** map: where the bird lives, under Kart; the button is left out when there is none */
+export default function PhotoGrid({ taxon, cover, plates = [], map, sound, children }: { taxon: Taxon; cover?: string | null; plates?: Photo[]; map?: RangeMap; sound?: ComponentChildren; children?: ComponentChildren }) {
   const slidesRef = useRef<Slide[]>([]); // live array: the lightbox reads it while open
   const seen = useRef(new Set<string>()); // photo ids in slidesRef, to drop repeats across pages
   const [, rerender] = useReducer((n: number) => n + 1, 0);
   const [state, setState] = useState<'loading' | 'idle' | 'done' | 'error'>('loading');
   // undefined until read from the address after hydration (the page HTML is cached without it)
   const [filter, setFilter] = useState<Filter | undefined>(undefined);
-  const [filterOpen, setFilterOpen] = useState(false);
+  // One at a time below the buttons
+  const [panel, setPanel] = useState<'filter' | 'map' | null>(null);
   const filterRef = useRef<Filter | undefined>(undefined);
   const generation = useRef(0); // bumped on filter change, so late answers for the old filter are dropped
   const page = useRef(0);
@@ -162,7 +166,7 @@ export default function PhotoGrid({ taxon, cover, plates = [], sound, children }
 
   return (
     <>
-      {/* The heading, then Lytt at the left and Filter and Plansjer at the right; the filter choices open below */}
+      {/* The heading, then Lytt at the left and Filter, Plansjer and Kart at the right; the filter choices and the map open below */}
       <div class={filterStyles.bar}>
         {children}
         <div class={filterStyles.tools}>
@@ -171,9 +175,9 @@ export default function PhotoGrid({ taxon, cover, plates = [], sound, children }
             <button
               class={`${button.button} ${button.compact} ${ageOrSex ? button.primary : button.soft}`}
               type="button"
-              aria-expanded={filterOpen}
+              aria-expanded={panel === 'filter'}
               aria-label={ageOrSex ? `Filter: ${ageOrSex.label}` : undefined}
-              onClick={() => setFilterOpen(!filterOpen)}
+              onClick={() => setPanel(panel === 'filter' ? null : 'filter')}
             >
               <FilterIcon />
               {ageOrSex ? ageOrSex.label : 'Filter'}
@@ -184,7 +188,7 @@ export default function PhotoGrid({ taxon, cover, plates = [], sound, children }
                 type="button"
                 aria-pressed={showsPlates}
                 onClick={() => {
-                  setFilterOpen(false);
+                  setPanel(null);
                   choose(showsPlates ? null : PLATES);
                 }}
               >
@@ -192,9 +196,21 @@ export default function PhotoGrid({ taxon, cover, plates = [], sound, children }
                 Plansjer
               </button>
             )}
+            {map && (
+              <button
+                class={`${button.button} ${button.compact} ${panel === 'map' ? button.primary : button.soft}`}
+                type="button"
+                aria-expanded={panel === 'map'}
+                onClick={() => setPanel(panel === 'map' ? null : 'map')}
+              >
+                <MapIcon />
+                Kart
+              </button>
+            )}
           </div>
         </div>
-        {filterOpen && (
+        {map && panel === 'map' && <BirdMap map={map} taxon={taxon} />}
+        {panel === 'filter' && (
           <div class={filterStyles.filters}>
             <div class={`${seg.group} ${seg.fit}`} role="group" aria-label="Vis bilder av">
               <button class={seg.option} type="button" aria-pressed={!filter} onClick={() => choose(null)}>

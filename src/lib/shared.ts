@@ -1,6 +1,7 @@
 // Code shared by the server and the browser.
 
 import clashes from '../../data/slug-clashes.json';
+import { commonsPage, commonsUrl } from './commons';
 import { foldAccents, slugify } from './slug';
 
 export { foldAccents, slugify };
@@ -79,18 +80,12 @@ export function photoUrl(photo: string, size: PhotoSize): string {
   return `${PHOTO_BASE}/${photo.slice(0, dot)}/${size}.${photo.slice(dot + 1)}`;
 }
 
-const COMMONS_BASE = 'https://upload.wikimedia.org/wikipedia/commons';
-
-/** Commons refuses other widths: mediawiki.org/wiki/Common_thumbnail_sizes */
+/** Commons' standard widths, see commonsUrl() */
 export const PLATE_WIDTHS: Record<PhotoSize, number> = { square: 120, small: 330, medium: 500, large: 1280, original: 3840 };
 
 /** A photo or a plate, at the given size */
 export function imageUrl(photo: Photo, size: PhotoSize): string {
-  if (!photo.plate) return photoUrl(photo.p, size);
-  const path = photo.p.split('/').map(encodeURIComponent).join('/');
-  const width = PLATE_WIDTHS[size];
-  if (photo.w <= width) return `${COMMONS_BASE}/${path}`; // Commons doesn't enlarge
-  return `${COMMONS_BASE}/thumb/${path}/${width}px-${path.slice(path.lastIndexOf('/') + 1)}`;
+  return photo.plate ? commonsUrl(photo.p, photo.w, PLATE_WIDTHS[size]) : photoUrl(photo.p, size);
 }
 
 /** The Norwegian name, or the Latin one when there is none. The Latin name is shown under it either way. */
@@ -129,7 +124,7 @@ export async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> 
 /** Where the credit links to: the sighting, or the photo's own page on iNaturalist or Commons. */
 export const sourceUrl = (photo: Photo) =>
   photo.plate
-    ? `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photo.p.slice(photo.p.lastIndexOf('/') + 1))}`
+    ? commonsPage(photo.p)
     : photo.obs
     ? `https://www.inaturalist.org/observations/${photo.obs}`
     : `https://www.inaturalist.org/photos/${photo.p.slice(0, photo.p.lastIndexOf('.'))}`;

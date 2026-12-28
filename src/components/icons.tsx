@@ -38,6 +38,12 @@ export const BookIcon = ({ class: className }: { class?: string }) => (
   </svg>
 );
 
+export const MapIcon = ({ class: className }: { class?: string }) => (
+  <svg class={className} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20" />
+  </svg>
+);
+
 export const SearchIcon = ({ class: className }: { class?: string }) => (
   <svg class={className} viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
     <circle cx="11" cy="11" r="7" />
